@@ -3,8 +3,10 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:workout/objectbox.g.dart';
 
+import 'package:workout/data/exercise.dart';
 
-late final Store store;
+
+late final Store _store;
 
 Future<void> initStore() async {
   late final Directory dir;
@@ -17,7 +19,14 @@ Future<void> initStore() async {
     dir = await getApplicationDocumentsDirectory();
   }
 
-  store = await openStore(
+  _store = await openStore(
     directory: '${dir.path}/objectbox',
   );
+
+  Boxes.exercises = _store.box<Exercise>();
+}
+
+
+class Boxes {
+  static late final Box<Exercise> exercises;
 }
