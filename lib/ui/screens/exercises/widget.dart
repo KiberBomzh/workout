@@ -21,10 +21,23 @@ class Exercises extends StatelessWidget {
         final exercises = snapshot.data!;
         return ListView.builder(
           itemCount: exercises.length,
-          itemBuilder: (context, index) => Container(
-            padding: const .all(5),
-            child: Text(exercises[index].name),
-          ),
+          itemBuilder: (context, index) {
+            final exercise = exercises[index];
+
+            return Container(
+              padding: const .all(5),
+              child: Row(
+                mainAxisAlignment: .spaceBetween,
+                children: [
+                  Text(exercise.name),
+                  IconButton(
+                    icon: Icon(Icons.delete),
+                    onPressed: () => Boxes.exercises.remove(exercise.id),
+                  ),
+                ],
+              ),
+            );
+          },
         );
       },
     );
