@@ -5,7 +5,12 @@ import 'package:workout/utils/services/store.dart';
 
 
 class ExercisesWidget extends StatelessWidget {
-  const ExercisesWidget({super.key});
+  final Function(Exercise)? onPressed;
+
+  const ExercisesWidget({
+    super.key,
+    this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,17 +29,32 @@ class ExercisesWidget extends StatelessWidget {
           itemBuilder: (context, index) {
             final exercise = exercises[index];
 
-            return Container(
-              padding: const .all(5),
-              child: Row(
-                mainAxisAlignment: .spaceBetween,
-                children: [
-                  Text(exercise.name),
-                  IconButton(
-                    icon: Icon(Icons.delete),
-                    onPressed: () => Boxes.exercises.remove(exercise.id),
+            return Padding(
+              padding: const .symmetric(vertical: 2.5),
+              child: Material(
+                clipBehavior: .antiAlias,
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                shape: RoundedRectangleBorder(
+                  borderRadius: .circular(8),
+                ),
+                child: InkWell(
+                  onTap: (onPressed == null)
+                    ? null
+                    : () => onPressed?.call(exercise),
+                  child: Padding(
+                    padding: const .all(5),
+                    child: Row(
+                      mainAxisAlignment: .spaceBetween,
+                      children: [
+                        Text(exercise.name),
+                        IconButton(
+                          icon: Icon(Icons.delete),
+                          onPressed: () => Boxes.exercises.remove(exercise.id),
+                        ),
+                      ],
+                    ),
                   ),
-                ],
+                ),
               ),
             );
           },

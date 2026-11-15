@@ -26,4 +26,10 @@ class ExerciseLog extends Exercise {
     required super.description,
     required this.sets,
   });
+
+  static ExerciseLog fromExercise(Exercise exercise) => ExerciseLog(
+    name: exercise.name,
+    description: exercise.description,
+    sets: [],
+  );
 }
