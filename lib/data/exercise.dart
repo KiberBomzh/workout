@@ -1,5 +1,7 @@
 import 'package:objectbox/objectbox.dart';
 
+import './set.dart';
+
 
 @Entity()
 class Exercise {
@@ -17,13 +19,11 @@ class Exercise {
 }
 
 class ExerciseLog extends Exercise {
-  final int reps;
-  final Duration rest;
+  final List<SetLog> sets;
 
   ExerciseLog({
     required super.name,
     required super.description,
-    required this.reps,
-    required this.rest,
+    required this.sets,
   });
 }

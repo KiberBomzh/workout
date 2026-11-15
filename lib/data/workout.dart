@@ -1,11 +1,11 @@
 import './exercise.dart';
 
 
-class Workout {
-  final List<ExerciseLog> sets;
+class WorkoutLog {
+  final List<ExerciseLog> exercises;
 
-  const Workout({
-    required this.sets,
+  const WorkoutLog({
+    required this.exercises,
   });
 }
 

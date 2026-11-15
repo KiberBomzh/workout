@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import './exercises/widget.dart';
 import './exercises/constructor/screen.dart';
+import './workout/screen.dart';
 
 
 class Home extends StatelessWidget {
@@ -14,6 +15,15 @@ class Home extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
+          ElevatedButton(
+            child: Text("Start workout"),
+            onPressed: () => Navigator.push(context,
+              MaterialPageRoute(
+                builder: (context) => const WorkoutScreen(),
+              ),
+            ),
+          ),
+
           Row(
             children: [
               Text("Exercises"),
@@ -29,7 +39,7 @@ class Home extends StatelessWidget {
           ),
 
           Expanded(
-            child: Exercises(),
+            child: ExercisesWidget(),
           ),
         ],
       ),

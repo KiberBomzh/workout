@@ -4,8 +4,8 @@ import 'package:workout/data/exercise.dart';
 import 'package:workout/utils/services/store.dart';
 
 
-class Exercises extends StatelessWidget {
-  const Exercises({super.key});
+class ExercisesWidget extends StatelessWidget {
+  const ExercisesWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
