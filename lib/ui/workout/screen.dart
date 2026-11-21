@@ -1,9 +1,14 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../exercises/widget.dart';
 import 'package:workout/data/exercise.dart';
 import 'package:workout/data/set.dart';
 
+
+const String _defaultDisplayTime = '0:00:00';
+const String _defaultRestDisplayTime = '00:00';
+const Duration _defaultRest = Duration(minutes: 2);
 
 class WorkoutScreen extends StatefulWidget {
   const WorkoutScreen({super.key});
@@ -17,11 +22,70 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
   final List<ExerciseLog> _finishedExercises = [];
   ExerciseLog? _currentExercise;
 
+
+  late final Timer? _ticker;
+
+  final Stopwatch _totalStopwatch = Stopwatch();
+  String _totalTimeDisplay = _defaultDisplayTime;
+
+  final Stopwatch _exerciseStopwatch = Stopwatch();
+  String _exerciseTimeDisplay = _defaultDisplayTime;
+
+  Timer? _restTimer;
+  DateTime? _restStart;
+  Duration _currentRest = _defaultRest;
+  String _restTimeDisplay = _defaultRestDisplayTime;
+
+
+  @override
+  void initState() {
+    super.initState();
+    _totalStopwatch.start();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) {
+        setState(() {
+          _totalTimeDisplay = _getElapsedStr(_totalStopwatch.elapsed);
+
+          if (_currentExercise != null) {
+            _exerciseTimeDisplay = _getElapsedStr(_exerciseStopwatch.elapsed);
+          } else {
+            _exerciseTimeDisplay = _defaultDisplayTime;
+          }
+
+          _updateRestTimeDisplay();
+        }); // update ui for stopwatch
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+
+  String _getElapsedStr(Duration elapsed) {
+    final String s = elapsed.toString();
+    final int index = s.indexOf('.');
+    return s.substring(0, index);
+  }
+
+  void _updateRestTimeDisplay() {
+    if (_restStart != null) {
+      final now = DateTime.now();
+      final difference = now.difference(_restStart!);
+      final residue = _currentRest - difference;
+      final s = _getElapsedStr(residue);
+      final index = s.indexOf(':');
+      _restTimeDisplay = s.substring(index + 1);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Workot"),
+        title: Text("Workout"),
         actions: [
           IconButton(
             icon: Icon(Icons.add),
@@ -36,6 +100,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                     setState(() {
                       if (_exercises.isEmpty && _currentExercise == null) {
                         _currentExercise = ExerciseLog.fromExercise(exercise);
+                        _exerciseStopwatch.start();
                       } else {
                         _exercises.add(ExerciseLog.fromExercise(exercise));
                       }
@@ -49,6 +114,16 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         ],
       ),
       body: _buildBody(),
+      persistentFooterDecoration: BoxDecoration(
+        borderRadius: const .vertical(top: .circular(20)),
+        color: Theme.of(context).colorScheme.surfaceContainer,
+      ),
+      persistentFooterAlignment: .centerEnd,
+      persistentFooterButtons: [
+        _buildFooterTimer("Total: $_totalTimeDisplay"),
+        _buildFooterTimer("Exercise: $_exerciseTimeDisplay"),
+        _buildFooterTimer("Rest: $_restTimeDisplay"),
+      ],
     );
   }
 
@@ -59,53 +134,76 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       );
     }
 
-    return Column(
+    return ListView(
       children: [
-        Expanded(
-          child: ListView(
-            children: [
-              ..._finishedExercises.map((exercise) => Padding(
-                padding: const .symmetric(horizontal: 5, vertical: 2.5),
-                child: ExerciseLogWidget(
-                  exercise: exercise,
-                  isFinished: true,
-                ),
-              )),
-              const SizedBox(height: 10),
-
-              if (_currentExercise != null)
-                  Container(
-                    padding: const .symmetric(horizontal: 5),
-                    margin: const .only(bottom: 10),
-                    width: double.infinity,
-                    child: ExerciseLogWidget(
-                      exercise: _currentExercise!,
-                      isCurrent: true,
-                      onFinish: () => setState(() {
-                        _finishedExercises.add(_currentExercise!);
-                  
-                        ExerciseLog? first;
-                        if (_exercises.isNotEmpty) {
-                          first = _exercises.removeAt(0);
-                        }
-                        _currentExercise = first;
-                      }),
-                    ),
-                  ),
-
-              ..._exercises.map((exercise) => Padding(
-                padding: const .symmetric(horizontal: 5, vertical: 2.5),
-                child: ExerciseLogWidget(
-                  exercise: exercise
-                ),
-              )),
-            ],
+        ..._finishedExercises.map((exercise) => Padding(
+          padding: const .symmetric(horizontal: 5, vertical: 2.5),
+          child: ExerciseLogWidget(
+            exercise: exercise,
+            isFinished: true,
           ),
-        ),
+        )),
+        const SizedBox(height: 10),
+
+        if (_currentExercise != null)
+            Container(
+              padding: const .symmetric(horizontal: 5),
+              margin: const .only(bottom: 10),
+              width: double.infinity,
+              child: ExerciseLogWidget(
+                exercise: _currentExercise!,
+                isCurrent: true,
+                onAddNewSet: (rest) {
+                  _restTimer?.cancel();
+                  _restStart = DateTime.now();
+                  _currentRest = rest;
+                  _updateRestTimeDisplay();
+                  _restTimer = Timer(rest, () {
+                    _restStart = null;
+                    _restTimeDisplay = _defaultRestDisplayTime;
+                  });
+                },
+                onFinish: () => setState(() {
+                  _finishedExercises.add(_currentExercise!);
+            
+                  ExerciseLog? first;
+                  _exerciseStopwatch.reset();
+                  _exerciseTimeDisplay = _defaultDisplayTime;
+                  if (_exercises.isNotEmpty) {
+                    first = _exercises.removeAt(0);
+                    _exerciseStopwatch.start();
+                  }
+                  _currentExercise = first;
+                }),
+              ),
+            ),
+
+        ..._exercises.map((exercise) => Padding(
+          padding: const .symmetric(horizontal: 5, vertical: 2.5),
+          child: ExerciseLogWidget(
+            exercise: exercise
+          ),
+        )),
       ],
     );
   }
 
+  Widget _buildFooterTimer(String timeDisplay) {
+    return Material(
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: .circular(8),
+      ),
+      child: InkWell(
+        borderRadius: .circular(8),
+        onTap: () {},
+        child: Padding(
+          padding: const .all(5),
+          child: Text(timeDisplay),
+        ),
+      ),
+    );
+  }
 }
 
 class ExerciseLogWidget extends StatefulWidget {
@@ -114,6 +212,7 @@ class ExerciseLogWidget extends StatefulWidget {
   final bool isFinished;
   final bool isExpanded;
   final VoidCallback? onFinish;
+  final Function(Duration)? onAddNewSet;
 
   const ExerciseLogWidget({
     super.key,
@@ -121,6 +220,7 @@ class ExerciseLogWidget extends StatefulWidget {
     this.isCurrent = false,
     this.isFinished = false,
     this.onFinish,
+    this.onAddNewSet,
   }) :
     assert( !(isCurrent && isFinished) ),
     isExpanded = isCurrent;
@@ -186,7 +286,9 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
 
   Widget _buildSets() {
     return Material(
-      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      color: (widget.isFinished)
+        ? Theme.of(context).colorScheme.surfaceContainerHigh
+        : Theme.of(context).colorScheme.surfaceContainerHighest,
       shape: RoundedRectangleBorder(
         borderRadius: .vertical(bottom: .circular(8)),
       ),
@@ -207,25 +309,31 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
             );
           }),
 
-          Padding(
-            padding: const .symmetric(vertical: 5),
-            child: ElevatedButton(
-              onPressed: () async {
-                final maybeSet = await showModalBottomSheet<SetLog?>(
-                  context: context,
-                  isScrollControlled: true,
-                  builder: (context) { 
-                    return SetConstructor();
-                  },
-                );
-                
-                if (maybeSet != null) {
-                  setState(() => widget.exercise.sets.add(maybeSet));
-                }
-              },
-              child: Text("Add new set"),
+          if (widget.isCurrent)
+            Padding(
+              padding: const .symmetric(vertical: 5),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+                ),
+                onPressed: () async {
+                  final maybeSet = await showModalBottomSheet<SetLog?>(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (context) { 
+                      return SetConstructor();
+                    },
+                  );
+                  
+                  if (maybeSet != null) {
+                    setState(() => widget.exercise.sets.add(maybeSet));
+                  }
+
+                  widget.onAddNewSet?.call(_defaultRest);
+                },
+                child: Text("Add new set"),
+              ),
             ),
-          ),
         ],
       ),
     );
