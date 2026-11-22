@@ -52,7 +52,12 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
             _exerciseTimeDisplay = _defaultDisplayTime;
           }
 
-          _updateRestTimeDisplay();
+          if (_restStart != null) {
+            final now = DateTime.now();
+            final difference = now.difference(_restStart!);
+            final residue = _currentRest - difference;
+            _restTimeDisplay = _getResidueStr(residue);
+          }
         }); // update ui for stopwatch
       }
     });
@@ -70,15 +75,10 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     return s.substring(0, index);
   }
 
-  void _updateRestTimeDisplay() {
-    if (_restStart != null) {
-      final now = DateTime.now();
-      final difference = now.difference(_restStart!);
-      final residue = _currentRest - difference;
-      final s = _getElapsedStr(residue);
-      final index = s.indexOf(':');
-      _restTimeDisplay = s.substring(index + 1);
-    }
+  String _getResidueStr(Duration residue) {
+    final s = _getElapsedStr(residue);
+    final index = s.indexOf(':');
+    return s.substring(index + 1);
   }
 
   @override
@@ -153,16 +153,16 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
               child: ExerciseLogWidget(
                 exercise: _currentExercise!,
                 isCurrent: true,
-                onAddNewSet: (rest) {
+                onAddNewSet: (rest) => setState(() {
                   _restTimer?.cancel();
                   _restStart = DateTime.now();
                   _currentRest = rest;
-                  _updateRestTimeDisplay();
+                  _restTimeDisplay = _getResidueStr(_currentRest);
                   _restTimer = Timer(rest, () {
                     _restStart = null;
                     _restTimeDisplay = _defaultRestDisplayTime;
                   });
-                },
+                }),
                 onFinish: () => setState(() {
                   _finishedExercises.add(_currentExercise!);
             
@@ -295,8 +295,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
       child: Column(
         children: [
           ...widget.exercise.sets.map<Widget>((SetLog setL) {
-            return Container(
-              padding: const .symmetric(horizontal: 5),
+            return SizedBox(
               width: double.infinity,
               child: InkWell(
                 borderRadius: .circular(8),
