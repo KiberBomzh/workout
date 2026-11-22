@@ -311,12 +311,10 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
 
           if (widget.isCurrent)
             Padding(
-              padding: const .symmetric(vertical: 5),
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-                ),
-                onPressed: () async {
+              padding: const .only(top: 10),
+              child: InkWell(
+                borderRadius: .circular(8),
+                onTap: () async {
                   final maybeSet = await showModalBottomSheet<SetLog?>(
                     context: context,
                     isScrollControlled: true,
@@ -324,14 +322,20 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                       return SetConstructor();
                     },
                   );
-                  
+                      
                   if (maybeSet != null) {
                     setState(() => widget.exercise.sets.add(maybeSet));
                   }
 
                   widget.onAddNewSet?.call(_defaultRest);
                 },
-                child: Text("Add new set"),
+                child: Container(
+                  padding: const .all(10),
+                  width: double.infinity,
+                  child: Center(
+                    child: Icon(Icons.add),
+                  ),
+                ),
               ),
             ),
         ],
