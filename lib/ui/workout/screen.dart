@@ -86,44 +86,62 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text("Workout"),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.add),
-            onPressed: () => showModalBottomSheet(
-              context: context,
-              clipBehavior: .antiAlias,
-              isScrollControlled: true,
-              builder: (context) => Padding(
-                padding: const .only(top: 20, bottom: 10, left: 5, right: 5),
-                child: ExercisesWidget(
-                  onPressed: (Exercise exercise) {
-                    setState(() {
-                      if (_exercises.isEmpty && _currentExercise == null) {
-                        _currentExercise = ExerciseLog.fromExercise(exercise);
-                        _exerciseStopwatch.start();
-                      } else {
-                        _exercises.add(ExerciseLog.fromExercise(exercise));
-                      }
-                    });
-                    Navigator.pop(context);
-                  }
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: _buildBody(),
+          ),
+
+          Container(
+            padding: const .all(10),
+            decoration: BoxDecoration(
+              borderRadius: const .vertical(top: .circular(20)),
+              color: Theme.of(context).colorScheme.surfaceContainer,
+            ),
+            child: Row(
+              spacing: 5,
+              children: [
+                _buildFooterTimer("Total", _totalTimeDisplay),
+                _buildFooterTimer("Exercise", _exerciseTimeDisplay),
+                _buildFooterTimer("Rest", _restTimeDisplay),
+
+                const Spacer(),
+
+                IconButton(
+                  icon: Icon(Icons.done),
+                  onPressed: () {},
                 ),
-              ),
+
+                IconButton(
+                  icon: Icon(Icons.add),
+                  onPressed: () => showModalBottomSheet(
+                    context: context,
+                    clipBehavior: .antiAlias,
+                    isScrollControlled: true,
+                    builder: (context) => Padding(
+                      padding: const .only(top: 20, bottom: 10, left: 5, right: 5),
+                      child: ExercisesWidget(
+                        onPressed: (Exercise exercise) {
+                          setState(() {
+                            if (_exercises.isEmpty && _currentExercise == null) {
+                              _currentExercise = ExerciseLog.fromExercise(exercise);
+                              _exerciseStopwatch.start();
+                            } else {
+                              _exercises.add(ExerciseLog.fromExercise(exercise));
+                            }
+                          });
+                          Navigator.pop(context);
+                        }
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
       ),
-      body: _buildBody(),
-      persistentFooterDecoration: BoxDecoration(
-        borderRadius: const .vertical(top: .circular(20)),
-        color: Theme.of(context).colorScheme.surfaceContainer,
-      ),
-      persistentFooterAlignment: .centerEnd,
-      persistentFooterButtons: [
-        _buildFooterTimer("Total: $_totalTimeDisplay"),
-        _buildFooterTimer("Exercise: $_exerciseTimeDisplay"),
-        _buildFooterTimer("Rest: $_restTimeDisplay"),
-      ],
     );
   }
 
@@ -188,7 +206,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
     );
   }
 
-  Widget _buildFooterTimer(String timeDisplay) {
+  Widget _buildFooterTimer(String title, String timeDisplay) {
     return Material(
       color: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: RoundedRectangleBorder(
@@ -199,7 +217,12 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         onTap: () {},
         child: Padding(
           padding: const .all(5),
-          child: Text(timeDisplay),
+          child: Column(
+            children: [
+              Text(timeDisplay),
+              Text(title, style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ),
         ),
       ),
     );
