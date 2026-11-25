@@ -1,6 +1,7 @@
 import 'package:objectbox/objectbox.dart';
 
 import './set.dart';
+import './workout.dart';
 
 
 @Entity()
@@ -18,18 +19,25 @@ class Exercise {
   });
 }
 
-class ExerciseLog extends Exercise {
-  final List<SetLog> sets;
+@Entity()
+class ExerciseLog {
+  @Id()
+  int id;
+
+  final workoutLog = ToOne<WorkoutLog>();
+
+  @Backlink('exerciseLog')
+  final ToMany<SetLog> sets = ToMany<SetLog>();
+
+  final exercise = ToOne<Exercise>();
 
   ExerciseLog({
-    required super.name,
-    required super.description,
-    required this.sets,
+    this.id = 0,
   });
 
-  static ExerciseLog fromExercise(Exercise exercise) => ExerciseLog(
-    name: exercise.name,
-    description: exercise.description,
-    sets: [],
-  );
+  static ExerciseLog fromExercise(Exercise exercise) {
+    final log = ExerciseLog();
+    log.exercise.target = exercise;
+    return log;
+  }
 }

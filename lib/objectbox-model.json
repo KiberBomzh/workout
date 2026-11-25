@@ -26,10 +26,98 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "2:5452294320373934680",
+      "lastPropertyId": "4:9099109776996808300",
+      "name": "WorkoutLog",
+      "properties": [
+        {
+          "id": "1:4754961366992576393",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:2693014762525320366",
+          "name": "date",
+          "indexId": "1:7757358085564397628",
+          "type": 10,
+          "flags": 8
+        },
+        {
+          "id": "3:8325401877408534132",
+          "name": "durationInSeconds",
+          "type": 6
+        },
+        {
+          "id": "4:9099109776996808300",
+          "name": "name",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "3:1597478632616853569",
+      "lastPropertyId": "3:6969308863195337697",
+      "name": "ExerciseLog",
+      "properties": [
+        {
+          "id": "1:5011766419845596719",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7289546497069647472",
+          "name": "workoutLogId",
+          "indexId": "2:4996699025108470118",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "WorkoutLog"
+        },
+        {
+          "id": "3:6969308863195337697",
+          "name": "exerciseId",
+          "indexId": "3:6862535964695045317",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Exercise"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "4:857286348962950264",
+      "lastPropertyId": "3:545622698253577908",
+      "name": "SetLog",
+      "properties": [
+        {
+          "id": "1:4813282252194080831",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:6287181462194653455",
+          "name": "exerciseLogId",
+          "indexId": "4:7272685892318508485",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "ExerciseLog"
+        },
+        {
+          "id": "3:545622698253577908",
+          "name": "reps",
+          "type": 6
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "1:3830048952953994151",
-  "lastIndexId": "0:0",
+  "lastEntityId": "4:857286348962950264",
+  "lastIndexId": "4:7272685892318508485",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
   "modelVersion": 5,
