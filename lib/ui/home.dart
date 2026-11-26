@@ -123,10 +123,12 @@ class _HomeState extends State<Home> {
                   hour: 0,
                   minute: 0,
                   second: 0,
-                  millisecond: 0,
-                  microsecond: 0,
                 ),
-                DateTime.now()
+                DateTime.now().copyWith(
+                  hour: 23,
+                  minute: 59,
+                  second: 59,
+                ),
               )).watch(triggerImmediately: true)
                 .map((query) => query.find()),
               builder: (context, snapshot) {
