@@ -62,10 +62,10 @@ class _HomeState extends State<Home> {
 
   Widget _buildExercises() {
     return Container(
-      margin: const .all(5),
+      margin: const .all(10),
       padding: const .all(5),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHigh,
+        color: Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: .circular(8),
       ),
       child: Column(
@@ -96,7 +96,7 @@ class _HomeState extends State<Home> {
   Widget _buildWorkouts() {
     return Container(
       width: double.infinity,
-      margin: const .all(5),
+      margin: const .all(10),
       padding: const .all(5),
       decoration: BoxDecoration(
         borderRadius: .circular(8),
@@ -140,7 +140,7 @@ class _HomeState extends State<Home> {
                   return Center(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
                       ),
                       onPressed: _startWorkout,
                       child: Text("Start workout"),
