@@ -158,7 +158,7 @@ class _HomeState extends State<Home> {
                     return Padding(
                       padding: const .all(5),
                       child: Material(
-                        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        color: Theme.of(context).colorScheme.surfaceContainerHigh,
                         clipBehavior: .antiAlias,
                         shape: RoundedRectangleBorder(
                           borderRadius: .circular(8),
@@ -168,10 +168,18 @@ class _HomeState extends State<Home> {
                           child: Padding(
                             padding: const .all(5),
                             child: Row(
-                              mainAxisAlignment: .spaceBetween,
                               children: [
                                 Text(workout.name),
+
+                                const Spacer(),
+
                                 Text(_formatDate(workout.date)),
+
+                                const SizedBox(width: 1),
+                                IconButton(
+                                  icon: Icon(Icons.delete),
+                                  onPressed: () => Boxes.workouts.remove(workout.id),
+                                ),
                               ],
                             ),
                           ),
