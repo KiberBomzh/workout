@@ -74,8 +74,14 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
               if (widget.isCurrent && widget.exercise.sets.isNotEmpty)
                 IconButton(
                   onPressed: widget.onFinish,
+                  style: IconButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.primary,
+                  ),
                   icon: Icon(Icons.done),
                 ),
+
+              if (widget.isFinished)
+                Icon(Icons.done_all, color: Theme.of(context).colorScheme.secondary),
             ],
           ),
         ),
