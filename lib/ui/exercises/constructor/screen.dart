@@ -9,14 +9,16 @@ class ExerciseConstructorScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: Padding(
-      padding: const .all(10),
-      child: ExerciseConstructor(
-        onCancel: () => Navigator.pop(context),
-        onDone: (exercise) {
-          Boxes.exercises.put(exercise);
-          Navigator.pop(context);
-        },
+    body: SafeArea(
+      child: Padding(
+        padding: const .all(10),
+        child: ExerciseConstructor(
+          onCancel: () => Navigator.pop(context),
+          onDone: (exercise) {
+            Boxes.exercises.put(exercise);
+            Navigator.pop(context);
+          },
+        ),
       ),
     ),
   );

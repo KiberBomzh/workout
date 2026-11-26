@@ -94,69 +94,77 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       appBar: AppBar(
         title: Text("Workout"),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: _buildBody(),
-          ),
-
-          Container(
-            padding: const .all(10),
-            decoration: BoxDecoration(
-              borderRadius: const .vertical(top: .circular(20)),
-              color: Theme.of(context).colorScheme.surfaceContainer,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: _buildBody(),
             ),
-            child: Row(
-              spacing: 5,
-              children: [
-                _buildFooterTimer("Total", _totalTimeDisplay),
-                _buildFooterTimer("Exercise", _exerciseTimeDisplay),
-                _buildFooterTimer("Rest", _restTimeDisplay),
 
-                const Spacer(),
+            Container(
+              padding: const .all(10),
+              decoration: BoxDecoration(
+                borderRadius: const .vertical(top: .circular(20)),
+                color: Theme.of(context).colorScheme.surfaceContainer,
+              ),
+              child: Row(
+                spacing: 5,
+                children: [
+                  _buildFooterTimer("Total", _totalTimeDisplay),
+                  _buildFooterTimer("Exercise", _exerciseTimeDisplay),
+                  _buildFooterTimer("Rest", _restTimeDisplay),
 
-                IconButton(
-                  icon: Icon(Icons.done),
-                  onPressed: () {
-                    final elapsed = _totalStopwatch.elapsed;
-                    final workout = WorkoutLog(
-                      durationInSeconds: elapsed.inSeconds,
-                      date: DateTime.now().subtract(elapsed),
-                    );
-                    workout.exercises.addAll(_finishedExercises);
-                    Boxes.workouts.put(workout);
-                    Navigator.pop(context);
-                  },
-                ),
+                  const Spacer(),
 
-                IconButton(
-                  icon: Icon(Icons.add),
-                  onPressed: () => showModalBottomSheet(
-                    context: context,
-                    clipBehavior: .antiAlias,
-                    isScrollControlled: true,
-                    builder: (context) => Padding(
-                      padding: const .only(top: 20, bottom: 10, left: 5, right: 5),
-                      child: ExercisesWidget(
-                        onPressed: (Exercise exercise) {
-                          setState(() {
-                            if (_exercises.isEmpty && _currentExercise == null) {
-                              _currentExercise = ExerciseLog.fromExercise(exercise);
-                              _exerciseStopwatch.start();
-                            } else {
-                              _exercises.add(ExerciseLog.fromExercise(exercise));
-                            }
-                          });
-                          Navigator.pop(context);
-                        }
+                  IconButton(
+                    icon: Icon(Icons.done),
+                    onPressed: () {
+                      final elapsed = _totalStopwatch.elapsed;
+                      final workout = WorkoutLog(
+                        durationInSeconds: elapsed.inSeconds,
+                        date: DateTime.now().subtract(elapsed),
+                      );
+                      workout.exercises.addAll(_finishedExercises);
+                      Boxes.workouts.put(workout);
+                      Navigator.pop(context);
+                    },
+                  ),
+
+                  IconButton(
+                    icon: Icon(Icons.add),
+                    onPressed: () => showModalBottomSheet(
+                      context: context,
+                      clipBehavior: .antiAlias,
+                      isScrollControlled: true,
+                      builder: (context) => Container(
+                        padding: const .only(
+                          top: 20,
+                          bottom: 10,
+                          left: 5,
+                          right: 5,
+                        ),
+                        height: MediaQuery.of(context).size.height * 0.8,
+                        child: ExercisesWidget(
+                          onPressed: (Exercise exercise) {
+                            setState(() {
+                              if (_exercises.isEmpty && _currentExercise == null) {
+                                _currentExercise = ExerciseLog.fromExercise(exercise);
+                                _exerciseStopwatch.start();
+                              } else {
+                                _exercises.add(ExerciseLog.fromExercise(exercise));
+                              }
+                            });
+                            Navigator.pop(context);
+                          }
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

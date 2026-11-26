@@ -42,18 +42,20 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            flex: 5,
-            child: _buildExercises(),
-          ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              flex: 5,
+              child: _buildExercises(),
+            ),
 
-          Expanded(
-            flex: 2,
-            child: _buildWorkouts(),
-          ),
-        ],
+            Expanded(
+              flex: 2,
+              child: _buildWorkouts(),
+            ),
+          ],
+        ),
       ),
     );
   }
