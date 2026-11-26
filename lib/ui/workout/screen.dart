@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
-import '../exercises/widget.dart';
+import '../exercises/screen.dart';
 import './exercise.dart';
 import 'package:workout/data/workout.dart';
 import 'package:workout/data/exercise.dart';
@@ -132,19 +132,9 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
 
                   IconButton(
                     icon: Icon(Icons.add),
-                    onPressed: () => showModalBottomSheet(
-                      context: context,
-                      clipBehavior: .antiAlias,
-                      isScrollControlled: true,
-                      builder: (context) => Container(
-                        padding: const .only(
-                          top: 20,
-                          bottom: 10,
-                          left: 5,
-                          right: 5,
-                        ),
-                        height: MediaQuery.of(context).size.height * 0.8,
-                        child: ExercisesWidget(
+                    onPressed: () => Navigator.push(context,
+                      MaterialPageRoute(
+                        builder: (context) => ExercisesScreen(
                           onPressed: (Exercise exercise) {
                             setState(() {
                               if (_exercises.isEmpty && _currentExercise == null) {

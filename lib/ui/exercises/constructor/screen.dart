@@ -11,7 +11,7 @@ class ExerciseConstructorScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Padding(
-        padding: const .all(10),
+        padding: const .all(5),
         child: ExerciseConstructor(
           onCancel: () => Navigator.pop(context),
           onDone: (exercise) {
