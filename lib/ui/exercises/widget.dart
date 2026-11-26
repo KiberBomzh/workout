@@ -38,7 +38,6 @@ class ExercisesWidget extends StatelessWidget {
                   borderRadius: .circular(8),
                 ),
                 child: InkWell(
-                  borderRadius: .circular(8),
                   onTap: (onPressed == null)
                     ? null
                     : () => onPressed?.call(exercise),
