@@ -12,6 +12,7 @@ class ExerciseLogWidget extends StatefulWidget {
   final bool isExpanded;
   final VoidCallback? onFinish;
   final Function(Duration)? onAddNewSet;
+  final Widget? dragHandle;
 
   const ExerciseLogWidget({
     super.key,
@@ -20,6 +21,7 @@ class ExerciseLogWidget extends StatefulWidget {
     this.isFinished = false,
     this.onFinish,
     this.onAddNewSet,
+    this.dragHandle,
   }) :
     assert( !(isCurrent && isFinished) ),
     isExpanded = isCurrent;
@@ -82,6 +84,9 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
 
               if (widget.isFinished)
                 Icon(Icons.done_all, color: Theme.of(context).colorScheme.secondary),
+
+              if (!widget.isFinished && !widget.isCurrent && widget.dragHandle != null)
+                widget.dragHandle!,
             ],
           ),
         ),

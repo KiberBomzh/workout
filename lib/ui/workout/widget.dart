@@ -99,12 +99,29 @@ class WorkoutWidgetState extends State<WorkoutWidget> {
               ),
             ),
 
-        ..._exercises.map((exercise) => Padding(
-          padding: const .symmetric(horizontal: 5, vertical: 2.5),
-          child: ExerciseLogWidget(
-            exercise: exercise
-          ),
-        )),
+        ReorderableListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          buildDefaultDragHandles: false,
+          onReorderItem: (oldIndex, newIndex) {
+            setState(() {
+              final exercise = _exercises.removeAt(oldIndex);
+              _exercises.insert(newIndex, exercise);
+            });
+          },
+          itemCount: _exercises.length,
+          itemBuilder: (context, index) => Padding(
+            key: ValueKey(_exercises[index]),
+            padding: const .symmetric(horizontal: 5, vertical: 2.5),
+            child: ExerciseLogWidget(
+              exercise: _exercises[index],
+              dragHandle: ReorderableDragStartListener(
+                index: index,
+                child: const Icon(Icons.drag_indicator),
+              ),
+            ),
+          )
+        ),
       ],
     );
   }
