@@ -22,8 +22,14 @@ class ExercisesWidget extends StatelessWidget {
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
-
         final exercises = snapshot.data!;
+
+        if (exercises.isEmpty) {
+          return Center(
+            child: Text("There's nothing here..."),
+          );
+        }
+
         return ListView.builder(
           itemCount: exercises.length,
           itemBuilder: (context, index) {

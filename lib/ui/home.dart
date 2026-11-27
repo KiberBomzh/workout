@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:workout/objectbox.g.dart';
 import './exercises/widget.dart';
+import './exercises/screen.dart';
 import './exercises/constructor/screen.dart';
 import './workouts/widget.dart';
 import './workouts/screen.dart';
@@ -55,19 +56,36 @@ class _HomeState extends State<Home> {
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: .spaceBetween,
-            children: [
-              Text("Exercises"),
-              IconButton(
-                icon: Icon(Icons.add),
-                onPressed: () => Navigator.push(context,
-                  MaterialPageRoute(
-                    builder: (context) => const ExerciseConstructorScreen(),
-                  ),
+          Material(
+            color: Theme.of(context).colorScheme.surfaceContainer,
+            clipBehavior: .antiAlias,
+            shape: RoundedRectangleBorder(
+              borderRadius: .circular(8),
+            ),
+            child: InkWell(
+              onTap: () => Navigator.push(context,
+                MaterialPageRoute(
+                  builder: (context) => const ExercisesScreen(),
                 ),
               ),
-            ],
+              child: Padding(
+                padding: const .all(5),
+                child: Row(
+                  mainAxisAlignment: .spaceBetween,
+                  children: [
+                    Text("Exercises"),
+                    IconButton(
+                      icon: Icon(Icons.add),
+                      onPressed: () => Navigator.push(context,
+                        MaterialPageRoute(
+                          builder: (context) => const ExerciseConstructorScreen(),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
 
           Expanded(
