@@ -1,0 +1,111 @@
+import 'package:material_ui/material_ui.dart';
+
+import './exercise.dart';
+import '../exercises/screen.dart';
+import 'package:workout/data/exercise.dart';
+import 'package:workout/data/workout.dart';
+import 'package:workout/utils/services/store.dart';
+
+
+class WorkoutWidget extends StatefulWidget {
+  final Function(Duration)? onAddNewSet;
+  final Function(bool)? onFinishExerciseHook; // bool = if there's unfinished exercises yet
+
+  const WorkoutWidget({
+    super.key,
+    this.onAddNewSet,
+    this.onFinishExerciseHook,
+  });
+
+  @override
+  State<WorkoutWidget> createState() => WorkoutWidgetState();
+}
+
+class WorkoutWidgetState extends State<WorkoutWidget> {
+  final List<ExerciseLog> _exercises = [];
+  final List<ExerciseLog> _finishedExercises = [];
+  ExerciseLog? _currentExercise;
+
+  void addNewExercise(VoidCallback? startExerciseStopwatch) {
+    Navigator.push(context,
+      MaterialPageRoute(
+        builder: (context) => ExercisesScreen(
+          onPressed: (Exercise exercise) {
+            setState(() {
+              if (_exercises.isEmpty && _currentExercise == null) {
+                _currentExercise = ExerciseLog.fromExercise(exercise);
+                startExerciseStopwatch?.call();
+              } else {
+                _exercises.add(ExerciseLog.fromExercise(exercise));
+              }
+            });
+            Navigator.pop(context);
+          }
+        ),
+      ),
+    );
+  }
+
+  void finish(Duration totalElapsed) {
+    final workout = WorkoutLog(
+      durationInSeconds: totalElapsed.inSeconds,
+      date: DateTime.now().subtract(totalElapsed),
+    );
+    workout.exercises.addAll(_finishedExercises);
+    Boxes.workouts.put(workout);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_exercises.isEmpty && _currentExercise == null && _finishedExercises.isEmpty) {
+      return Center(
+        child: Text("There's no exercises here. Add something"),
+      );
+    }
+
+    return ListView(
+      children: [
+        ..._finishedExercises.map((exercise) => Padding(
+          padding: const .symmetric(horizontal: 5, vertical: 2.5),
+          child: ExerciseLogWidget(
+            exercise: exercise,
+            isFinished: true,
+          ),
+        )),
+        const SizedBox(height: 10),
+
+        if (_currentExercise != null)
+            Container(
+              padding: const .symmetric(horizontal: 5),
+              margin: const .only(bottom: 10),
+              width: double.infinity,
+              child: ExerciseLogWidget(
+                exercise: _currentExercise!,
+                isCurrent: true,
+                onAddNewSet: widget.onAddNewSet,
+                onFinish: () => setState(() {
+                  _finishedExercises.add(_currentExercise!);
+            
+                  ExerciseLog? first;
+                  bool isThereUnfinished = false;
+                  if (_exercises.isNotEmpty) {
+                    isThereUnfinished = true;
+                    first = _exercises.removeAt(0);
+                  }
+                  _currentExercise = first;
+
+                  widget.onFinishExerciseHook?.call(isThereUnfinished);
+                }),
+              ),
+            ),
+
+        ..._exercises.map((exercise) => Padding(
+          padding: const .symmetric(horizontal: 5, vertical: 2.5),
+          child: ExerciseLogWidget(
+            exercise: exercise
+          ),
+        )),
+      ],
+    );
+  }
+}
