@@ -21,7 +21,7 @@ class ExercisesScreen extends StatelessWidget {
         title: Text("Exercises"),
         actions: [
           IconButton(
-            icon: Icon(Icons.add),
+            icon: const Icon(Icons.add),
             onPressed: () => Navigator.push(context,
               MaterialPageRoute(
                 builder: (context) => const ExerciseConstructorScreen(),

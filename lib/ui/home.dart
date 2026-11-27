@@ -75,7 +75,7 @@ class _HomeState extends State<Home> {
                   children: [
                     Text("Exercises"),
                     IconButton(
-                      icon: Icon(Icons.add),
+                      icon: const Icon(Icons.add),
                       onPressed: () => Navigator.push(context,
                         MaterialPageRoute(
                           builder: (context) => const ExerciseConstructorScreen(),
@@ -130,7 +130,7 @@ class _HomeState extends State<Home> {
                     Text("Workouts today"),
                     IconButton(
                       onPressed: _startWorkout,
-                      icon: Icon(Icons.add),
+                      icon: const Icon(Icons.add),
                     ),
                   ],
                 ),

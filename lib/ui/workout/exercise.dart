@@ -77,7 +77,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                   style: IconButton.styleFrom(
                     foregroundColor: Theme.of(context).colorScheme.primary,
                   ),
-                  icon: Icon(Icons.done),
+                  icon: const Icon(Icons.done),
                 ),
 
               if (widget.isFinished)
@@ -158,7 +158,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                   padding: const .all(10),
                   width: double.infinity,
                   child: Center(
-                    child: Icon(Icons.add),
+                    child: const Icon(Icons.add),
                   ),
                 ),
               ),

@@ -75,7 +75,7 @@ class WorkoutsWidget extends StatelessWidget {
 
                         const SizedBox(width: 1),
                         IconButton(
-                          icon: Icon(Icons.delete),
+                          icon: const Icon(Icons.delete),
                           onPressed: () => Boxes.workouts.remove(workout.id),
                         ),
                       ],

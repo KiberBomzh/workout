@@ -54,7 +54,7 @@ class ExercisesWidget extends StatelessWidget {
                       children: [
                         Text(exercise.name),
                         IconButton(
-                          icon: Icon(Icons.delete),
+                          icon: const Icon(Icons.delete),
                           onPressed: () => Boxes.exercises.remove(exercise.id),
                         ),
                       ],

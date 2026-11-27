@@ -55,7 +55,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                   const Spacer(),
 
                   IconButton(
-                    icon: Icon(Icons.done),
+                    icon: const Icon(Icons.done),
                     onPressed: () {
                       final elapsed = _timersKey.currentState?.getTotalElapsed();
                       if (elapsed != null) {
@@ -66,7 +66,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                   ),
 
                   IconButton(
-                    icon: Icon(Icons.add),
+                    icon: const Icon(Icons.add),
                     onPressed: () => _workoutKey.currentState?.addNewExercise(() {
                       _timersKey.currentState?.startExerciseStopwatch();
                       _timersKey.currentState?.setCurrentExercise(true);
