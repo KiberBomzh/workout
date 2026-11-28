@@ -110,17 +110,24 @@ class WorkoutWidgetState extends State<WorkoutWidget> {
             });
           },
           itemCount: _exercises.length,
-          itemBuilder: (context, index) => Padding(
+          itemBuilder: (context, index) => Dismissible(
             key: ValueKey(_exercises[index]),
-            padding: const .symmetric(horizontal: 5, vertical: 2.5),
-            child: ExerciseLogWidget(
-              exercise: _exercises[index],
-              dragHandle: ReorderableDragStartListener(
-                index: index,
-                child: const Icon(Icons.drag_indicator),
+            onDismissed: (direction) {
+              setState(() {
+                _exercises.removeAt(index);
+              });
+            },
+            child: Padding(
+              padding: const .symmetric(horizontal: 5, vertical: 2.5),
+              child: ExerciseLogWidget(
+                exercise: _exercises[index],
+                dragHandle: ReorderableDragStartListener(
+                  index: index,
+                  child: const Icon(Icons.drag_indicator),
+                ),
               ),
-            ),
-          )
+            )
+          ),
         ),
       ],
     );
