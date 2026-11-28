@@ -108,14 +108,31 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
       child: Column(
         children: [
           ...widget.exercise.sets.asMap().entries.map<Widget>((entry) {
-            final index = entry.key + 1;
+            final index = entry.key;
             final setL = entry.value;
 
             return SizedBox(
               width: double.infinity,
               child: InkWell(
                 borderRadius: .circular(8),
-                onTap: () {}, // TODO: edit
+                onTap: (widget.isCurrent)
+                  ? () async {
+                    final maybeSet = await showModalBottomSheet<SetLog?>(
+                      context: context,
+                      isScrollControlled: true,
+                      builder: (context) { 
+                        return SetConstructor(setLog: setL);
+                      },
+                    );
+                      
+                    if (maybeSet != null) {
+                      setState(() {
+                        widget.exercise.sets.removeAt(index);
+                        widget.exercise.sets.insert(index, maybeSet);
+                      });
+                    }
+                  }
+                  : () {},
                 child: Padding(
                   padding: const .all(10),
                   child: Row(
@@ -131,7 +148,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                             )
                           ),
                         ),
-                        child: Text(index.toString()),
+                        child: Text((index + 1).toString()),
                       ),
                       Text("${setL.reps}"),
                     ],
@@ -177,7 +194,11 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
 }
 
 class SetConstructor extends StatefulWidget {
-  const SetConstructor({super.key});
+  final SetLog? setLog;
+  const SetConstructor({
+    super.key,
+    this.setLog,
+  });
 
   @override
   State<SetConstructor> createState() => _SetConstructorState();
@@ -191,7 +212,7 @@ class _SetConstructorState extends State<SetConstructor> {
   void initState() {
     super.initState();
     _focusNode = FocusNode();
-    _controller = TextEditingController();
+    _controller = TextEditingController(text: widget.setLog?.reps.toString());
 
     _focusNode.requestFocus();
   }
