@@ -143,8 +143,8 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                         decoration: BoxDecoration(
                           border: Border(
                             right: BorderSide(
-                              width: 3,
-                              color: Theme.of(context).colorScheme.secondary,
+                              width: 5,
+                              color: setL.effort?.getColor() ?? Theme.of(context).colorScheme.secondary,
                             )
                           ),
                         ),
@@ -211,12 +211,15 @@ class _SetConstructorState extends State<SetConstructor> {
   late final TextEditingController _restController;
   String? _restErrorText;
 
+  Effort? _effort;
+
   @override
   void initState() {
     super.initState();
     _repsFocusNode = FocusNode();
     _repsController = TextEditingController(text: widget.setLog?.reps.toString());
     _restController = TextEditingController(text: defaultRest.inSeconds.toString());
+    _effort = widget.setLog?.effort;
 
     _repsFocusNode.requestFocus();
   }
@@ -265,6 +268,7 @@ class _SetConstructorState extends State<SetConstructor> {
       height: MediaQuery.of(context).size.height * 0.7,
       padding: const .all(5),
       child: Column(
+        spacing: 10,
         children: [
           const SizedBox(height: 20),
 
@@ -280,8 +284,6 @@ class _SetConstructorState extends State<SetConstructor> {
             onChanged: _validateReps,
           ),
 
-          const SizedBox(height: 5),
-
           TextField(
             controller: _restController,
             keyboardType: .numberWithOptions(),
@@ -291,6 +293,41 @@ class _SetConstructorState extends State<SetConstructor> {
               errorText: _restErrorText,
             ),
             onChanged: _validateRest,
+          ),
+
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<Effort>(
+              showSelectedIcon: false,
+              emptySelectionAllowed: true,
+              segments: Effort.values.map<ButtonSegment<Effort>>((value) {
+                return ButtonSegment(
+                  value: value,
+                  label: Text(value.to_string()),
+                );
+              }).toList(),
+              selected: (_effort != null)
+                ? {_effort!}
+                : {},
+              onSelectionChanged: (Set<Effort> newSelection) {
+                setState(() {
+                  _effort = newSelection.first;
+                });
+              },
+              style: SegmentedButton.styleFrom(
+                foregroundColor: _effort?.getColor(),
+                selectedBackgroundColor: Colors.black.withAlpha(0),
+                selectedForegroundColor: _effort?.getColor(),
+                shape: RoundedRectangleBorder(
+                  borderRadius: .circular(12),
+                ),
+                side: BorderSide(
+                  color: (_effort != null)
+                    ? _effort!.getColor()
+                    : Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
+            ),
           ),
 
           const Spacer(),
@@ -319,7 +356,10 @@ class _SetConstructorState extends State<SetConstructor> {
                       return;
                     }
 
-                    final setL = SetLog(reps: reps);
+                    final setL = SetLog(
+                      reps: reps,
+                      effort: _effort,
+                    );
                     Navigator.pop(context, (setL, rest));
                   },
                   child: Text("Done"),

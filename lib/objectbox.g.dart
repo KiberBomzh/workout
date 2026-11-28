@@ -133,7 +133,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(4, 857286348962950264),
     name: 'SetLog',
-    lastPropertyId: const obx_int.IdUid(3, 545622698253577908),
+    lastPropertyId: const obx_int.IdUid(4, 275971931989256470),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -154,6 +154,12 @@ final _entities = <obx_int.ModelEntity>[
       obx_int.ModelProperty(
         id: const obx_int.IdUid(3, 545622698253577908),
         name: 'reps',
+        type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(4, 275971931989256470),
+        name: 'dbEffort',
         type: 6,
         flags: 0,
       ),
@@ -395,10 +401,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (SetLog object, fb.Builder fbb) {
-        fbb.startTable(4);
+        fbb.startTable(5);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.exerciseLog.targetId);
         fbb.addInt64(2, object.reps);
+        fbb.addInt64(3, object.dbEffort);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -417,7 +424,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
           8,
           0,
         );
-        final object = SetLog(id: idParam, reps: repsParam);
+        final object = SetLog(id: idParam, reps: repsParam)
+          ..dbEffort = const fb.Int64Reader().vTableGetNullable(
+            buffer,
+            rootOffset,
+            10,
+          );
         object.exerciseLog.targetId = const fb.Int64Reader().vTableGet(
           buffer,
           rootOffset,
@@ -517,5 +529,10 @@ class SetLog_ {
   /// See [SetLog.reps].
   static final reps = obx.QueryIntegerProperty<SetLog>(
     _entities[3].properties[2],
+  );
+
+  /// See [SetLog.dbEffort].
+  static final dbEffort = obx.QueryIntegerProperty<SetLog>(
+    _entities[3].properties[3],
   );
 }
