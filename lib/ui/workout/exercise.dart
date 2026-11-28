@@ -164,19 +164,19 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
               child: InkWell(
                 borderRadius: .circular(8),
                 onTap: () async {
-                  final maybeSet = await showModalBottomSheet<SetLog?>(
+                  final maybe = await showModalBottomSheet<(SetLog, Duration)>(
                     context: context,
                     isScrollControlled: true,
                     builder: (context) { 
                       return SetConstructor();
                     },
                   );
-                      
-                  if (maybeSet != null) {
-                    setState(() => widget.exercise.sets.add(maybeSet));
+                  if (maybe != null) {
+                    final (setLog, rest) = maybe;
+                    setState(() => widget.exercise.sets.add(setLog));
+                    widget.onAddNewSet?.call(rest);
                   }
 
-                  widget.onAddNewSet?.call(defaultRest);
                 },
                 child: Container(
                   padding: const .all(10),
@@ -204,23 +204,58 @@ class SetConstructor extends StatefulWidget {
   State<SetConstructor> createState() => _SetConstructorState();
 }
 class _SetConstructorState extends State<SetConstructor> {
-  late final FocusNode _focusNode;
-  late final TextEditingController _controller;
-  String? _errorText;
+  late final FocusNode _repsFocusNode;
+  late final TextEditingController _repsController;
+  String? _repsErrorText;
+
+  late final TextEditingController _restController;
+  String? _restErrorText;
 
   @override
   void initState() {
     super.initState();
-    _focusNode = FocusNode();
-    _controller = TextEditingController(text: widget.setLog?.reps.toString());
+    _repsFocusNode = FocusNode();
+    _repsController = TextEditingController(text: widget.setLog?.reps.toString());
+    _restController = TextEditingController(text: defaultRest.inSeconds.toString());
 
-    _focusNode.requestFocus();
+    _repsFocusNode.requestFocus();
   }
 
   @override dispose() {
-    _focusNode.dispose();
-    _controller.dispose();
+    _repsFocusNode.dispose();
+    _repsController.dispose();
+    _restController.dispose();
     super.dispose();
+  }
+
+  int? _validateReps(String value) {
+    final v = int.tryParse(value);
+    if (v == null) {
+      setState(() => _repsErrorText = "Reps value must be integer!");
+      return null;
+    }
+    if (v < 1) {
+      setState(() => _repsErrorText = "Reps value must be bigger than 0!");
+      return null;
+    }
+
+    setState(() => _repsErrorText = null);
+    return v;
+  }
+
+  Duration? _validateRest(String value) {
+    final v = int.tryParse(value);
+    if (v == null) {
+      setState(() => _restErrorText = "Rest value must be integer!");
+      return null;
+    }
+    if (v < 1) {
+      setState(() => _restErrorText = "Reps value must be bigger than 0!");
+      return null;
+    }
+
+    setState(() => _restErrorText = null);
+    return Duration(seconds: v);
   }
 
   @override
@@ -232,15 +267,30 @@ class _SetConstructorState extends State<SetConstructor> {
       child: Column(
         children: [
           const SizedBox(height: 20),
+
           TextField(
-            controller: _controller,
-            focusNode: _focusNode,
+            controller: _repsController,
+            focusNode: _repsFocusNode,
             keyboardType: .numberWithOptions(),
             decoration: InputDecoration(
               border: OutlineInputBorder(),
               hintText: "Reps...",
-              errorText: _errorText,
+              errorText: _repsErrorText,
             ),
+            onChanged: _validateReps,
+          ),
+
+          const SizedBox(height: 5),
+
+          TextField(
+            controller: _restController,
+            keyboardType: .numberWithOptions(),
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              hintText: "Rest (in seconds)...",
+              errorText: _restErrorText,
+            ),
+            onChanged: _validateRest,
           ),
 
           const Spacer(),
@@ -259,19 +309,18 @@ class _SetConstructorState extends State<SetConstructor> {
                     backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
                   ),
                   onPressed: () {
-                    final valueStr = _controller.text;
-                    final value = int.tryParse(valueStr);
-                    if (value == null) {
-                      setState(() => _errorText = "Reps value must be integer!");
-                      return;
-                    }
-                    if (value < 1) {
-                      setState(() => _errorText = "Reps value must be bigger than 0!");
+                    final reps = _validateReps(_repsController.text);
+                    if (reps == null) {
                       return;
                     }
 
-                    final setL = SetLog(reps: value);
-                    Navigator.pop(context, setL);
+                    final rest = _validateRest(_restController.text);
+                    if (rest == null) {
+                      return;
+                    }
+
+                    final setL = SetLog(reps: reps);
+                    Navigator.pop(context, (setL, rest));
                   },
                   child: Text("Done"),
                 ),
