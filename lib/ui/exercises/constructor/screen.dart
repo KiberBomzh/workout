@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:workout/data/exercise.dart';
 import 'package:workout/utils/services/store.dart';
 import './widget.dart';
 
 
 class ExerciseConstructorScreen extends StatelessWidget {
-  const ExerciseConstructorScreen({super.key});
+  final Exercise? exercise;
+  const ExerciseConstructorScreen({
+    super.key,
+    this.exercise,
+  });
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -13,6 +18,7 @@ class ExerciseConstructorScreen extends StatelessWidget {
       child: Padding(
         padding: const .all(5),
         child: ExerciseConstructor(
+          exercise: exercise,
           onCancel: () => Navigator.pop(context),
           onDone: (exercise) {
             Boxes.exercises.put(exercise);

@@ -9,8 +9,8 @@ class Exercise {
   @Id()
   int id;
 
-  final String name;
-  final String description;
+  String name;
+  String description;
 
   Exercise({
     this.id = 0,

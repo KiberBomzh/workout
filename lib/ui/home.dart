@@ -65,7 +65,13 @@ class _HomeState extends State<Home> {
             child: InkWell(
               onTap: () => Navigator.push(context,
                 MaterialPageRoute(
-                  builder: (context) => const ExercisesScreen(),
+                  builder: (context) => ExercisesScreen(
+                    onPressed: (exercise) => Navigator.push(context,
+                      MaterialPageRoute(
+                        builder: (context) => ExerciseConstructorScreen(exercise: exercise),
+                      ),
+                    ),
+                  ),
                 ),
               ),
               child: Padding(
@@ -89,7 +95,13 @@ class _HomeState extends State<Home> {
           ),
 
           Expanded(
-            child: ExercisesWidget(),
+            child: ExercisesWidget(
+              onPressed: (exercise) => Navigator.push(context,
+                MaterialPageRoute(
+                  builder: (context) => ExerciseConstructorScreen(exercise: exercise),
+                ),
+              ),
+            ),
           ),
         ],
       ),

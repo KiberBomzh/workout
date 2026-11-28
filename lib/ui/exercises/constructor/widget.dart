@@ -4,6 +4,7 @@ import 'package:workout/data/exercise.dart';
 
 
 class ExerciseConstructor extends StatefulWidget {
+  final Exercise? exercise;
   final VoidCallback? onCancel;
   final Function(Exercise exercise)? onDone;
 
@@ -11,6 +12,7 @@ class ExerciseConstructor extends StatefulWidget {
     super.key,
     required this.onCancel,
     required this.onDone,
+    this.exercise,
   });
 
   @override
@@ -24,8 +26,11 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController();
-    _descriptionController = TextEditingController();
+
+    final name = widget.exercise?.name;
+    final description = widget.exercise?.description;
+    _nameController = TextEditingController(text: name);
+    _descriptionController = TextEditingController(text: description);
   }
 
   @override
@@ -68,12 +73,21 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
             ElevatedButton(
               onPressed: (widget.onDone == null)
                 ? null
-                : () => widget.onDone?.call(
-                  Exercise(
-                    name: _nameController.text,
-                    description: _descriptionController.text,
-                  ),
-                ),
+                : () {
+                  final Exercise exercise;
+                  if (widget.exercise == null) {
+                    exercise = Exercise(
+                      name: _nameController.text,
+                      description: _descriptionController.text,
+                    );
+                  } else {
+                    exercise = widget.exercise!;
+                    exercise.name = _nameController.text;
+                    exercise.description = _descriptionController.text;
+                  }
+
+                  widget.onDone?.call(exercise);
+                },
               child: Text("Done"),
             ),
           ],
