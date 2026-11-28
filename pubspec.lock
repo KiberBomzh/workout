@@ -243,6 +243,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_ringtone_player_plus:
+    dependency: "direct main"
+    description:
+      name: flutter_ringtone_player_plus
+      sha256: "0833b0bb9fd2c35fb7ac6e9e89fafcd3ccb2197b6144c15ac15583e72b630b0d"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter

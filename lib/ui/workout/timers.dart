@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_ringtone_player_plus/flutter_ringtone_player_plus.dart';
+
 
 const String _defaultDisplayTime = '0:00:00';
 const String _defaultRestDisplayTime = '00:00';
@@ -29,6 +31,7 @@ class TimersWidgetState extends State<TimersWidget> {
   final Stopwatch _exerciseStopwatch = Stopwatch();
   String _exerciseTimeDisplay = _defaultDisplayTime;
 
+  late final RingtonePlayer _ringtonePlayer;
   Timer? _restTimer;
   DateTime? _restStart;
   late Duration _currentRest = widget.defaultRest;
@@ -41,6 +44,7 @@ class TimersWidgetState extends State<TimersWidget> {
   void initState() {
     super.initState();
     _totalStopwatch.start();
+    _ringtonePlayer = RingtonePlayer();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) {
         setState(() {
@@ -83,6 +87,12 @@ class TimersWidgetState extends State<TimersWidget> {
     _restTimer = Timer(rest, () {
       _restStart = null;
       _restTimeDisplay = _defaultRestDisplayTime;
+      _ringtonePlayer.play(
+        const RingtoneSource.asset('assets/sounds/beep.wav'),
+        options: const PlaybackOptions(
+          usage: .alarm,
+        ),
+      );
     });
   });
 
