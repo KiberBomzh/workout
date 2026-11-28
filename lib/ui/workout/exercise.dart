@@ -73,9 +73,11 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
               Text(widget.exercise.exercise.target?.name ?? ''),
               const Spacer(),
 
-              if (widget.isCurrent && widget.exercise.sets.isNotEmpty)
+              if (widget.isCurrent)
                 IconButton(
-                  onPressed: widget.onFinish,
+                  onPressed: (widget.exercise.sets.isNotEmpty)
+                    ? widget.onFinish
+                    : null,
                   style: IconButton.styleFrom(
                     foregroundColor: Theme.of(context).colorScheme.primary,
                   ),
