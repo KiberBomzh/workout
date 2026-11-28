@@ -8,11 +8,13 @@ import 'package:workout/utils/services/store.dart';
 
 
 class WorkoutWidget extends StatefulWidget {
+  final WorkoutLog? workout;
   final Function(Duration)? onAddNewSet;
   final Function(bool)? onFinishExerciseHook; // bool = if there's unfinished exercises yet
 
   const WorkoutWidget({
     super.key,
+    this.workout,
     this.onAddNewSet,
     this.onFinishExerciseHook,
   });
@@ -25,6 +27,14 @@ class WorkoutWidgetState extends State<WorkoutWidget> {
   final List<ExerciseLog> _exercises = [];
   final List<ExerciseLog> _finishedExercises = [];
   ExerciseLog? _currentExercise;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.workout != null) {
+      _finishedExercises.addAll(widget.workout!.exercises);
+    }
+  }
 
   void addNewExercise(VoidCallback? startExerciseStopwatch) {
     Navigator.push(context,
@@ -59,7 +69,7 @@ class WorkoutWidgetState extends State<WorkoutWidget> {
   Widget build(BuildContext context) {
     if (_exercises.isEmpty && _currentExercise == null && _finishedExercises.isEmpty) {
       return Center(
-        child: Text("There's no exercises here. Add something"),
+        child: Text("There's no exercises here"),
       );
     }
 

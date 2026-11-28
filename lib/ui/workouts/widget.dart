@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:workout/objectbox.g.dart';
 
+import '../workout/screen.dart';
+
 import 'package:workout/data/workout.dart';
 import 'package:workout/utils/services/store.dart';
 
@@ -62,7 +64,16 @@ class WorkoutsWidget extends StatelessWidget {
                   borderRadius: .circular(8),
                 ),
                 child: InkWell(
-                  onTap: () {}, // TODO: open workout
+                  onTap: () => Navigator.push(context,
+                    MaterialPageRoute(
+                      builder: (context) => WorkoutScreen(
+                        workout: workout,
+                        showDuration: true,
+                        showTimers: false,
+                        showBottomBarButtons: false,
+                      ),
+                    ),
+                  ),
                   child: Padding(
                     padding: const .all(5),
                     child: Row(

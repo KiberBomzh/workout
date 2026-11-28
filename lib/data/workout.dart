@@ -25,5 +25,12 @@ class WorkoutLog {
     required this.date,
     required this.durationInSeconds,
   });
+
+  Duration get duration => Duration(seconds: durationInSeconds);
+  String get durationStr {
+    final duration = this.duration.toString();
+    final index = duration.indexOf('.');
+    return duration.substring(0, index);
+  }
 }
 

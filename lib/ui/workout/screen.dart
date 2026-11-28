@@ -3,11 +3,26 @@ import 'package:material_ui/material_ui.dart';
 import './widget.dart';
 import './timers.dart';
 
+import 'package:workout/data/workout.dart';
+
 
 const Duration defaultRest = Duration(minutes: 2);
 
 class WorkoutScreen extends StatefulWidget {
-  const WorkoutScreen({super.key});
+  final WorkoutLog? workout;
+  final bool showTimers;
+  final bool showBottomBarButtons; // add exercise and done workout
+  final bool showDuration;
+
+  const WorkoutScreen({
+    super.key,
+    this.workout,
+    this.showTimers = true,
+    this.showBottomBarButtons = true,
+    this.showDuration = false,
+  }) : 
+    assert( !(showTimers && showDuration) ),
+    assert( !(showDuration && workout == null) );
 
   @override
   State<WorkoutScreen> createState() => _WorkoutScreenState();
@@ -29,6 +44,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
             Expanded(
               child: WorkoutWidget(
                 key: _workoutKey,
+                workout: widget.workout,
                 onAddNewSet: (rest) {
                   _timersKey.currentState?.addNewSet(rest);
                 },
@@ -39,44 +55,61 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
               ),
             ),
 
+            if (widget.showTimers || widget.showBottomBarButtons || (widget.showDuration && widget.workout != null) )
+              _buildBottomBar(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBottomBar() {
+    return Container(
+      padding: const .all(10),
+      decoration: BoxDecoration(
+        borderRadius: const .vertical(top: .circular(20)),
+        color: Theme.of(context).colorScheme.surfaceContainer,
+      ),
+      child: Row(
+        children: [
+          if (widget.showTimers)
+            TimersWidget(
+              key: _timersKey,
+              defaultRest: defaultRest,
+              isThereCurrentExercise: false,
+            ),
+          if (widget.showDuration)
             Container(
               padding: const .all(10),
               decoration: BoxDecoration(
-                borderRadius: const .vertical(top: .circular(20)),
-                color: Theme.of(context).colorScheme.surfaceContainer,
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                borderRadius: .circular(8),
               ),
-              child: Row(
-                children: [
-                  TimersWidget(
-                    key: _timersKey,
-                    defaultRest: defaultRest,
-                    isThereCurrentExercise: false,
-                  ),
-                  const Spacer(),
+              child: Text("Total duration: ${widget.workout!.durationStr}"),
+            ),
+          const Spacer(),
 
-                  IconButton(
-                    icon: const Icon(Icons.done),
-                    onPressed: () {
-                      final elapsed = _timersKey.currentState?.getTotalElapsed();
-                      if (elapsed != null) {
-                        _workoutKey.currentState?.finish(elapsed);
-                        Navigator.pop(context);
-                      }
-                    },
-                  ),
+          if (widget.showBottomBarButtons) ...[
+            IconButton(
+              icon: const Icon(Icons.done),
+              onPressed: () {
+                final elapsed = _timersKey.currentState?.getTotalElapsed();
+                if (elapsed != null) {
+                  _workoutKey.currentState?.finish(elapsed);
+                  Navigator.pop(context);
+                }
+              },
+            ),
 
-                  IconButton(
-                    icon: const Icon(Icons.add),
-                    onPressed: () => _workoutKey.currentState?.addNewExercise(() {
-                      _timersKey.currentState?.startExerciseStopwatch();
-                      _timersKey.currentState?.setCurrentExercise(true);
-                    }),
-                  ),
-                ],
-              ),
-            )
+            IconButton(
+              icon: const Icon(Icons.add),
+              onPressed: () => _workoutKey.currentState?.addNewExercise(() {
+                _timersKey.currentState?.startExerciseStopwatch();
+                _timersKey.currentState?.setCurrentExercise(true);
+              }),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
