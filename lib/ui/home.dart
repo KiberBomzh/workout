@@ -58,7 +58,7 @@ class _HomeState extends State<Home> {
     );
   }
 
-  Widget _buildExercises() {
+  Widget _buildInContainer({required Widget child}) {
     return Container(
       margin: const .all(10),
       padding: const .all(5),
@@ -66,6 +66,12 @@ class _HomeState extends State<Home> {
         color: Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: .circular(8),
       ),
+      child: child,
+    );
+  }
+
+  Widget _buildExercises() {
+    return _buildInContainer(
       child: Column(
         children: [
           Material(
@@ -121,16 +127,8 @@ class _HomeState extends State<Home> {
   }
 
   Widget _buildWorkouts() {
-    return Container(
-      width: double.infinity,
-      margin: const .all(10),
-      padding: const .all(5),
-      decoration: BoxDecoration(
-        borderRadius: .circular(8),
-        color: Theme.of(context).colorScheme.surfaceContainer,
-      ),
+    return _buildInContainer(
       child: Column(
-        crossAxisAlignment: .start,
         children: [
           Material(
             color: Theme.of(context).colorScheme.surfaceContainer,
