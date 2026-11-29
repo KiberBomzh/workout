@@ -117,7 +117,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                 borderRadius: .circular(8),
                 onTap: (widget.isCurrent)
                   ? () async {
-                    final maybeSet = await showModalBottomSheet<SetLog?>(
+                    final maybe = await showModalBottomSheet<(SetLog, Duration)?>(
                       context: context,
                       isScrollControlled: true,
                       builder: (context) { 
@@ -125,10 +125,11 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                       },
                     );
                       
-                    if (maybeSet != null) {
+                    if (maybe != null) {
+                      final (setLog, rest) = maybe;
                       setState(() {
                         widget.exercise.sets.removeAt(index);
-                        widget.exercise.sets.insert(index, maybeSet);
+                        widget.exercise.sets.insert(index, setLog);
                       });
                     }
                   }
@@ -164,7 +165,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
               child: InkWell(
                 borderRadius: .circular(8),
                 onTap: () async {
-                  final maybe = await showModalBottomSheet<(SetLog, Duration)>(
+                  final maybe = await showModalBottomSheet<(SetLog, Duration)?>(
                     context: context,
                     isScrollControlled: true,
                     builder: (context) { 
