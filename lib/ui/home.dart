@@ -19,6 +19,8 @@ class Home extends StatefulWidget {
   State<Home> createState() => _HomeState();
 }
 class _HomeState extends State<Home> {
+  int _currentPageIndex = 1;
+
   void _startWorkout() => Navigator.push(context,
     MaterialPageRoute(
       builder: (context) => const WorkoutScreen(),
@@ -29,19 +31,29 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              flex: 5,
-              child: _buildExercises(),
-            ),
-
-            Expanded(
-              flex: 2,
-              child: _buildWorkouts(),
-            ),
-          ],
-        ),
+        child: [
+          _buildExercises(),
+          _buildWorkouts(),
+          _buildSettings(),
+        ][_currentPageIndex],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentPageIndex,
+        onDestinationSelected: (index) => setState(() => _currentPageIndex = index),
+        destinations: [
+          NavigationDestination(
+            label: "Exercises",
+            icon: Icon(Icons.book),
+          ),
+          NavigationDestination(
+            label: "Workouts",
+            icon: Icon(Icons.fitness_center),
+          ),
+          NavigationDestination(
+            label: "Settings",
+            icon: Icon(Icons.settings),
+          ),
+        ],
       ),
     );
   }
@@ -177,6 +189,12 @@ class _HomeState extends State<Home> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildSettings() {
+    return Center(
+      child: Text("Хуй там! Потом сделаю"),
     );
   }
 }
