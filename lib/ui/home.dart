@@ -33,7 +33,19 @@ class _HomeState extends State<Home> {
       body: SafeArea(
         child: [
           _buildExercises(),
-          _buildWorkouts(),
+          Column(
+            children: [
+              Expanded(
+                flex: 3,
+                child: _buildInContainer(
+                  child: WorkoutsCalendar(),
+                ),
+              ),
+              Expanded(
+                child: _buildWorkouts(),
+              ),
+            ],
+          ),
           _buildSettings(),
         ][_currentPageIndex],
       ),
@@ -193,6 +205,78 @@ class _HomeState extends State<Home> {
   Widget _buildSettings() {
     return Center(
       child: Text("Хуй там! Потом сделаю"),
+    );
+  }
+}
+
+class WorkoutsCalendar extends StatefulWidget {
+  const WorkoutsCalendar({super.key});
+
+  @override
+  State<WorkoutsCalendar> createState() => _WorkoutsCalendarState();
+}
+
+class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
+  int _getDaysInMonth(int month) {
+    final maxDays = 31;
+    final date = DateTime.now().toUtc().copyWith(day: 1, month: month);
+    final nextMonth = date.add(Duration(days: maxDays));
+    return maxDays - (nextMonth.day - 1);
+  }
+
+  int _getMaxWeeksInMonth(int month) {
+    final firstDay = 1;
+    final lastDay = _getDaysInMonth(month);
+    final firstDayDate = DateTime.now().copyWith(day: firstDay);
+    final firstWeekDay = firstDayDate.weekday;
+    final lastWeekDay = ((lastDay - 1) % 7) + firstWeekDay;
+    
+    final s = firstDay + (7 - firstWeekDay);
+    final e = lastDay - lastWeekDay;
+    final int weeks = (((lastDay - s - e) / 7) as int) + 2;
+    return weeks;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now().toUtc();
+    final daysInMonth = _getDaysInMonth(now.month);
+    final firstDay = now.copyWith(day: 1);
+    final lastDay = now.copyWith(day: daysInMonth);
+    final daysBefore = firstDay.weekday - 1;
+    final daysAfter = 7 - lastDay.weekday;
+    final daysInPrevMonth = _getDaysInMonth(firstDay.subtract(Duration(days: 1)).month);
+
+    return GridView(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 7,
+      ),
+      children: [
+        ...List<Widget>.generate(daysBefore, (index) {
+          final day = daysInPrevMonth - (daysBefore - (index + 1));
+          return _buildDay(day);
+        }),
+
+        ...List<Widget>.generate(daysInMonth, (index) {
+          final day = index + 1;
+          return _buildDay(day);
+        }),
+
+        ...List<Widget>.generate(daysAfter, (index) {
+          final day = index + 1;
+          return _buildDay(day);
+        }),
+      ],
+    );
+  }
+
+  Widget _buildDay(int day) {
+    return Card(
+      child: Center(
+        child: Text(day.toString()),
+      ),
     );
   }
 }
