@@ -21,26 +21,13 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   int _currentPageIndex = 1;
 
-  void _startWorkout() => Navigator.push(context,
-    MaterialPageRoute(
-      builder: (context) => const WorkoutScreen(),
-    )
-  );
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: [
         _buildExercises(),
-        SingleChildScrollView(
-          child: Column(
-            children: [
-              WorkoutsCalendar(),
-              _buildWorkouts(),
-            ],
-          ),
-        ),
+        WorkoutsPage(),
         _buildSettings(),
         ][_currentPageIndex],
       ),
@@ -133,10 +120,73 @@ class _HomeState extends State<Home> {
     );
   }
 
-  Widget _buildWorkouts() {
-    final now = DateTime.now();
 
-    return _buildInContainer(
+  Widget _buildSettings() {
+    return Center(
+      child: Text("Хуй там! Потом сделаю"),
+    );
+  }
+}
+
+class WorkoutsPage extends StatefulWidget {
+  const WorkoutsPage({super.key});
+
+  @override
+  State<WorkoutsPage> createState() => _WorkoutsPageState();
+}
+class _WorkoutsPageState extends State<WorkoutsPage> {
+  DateTime _currentDate = DateTime.now();
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          WorkoutsCalendar(
+            date: _currentDate,
+            onDateChanged: (newDate) => setState(() => _currentDate = newDate),
+          ),
+
+          const SizedBox(height: 10),
+
+          DayWorkouts(
+            date: _currentDate,
+            onNeedResetDate: () => setState(() => _currentDate = DateTime.now()),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class DayWorkouts extends StatelessWidget {
+  final VoidCallback? onNeedResetDate;
+  final DateTime date;
+
+  const DayWorkouts({
+    super.key,
+    required this.date,
+    this.onNeedResetDate,
+  });
+
+  void _startWorkout(BuildContext context) {
+    Navigator.push(context,
+      MaterialPageRoute(
+        builder: (context) => const WorkoutScreen(),
+      )
+    );
+    onNeedResetDate?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const .only(bottom: 10, left: 10, right: 10),
+      padding: const .all(5),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        borderRadius: .circular(8),
+      ),
       child: Column(
         children: [
           Material(
@@ -158,9 +208,9 @@ class _HomeState extends State<Home> {
                 child: Row(
                   mainAxisAlignment: .spaceBetween,
                   children: [
-                    Text("Workouts today"),
+                    Text("Workouts"),
                     IconButton(
-                      onPressed: _startWorkout,
+                      onPressed: () => _startWorkout(context),
                       icon: const Icon(Icons.add),
                     ),
                   ],
@@ -175,12 +225,12 @@ class _HomeState extends State<Home> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             query: Boxes.workouts.query(WorkoutLog_.date.betweenDate(
-              now.copyWith(
+              date.copyWith(
                 hour: 0,
                 minute: 0,
                 second: 0,
               ),
-              now.copyWith(
+              date.copyWith(
                 hour: 23,
                 minute: 59,
                 second: 59,
@@ -191,7 +241,7 @@ class _HomeState extends State<Home> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
                 ),
-                onPressed: _startWorkout,
+                onPressed: () => _startWorkout(context),
                 child: Text("Start workout"),
               ),
             ),
@@ -200,23 +250,22 @@ class _HomeState extends State<Home> {
       ),
     );
   }
+}
 
-  Widget _buildSettings() {
-    return Center(
-      child: Text("Хуй там! Потом сделаю"),
-    );
+class WorkoutsCalendar extends StatelessWidget {
+  final DateTime date;
+  final Function(DateTime)? onDateChanged;
+
+  const WorkoutsCalendar({
+    super.key,
+    required this.date,
+    this.onDateChanged,
+  });
+
+  void _changeMonth(int newMonth) {
+    final newDate = date.copyWith(month: newMonth, day: 1);
+    onDateChanged?.call(newDate);
   }
-}
-
-class WorkoutsCalendar extends StatefulWidget {
-  const WorkoutsCalendar({super.key});
-
-  @override
-  State<WorkoutsCalendar> createState() => _WorkoutsCalendarState();
-}
-
-class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
-  DateTime _currentDate = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
@@ -236,9 +285,9 @@ class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
                 const SizedBox(width: 5),
                 InkWell(
                   borderRadius: .circular(8),
-                  onTap: () => setState(() {
-                    _currentDate = _currentDate.copyWith(month: _currentDate.month - 1, day: 1);
-                  }),
+                  onTap: (onDateChanged != null)
+                    ? () => _changeMonth(date.month - 1)
+                    : null,
                   child: Padding(
                     padding: const .all(10),
                     child: Icon(Icons.chevron_left),
@@ -246,16 +295,16 @@ class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
                 ),
                 const Spacer(),
 
-                Text('${Calendar.monthToString(_currentDate.month)} ${_currentDate.year}',
+                Text('${Calendar.monthToString(date.month)} ${date.year}',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
 
                 const Spacer(),
                 InkWell(
                   borderRadius: .circular(8),
-                  onTap: () => setState(() {
-                    _currentDate = _currentDate.copyWith(month: _currentDate.month + 1, day: 1);
-                  }),
+                  onTap: (onDateChanged != null)
+                    ? () => _changeMonth(date.month + 1)
+                    : null,
                   child: Padding(
                     padding: const .all(10),
                     child: Icon(Icons.chevron_right),
@@ -268,14 +317,10 @@ class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
           const SizedBox(height: 5),
 
           Calendar(
-            day: _currentDate.day,
-            month: _currentDate.month,
-            year: _currentDate.year,
-            onTap: (newDate) {
-              setState(() {
-                _currentDate = newDate;
-              });
-            },
+            day: date.day,
+            month: date.month,
+            year: date.year,
+            onTap: onDateChanged,
           ),
         ]
       ),
