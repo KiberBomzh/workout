@@ -35,11 +35,14 @@ class _HomeState extends State<Home> {
           _buildExercises(),
           Column(
             children: [
-              Expanded(
-                flex: 3,
-                child: _buildInContainer(
-                  child: WorkoutsCalendar(),
+              Container(
+                margin: const .only(top: 10, left: 10, right: 10),
+                padding: const .all(5),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainer,
+                  borderRadius: .circular(8),
                 ),
+                child: WorkoutsCalendar(),
               ),
               Expanded(
                 child: _buildWorkouts(),
@@ -224,19 +227,6 @@ class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
     return maxDays - (nextMonth.day - 1);
   }
 
-  int _getMaxWeeksInMonth(int month) {
-    final firstDay = 1;
-    final lastDay = _getDaysInMonth(month);
-    final firstDayDate = DateTime.now().copyWith(day: firstDay);
-    final firstWeekDay = firstDayDate.weekday;
-    final lastWeekDay = ((lastDay - 1) % 7) + firstWeekDay;
-    
-    final s = firstDay + (7 - firstWeekDay);
-    final e = lastDay - lastWeekDay;
-    final int weeks = (((lastDay - s - e) / 7) as int) + 2;
-    return weeks;
-  }
-
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now().toUtc();
@@ -246,36 +236,64 @@ class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
     final daysBefore = firstDay.weekday - 1;
     final daysAfter = 7 - lastDay.weekday;
     final daysInPrevMonth = _getDaysInMonth(firstDay.subtract(Duration(days: 1)).month);
+    final daysTotal = daysBefore + daysInMonth + daysAfter;
+    final weeks = (daysTotal / 7).toInt();
 
-    return GridView(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 7,
-      ),
-      children: [
-        ...List<Widget>.generate(daysBefore, (index) {
-          final day = daysInPrevMonth - (daysBefore - (index + 1));
-          return _buildDay(day);
-        }),
+    return Table(
+      children: List.generate(weeks, (weekIndex) {
+        if (weekIndex == 0) {
+          return TableRow(
+            children: [
+              ...List.generate(daysBefore, (index) {
+                final day = daysInPrevMonth - (daysBefore - (index + 1));
+                return _buildDay(day);
+              }),
 
-        ...List<Widget>.generate(daysInMonth, (index) {
-          final day = index + 1;
-          return _buildDay(day);
-        }),
+              ...List.generate(7 - daysBefore, (index) {
+                final day = index + 1;
+                return _buildDay(day);
+              }),
+            ],
+          );
 
-        ...List<Widget>.generate(daysAfter, (index) {
-          final day = index + 1;
-          return _buildDay(day);
-        }),
-      ],
+        } else if (weekIndex == (weeks - 1)) {
+          return TableRow(
+            children: [
+              ...List.generate(7 - daysAfter, (index) {
+                final day = daysInMonth - ( (7 - daysAfter) - (index + 1) );
+                return _buildDay(day);
+              }),
+
+              ...List.generate(daysAfter, (index) {
+                final day = index + 1;
+                return _buildDay(day);
+              }),
+            ],
+          );
+
+        } else {
+          return TableRow(
+            children: List.generate(7, (dayIndex) {
+              final day = (dayIndex + 1) + (7 * (weekIndex)) - daysBefore;
+              return _buildDay(day);
+            }).toList(),
+          );
+        }
+      }),
     );
   }
 
   Widget _buildDay(int day) {
-    return Card(
-      child: Center(
-        child: Text(day.toString()),
+    return AspectRatio(
+      aspectRatio: 1 / 1,
+      child: Card(
+        clipBehavior: .antiAlias,
+        child: InkWell(
+          onTap: () {},
+          child: Center(
+            child: Text(day.toString()),
+          ),
+        ),
       ),
     );
   }
