@@ -26,9 +26,9 @@ class _HomeState extends State<Home> {
     return Scaffold(
       body: SafeArea(
         child: [
-        _buildExercises(),
-        WorkoutsPage(),
-        _buildSettings(),
+          ExercisesPage(),
+          WorkoutsPage(),
+          SettingsPage(),
         ][_currentPageIndex],
       ),
       bottomNavigationBar: NavigationBar(
@@ -51,8 +51,13 @@ class _HomeState extends State<Home> {
       ),
     );
   }
+}
 
-  Widget _buildInContainer({required Widget child}) {
+class ExercisesPage extends StatelessWidget {
+  const ExercisesPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       margin: const .all(10),
       padding: const .all(5),
@@ -60,12 +65,6 @@ class _HomeState extends State<Home> {
         color: Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: .circular(8),
       ),
-      child: child,
-    );
-  }
-
-  Widget _buildExercises() {
-    return _buildInContainer(
       child: Column(
         children: [
           Material(
@@ -117,13 +116,6 @@ class _HomeState extends State<Home> {
           ),
         ],
       ),
-    );
-  }
-
-
-  Widget _buildSettings() {
-    return Center(
-      child: Text("Хуй там! Потом сделаю"),
     );
   }
 }
@@ -476,5 +468,15 @@ class Calendar extends StatelessWidget {
       }),
     );
   }
+}
 
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text("Хуй там! Потом сделаю"),
+    );
+  }
 }
