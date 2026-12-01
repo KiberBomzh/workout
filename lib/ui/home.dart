@@ -32,8 +32,9 @@ class _HomeState extends State<Home> {
     return Scaffold(
       body: SafeArea(
         child: [
-          _buildExercises(),
-          Column(
+        _buildExercises(),
+        SingleChildScrollView(
+          child: Column(
             children: [
               Container(
                 margin: const .only(top: 10, left: 10, right: 10),
@@ -44,12 +45,11 @@ class _HomeState extends State<Home> {
                 ),
                 child: WorkoutsCalendar(),
               ),
-              Expanded(
-                child: _buildWorkouts(),
-              ),
+              _buildWorkouts(),
             ],
           ),
-          _buildSettings(),
+        ),
+        _buildSettings(),
         ][_currentPageIndex],
       ),
       bottomNavigationBar: NavigationBar(
@@ -142,6 +142,8 @@ class _HomeState extends State<Home> {
   }
 
   Widget _buildWorkouts() {
+    final now = DateTime.now();
+
     return _buildInContainer(
       child: Column(
         children: [
@@ -175,28 +177,30 @@ class _HomeState extends State<Home> {
             ),
           ),
 
-          Expanded(
-            child: WorkoutsWidget(
-              query: Boxes.workouts.query(WorkoutLog_.date.betweenDate(
-                DateTime.now().copyWith(
-                  hour: 0,
-                  minute: 0,
-                  second: 0,
+          const SizedBox(height: 5),
+
+          WorkoutsWidget(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            query: Boxes.workouts.query(WorkoutLog_.date.betweenDate(
+              now.copyWith(
+                hour: 0,
+                minute: 0,
+                second: 0,
+              ),
+              now.copyWith(
+                hour: 23,
+                minute: 59,
+                second: 59,
+              ),
+            )),
+            ifEmptyWidget: Center(
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
                 ),
-                DateTime.now().copyWith(
-                  hour: 23,
-                  minute: 59,
-                  second: 59,
-                ),
-              )),
-              ifEmptyWidget: Center(
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-                  ),
-                  onPressed: _startWorkout,
-                  child: Text("Start workout"),
-                ),
+                onPressed: _startWorkout,
+                child: Text("Start workout"),
               ),
             ),
           ),
@@ -220,24 +224,20 @@ class WorkoutsCalendar extends StatefulWidget {
 }
 
 class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
-  int _getDaysInMonth(int month) {
-    final maxDays = 31;
-    final date = DateTime.now().toUtc().copyWith(day: 1, month: month);
-    final nextMonth = date.add(Duration(days: maxDays));
-    return maxDays - (nextMonth.day - 1);
-  }
+  int _getDaysInMonth(int year, int month) =>
+    DateTime(year, month + 1, 0).day;
 
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now().toUtc();
-    final daysInMonth = _getDaysInMonth(now.month);
+    final daysInMonth = _getDaysInMonth(now.year, now.month);
     final firstDay = now.copyWith(day: 1);
     final lastDay = now.copyWith(day: daysInMonth);
     final daysBefore = firstDay.weekday - 1;
     final daysAfter = 7 - lastDay.weekday;
-    final daysInPrevMonth = _getDaysInMonth(firstDay.subtract(Duration(days: 1)).month);
+    final daysInPrevMonth = _getDaysInMonth(now.year, firstDay.subtract(Duration(days: 1)).month);
     final daysTotal = daysBefore + daysInMonth + daysAfter;
-    final weeks = (daysTotal / 7).toInt();
+    final weeks = daysTotal ~/ 7;
 
     return Table(
       children: List.generate(weeks, (weekIndex) {

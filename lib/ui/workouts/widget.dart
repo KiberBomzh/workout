@@ -11,11 +11,15 @@ import 'package:workout/utils/services/store.dart';
 class WorkoutsWidget extends StatelessWidget {
   final QueryBuilder<WorkoutLog> query;
   final Widget ifEmptyWidget;
+  final bool shrinkWrap;
+  final ScrollPhysics? physics;
 
   const WorkoutsWidget({
     super.key,
     required this.query,
     required this.ifEmptyWidget,
+    this.shrinkWrap = false,
+    this.physics,
   });
 
   String _getWithZeroBehind(int number) {
@@ -51,6 +55,8 @@ class WorkoutsWidget extends StatelessWidget {
         }
 
         return ListView.builder(
+          shrinkWrap: shrinkWrap,
+          physics: physics,
           itemCount: workouts.length,
           itemBuilder: (context, index) {
             final workout = workouts[index];
