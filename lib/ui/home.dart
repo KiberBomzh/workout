@@ -36,15 +36,7 @@ class _HomeState extends State<Home> {
         SingleChildScrollView(
           child: Column(
             children: [
-              Container(
-                margin: const .only(top: 10, left: 10, right: 10),
-                padding: const .all(5),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surfaceContainer,
-                  borderRadius: .circular(8),
-                ),
-                child: WorkoutsCalendar(),
-              ),
+              WorkoutsCalendar(),
               _buildWorkouts(),
             ],
           ),
@@ -224,14 +216,69 @@ class WorkoutsCalendar extends StatefulWidget {
 }
 
 class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
+  DateTime _currentDate = DateTime.now();
+
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
+    return Container(
+      margin: const .only(top: 10, left: 10, right: 10),
+      padding: const .all(5),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        borderRadius: .circular(8),
+      ),
+      child: Column(
+        children: [
+          Material(
+            type: .transparency,
+            child: Row(
+              children: [
+                const SizedBox(width: 5),
+                InkWell(
+                  borderRadius: .circular(8),
+                  onTap: () => setState(() {
+                    _currentDate = _currentDate.copyWith(month: _currentDate.month - 1, day: 1);
+                  }),
+                  child: Padding(
+                    padding: const .all(10),
+                    child: Icon(Icons.chevron_left),
+                  ),
+                ),
+                const Spacer(),
 
-    return Calendar(
-      day: now.day,
-      month: now.month,
-      year: now.year,
+                Text('${Calendar.monthToString(_currentDate.month)} ${_currentDate.year}',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+
+                const Spacer(),
+                InkWell(
+                  borderRadius: .circular(8),
+                  onTap: () => setState(() {
+                    _currentDate = _currentDate.copyWith(month: _currentDate.month + 1, day: 1);
+                  }),
+                  child: Padding(
+                    padding: const .all(10),
+                    child: Icon(Icons.chevron_right),
+                  ),
+                ),
+                const SizedBox(width: 5),
+              ],
+            ),
+          ),
+          const SizedBox(height: 5),
+
+          Calendar(
+            day: _currentDate.day,
+            month: _currentDate.month,
+            year: _currentDate.year,
+            onTap: (newDate) {
+              setState(() {
+                _currentDate = newDate;
+              });
+            },
+          ),
+        ]
+      ),
     );
   }
 }
@@ -241,33 +288,78 @@ class Calendar extends StatelessWidget {
   final int month;
   final int year;
 
+  final Function(DateTime)? onTap;
+
   const Calendar({
     super.key,
     required this.day,
     required this.month,
     required this.year,
+    this.onTap,
   });
 
 
   int _getDaysInMonth(int year, int month) =>
     DateTime(year, month + 1, 0).day;
 
+  static String dayToString(int day) => switch (day) {
+    DateTime.monday => 'Mon',
+    DateTime.tuesday => 'Tue',
+    DateTime.wednesday => 'Wed',
+    DateTime.thursday => 'Thu',
+    DateTime.friday => 'Fri',
+    DateTime.saturday => 'Sat',
+    DateTime.sunday => 'Sun',
+
+    _ => 'N/D',
+  };
+
+  static String monthToString(int month) => switch (month) {
+    DateTime.january => 'January',
+    DateTime.february => 'February',
+    DateTime.march => 'March',
+    DateTime.april => 'April',
+    DateTime.may => 'May',
+    DateTime.june => 'June',
+    DateTime.july => 'July',
+    DateTime.august => 'August',
+    DateTime.september => 'September',
+    DateTime.october => 'October',
+    DateTime.november => 'November',
+    DateTime.december => 'December',
+
+    _ => 'N/D',
+  };
+
   @override
   Widget build(BuildContext context) {
-    Widget buildDay(int day, {isInCurrentMonth = true}) {
+    Widget buildDay(DateTime date) {
       final colorScheme = Theme.of(context).colorScheme;
+
+      final Color backgroundColor;
+      final Color foregroundColor;
+      if (date.month != month) {
+        backgroundColor = colorScheme.surfaceContainerLow;
+        foregroundColor = colorScheme.onSurface;
+      } else if (date == DateTime(year, month, day)) {
+        backgroundColor = colorScheme.primary;
+        foregroundColor = colorScheme.onPrimary;
+      } else {
+        backgroundColor = colorScheme.surfaceContainerHigh;
+        foregroundColor = colorScheme.onSurface;
+      }
 
       return AspectRatio(
         aspectRatio: 1 / 1,
         child: Card(
-          color: (isInCurrentMonth)
-            ? colorScheme.surfaceContainerHigh
-            : colorScheme.surfaceContainerLow,
+          color: backgroundColor,
           clipBehavior: .antiAlias,
           child: InkWell(
-            onTap: () {},
+            onTap: (onTap == null)
+              ? null
+              : () => onTap?.call(date),
             child: Center(
-              child: Text(day.toString()),
+              child: Text(date.day.toString(), style: TextStyle(color: foregroundColor)),
             ),
           ),
         ),
@@ -279,7 +371,11 @@ class Calendar extends StatelessWidget {
     final lastDay = DateTime(year, month, daysInMonth);
     final daysBefore = firstDay.weekday - 1;
     final daysAfter = DateTime.daysPerWeek - lastDay.weekday;
-    final daysInPrevMonth = _getDaysInMonth(year, firstDay.subtract(Duration(days: 1)).month);
+
+    final monthBefore = firstDay.subtract(Duration(days: 1));
+    final monthAfter = lastDay.add(Duration(days: 1));
+    final daysInPrevMonth = _getDaysInMonth(year, monthBefore.month);
+
     final daysTotal = daysBefore + daysInMonth + daysAfter;
     final weeks = daysTotal ~/ DateTime.daysPerWeek;
 
@@ -289,17 +385,7 @@ class Calendar extends StatelessWidget {
         if (weekIndex == 0) {
           children = List.generate(DateTime.daysPerWeek, (index) {
             final dayIndex = index + 1;
-            final dayText = switch (dayIndex) {
-              DateTime.monday => 'Mon',
-              DateTime.tuesday => 'Tue',
-              DateTime.wednesday => 'Wed',
-              DateTime.thursday => 'Thu',
-              DateTime.friday => 'Fri',
-              DateTime.saturday => 'Sat',
-              DateTime.sunday => 'Sun',
-
-              _ => 'N/D',
-            };
+            final dayText = dayToString(dayIndex);
 
             return Center(
               child: Text(dayText),
@@ -309,12 +395,13 @@ class Calendar extends StatelessWidget {
           children = [
             ...List.generate(daysBefore, (index) {
               final day = daysInPrevMonth - (daysBefore - (index + 1));
-              return buildDay(day, isInCurrentMonth: false);
+              return buildDay(monthBefore.copyWith(day: day));
             }),
 
             ...List.generate(DateTime.daysPerWeek - daysBefore, (index) {
               final day = index + 1;
-              return buildDay(day);
+              // ignore: unnecessary_this
+              return buildDay(DateTime(this.year, this.month, day));
             }),
           ];
 
@@ -322,26 +409,27 @@ class Calendar extends StatelessWidget {
           children = [
             ...List.generate(DateTime.daysPerWeek - daysAfter, (index) {
               final day = daysInMonth - ( (DateTime.daysPerWeek - daysAfter) - (index + 1) );
-              return buildDay(day);
+              // ignore: unnecessary_this
+              return buildDay(DateTime(this.year, this.month, day));
             }),
 
             ...List.generate(daysAfter, (index) {
               final day = index + 1;
-              return buildDay(day, isInCurrentMonth: false);
+              return buildDay(monthAfter.copyWith(day: day));
             }),
           ];
 
         } else {
           children = List.generate(DateTime.daysPerWeek, (dayIndex) {
             final day = (dayIndex + 1) + (DateTime.daysPerWeek * (weekIndex - 1)) - daysBefore;
-            return buildDay(day);
+            // ignore: unnecessary_this
+            return buildDay(DateTime(this.year, this.month, day));
           });
         }
 
         return TableRow(children: children);
       }),
     );
-
   }
 
 }
