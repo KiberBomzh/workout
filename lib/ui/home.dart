@@ -224,77 +224,124 @@ class WorkoutsCalendar extends StatefulWidget {
 }
 
 class _WorkoutsCalendarState extends State<WorkoutsCalendar> {
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+
+    return Calendar(
+      day: now.day,
+      month: now.month,
+      year: now.year,
+    );
+  }
+}
+
+class Calendar extends StatelessWidget {
+  final int day;
+  final int month;
+  final int year;
+
+  const Calendar({
+    super.key,
+    required this.day,
+    required this.month,
+    required this.year,
+  });
+
+
   int _getDaysInMonth(int year, int month) =>
     DateTime(year, month + 1, 0).day;
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now().toUtc();
-    final daysInMonth = _getDaysInMonth(now.year, now.month);
-    final firstDay = now.copyWith(day: 1);
-    final lastDay = now.copyWith(day: daysInMonth);
-    final daysBefore = firstDay.weekday - 1;
-    final daysAfter = 7 - lastDay.weekday;
-    final daysInPrevMonth = _getDaysInMonth(now.year, firstDay.subtract(Duration(days: 1)).month);
-    final daysTotal = daysBefore + daysInMonth + daysAfter;
-    final weeks = daysTotal ~/ 7;
+    Widget buildDay(int day, {isInCurrentMonth = true}) {
+      final colorScheme = Theme.of(context).colorScheme;
 
-    return Table(
-      children: List.generate(weeks, (weekIndex) {
-        if (weekIndex == 0) {
-          return TableRow(
-            children: [
-              ...List.generate(daysBefore, (index) {
-                final day = daysInPrevMonth - (daysBefore - (index + 1));
-                return _buildDay(day);
-              }),
-
-              ...List.generate(7 - daysBefore, (index) {
-                final day = index + 1;
-                return _buildDay(day);
-              }),
-            ],
-          );
-
-        } else if (weekIndex == (weeks - 1)) {
-          return TableRow(
-            children: [
-              ...List.generate(7 - daysAfter, (index) {
-                final day = daysInMonth - ( (7 - daysAfter) - (index + 1) );
-                return _buildDay(day);
-              }),
-
-              ...List.generate(daysAfter, (index) {
-                final day = index + 1;
-                return _buildDay(day);
-              }),
-            ],
-          );
-
-        } else {
-          return TableRow(
-            children: List.generate(7, (dayIndex) {
-              final day = (dayIndex + 1) + (7 * (weekIndex)) - daysBefore;
-              return _buildDay(day);
-            }).toList(),
-          );
-        }
-      }),
-    );
-  }
-
-  Widget _buildDay(int day) {
-    return AspectRatio(
-      aspectRatio: 1 / 1,
-      child: Card(
-        clipBehavior: .antiAlias,
-        child: InkWell(
-          onTap: () {},
-          child: Center(
-            child: Text(day.toString()),
+      return AspectRatio(
+        aspectRatio: 1 / 1,
+        child: Card(
+          color: (isInCurrentMonth)
+            ? colorScheme.surfaceContainerHigh
+            : colorScheme.surfaceContainerLow,
+          clipBehavior: .antiAlias,
+          child: InkWell(
+            onTap: () {},
+            child: Center(
+              child: Text(day.toString()),
+            ),
           ),
         ),
-      ),
+      );
+    }
+
+    final daysInMonth = _getDaysInMonth(year, month);
+    final firstDay = DateTime(year, month, 1);
+    final lastDay = DateTime(year, month, daysInMonth);
+    final daysBefore = firstDay.weekday - 1;
+    final daysAfter = DateTime.daysPerWeek - lastDay.weekday;
+    final daysInPrevMonth = _getDaysInMonth(year, firstDay.subtract(Duration(days: 1)).month);
+    final daysTotal = daysBefore + daysInMonth + daysAfter;
+    final weeks = daysTotal ~/ DateTime.daysPerWeek;
+
+    return Table(
+      children: List.generate(weeks + 1, (weekIndex) {
+        final List<Widget> children;
+        if (weekIndex == 0) {
+          children = List.generate(DateTime.daysPerWeek, (index) {
+            final dayIndex = index + 1;
+            final dayText = switch (dayIndex) {
+              DateTime.monday => 'Mon',
+              DateTime.tuesday => 'Tue',
+              DateTime.wednesday => 'Wed',
+              DateTime.thursday => 'Thu',
+              DateTime.friday => 'Fri',
+              DateTime.saturday => 'Sat',
+              DateTime.sunday => 'Sun',
+
+              _ => 'N/D',
+            };
+
+            return Center(
+              child: Text(dayText),
+            );
+          });
+        } else if (weekIndex == 1) {
+          children = [
+            ...List.generate(daysBefore, (index) {
+              final day = daysInPrevMonth - (daysBefore - (index + 1));
+              return buildDay(day, isInCurrentMonth: false);
+            }),
+
+            ...List.generate(DateTime.daysPerWeek - daysBefore, (index) {
+              final day = index + 1;
+              return buildDay(day);
+            }),
+          ];
+
+        } else if (weekIndex == weeks) {
+          children = [
+            ...List.generate(DateTime.daysPerWeek - daysAfter, (index) {
+              final day = daysInMonth - ( (DateTime.daysPerWeek - daysAfter) - (index + 1) );
+              return buildDay(day);
+            }),
+
+            ...List.generate(daysAfter, (index) {
+              final day = index + 1;
+              return buildDay(day, isInCurrentMonth: false);
+            }),
+          ];
+
+        } else {
+          children = List.generate(DateTime.daysPerWeek, (dayIndex) {
+            final day = (dayIndex + 1) + (DateTime.daysPerWeek * (weekIndex - 1)) - daysBefore;
+            return buildDay(day);
+          });
+        }
+
+        return TableRow(children: children);
+      }),
     );
+
   }
+
 }
