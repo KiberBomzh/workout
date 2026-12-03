@@ -7,6 +7,7 @@ import './constructor/screen.dart';
 import 'package:workout/data/workout.dart';
 import 'package:workout/utils/services/store.dart';
 import 'package:workout/utils/ask_before.dart';
+import 'package:workout/utils/calendar.dart';
 
 
 class WorkoutsWidget extends StatelessWidget {
@@ -14,6 +15,7 @@ class WorkoutsWidget extends StatelessWidget {
   final Widget ifEmptyWidget;
   final bool shrinkWrap;
   final ScrollPhysics? physics;
+  final bool groupByMonth;
 
   const WorkoutsWidget({
     super.key,
@@ -21,6 +23,94 @@ class WorkoutsWidget extends StatelessWidget {
     required this.ifEmptyWidget,
     this.shrinkWrap = false,
     this.physics,
+    this.groupByMonth = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<List<WorkoutLog>>(
+      stream: query
+        .order(WorkoutLog_.date)
+        .watch(triggerImmediately: true)
+        .map((query) => query.find()),
+      builder: (context, snapshot) {
+        if (!snapshot.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        final workouts = snapshot.data!;
+
+        if (workouts.isEmpty) {
+          return ifEmptyWidget;
+        }
+
+        if (groupByMonth) {
+          final now = DateTime.now();
+          final Map<DateTime, List<WorkoutLog>> groupedWorkouts = {};
+          for (final workout in workouts) {
+            DateTime date = DateTime(
+              workout.date.year, 
+              workout.date.month,
+            );
+
+            if (groupedWorkouts[date] != null) {
+              groupedWorkouts[date]!.add(workout);
+            } else {
+              groupedWorkouts[date] = [workout];
+            }
+          }
+
+          return ListView(
+            shrinkWrap: shrinkWrap,
+            physics: physics,
+            padding: const .all(5),
+            children: [
+              ...groupedWorkouts.entries.map((entry) {
+                final date = entry.key;
+                final workouts = entry.value;
+
+                return ExpansionTile(
+                  title: Text(Calendar.monthToString(date.month)),
+                  subtitle: Text('${date.year}'),
+                  initiallyExpanded: (now.year == date.year && now.month == date.month),
+                  backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: .circular(8),
+                  ),
+                  collapsedBackgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
+                  collapsedShape: RoundedRectangleBorder(
+                    borderRadius: .circular(8),
+                  ),
+                  children: [
+                    ...workouts.map((workout) {
+                      return WorkoutItem(workout);
+                    }),
+                  ],
+                );
+              }),
+            ],
+          );
+        }
+
+        return ListView.builder(
+          shrinkWrap: shrinkWrap,
+          physics: physics,
+          itemCount: workouts.length,
+          itemBuilder: (context, index) {
+            final workout = workouts[index];
+            return WorkoutItem(workout);
+          },
+        );
+      },
+    );
+  }
+}
+
+class WorkoutItem extends StatelessWidget {
+  final WorkoutLog workout;
+
+  const WorkoutItem(this.workout, {
+    super.key,
   });
 
   String _getWithZeroBehind(int number) {
@@ -41,73 +131,48 @@ class WorkoutsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<List<WorkoutLog>>(
-      stream: query.watch(triggerImmediately: true)
-        .map((query) => query.find()),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
-        }
-
-        final workouts = snapshot.data!;
-
-        if (workouts.isEmpty) {
-          return ifEmptyWidget;
-        }
-
-        return ListView.builder(
-          shrinkWrap: shrinkWrap,
-          physics: physics,
-          itemCount: workouts.length,
-          itemBuilder: (context, index) {
-            final workout = workouts[index];
-
-            return Padding(
-              padding: const .all(5),
-              child: Material(
-                color: Theme.of(context).colorScheme.surfaceContainerHigh,
-                clipBehavior: .antiAlias,
-                shape: RoundedRectangleBorder(
-                  borderRadius: .circular(8),
-                ),
-                child: InkWell(
-                  onTap: () => Navigator.push(context,
-                    MaterialPageRoute(
-                      builder: (context) => WorkoutConstructorScreen(
-                        workout: workout,
-                        showDuration: true,
-                        showTimers: false,
-                        showBottomBarButtons: false,
-                      ),
-                    ),
-                  ),
-                  child: Padding(
-                    padding: const .all(5),
-                    child: Row(
-                      children: [
-                        Text(workout.name),
-
-                        const Spacer(),
-
-                        Text(_formatDate(workout.date)),
-
-                        const SizedBox(width: 1),
-                        IconButton(
-                          icon: const Icon(Icons.delete),
-                          onPressed: () => askBefore(
-                            context: context,
-                            action: () => Boxes.workouts.remove(workout.id)
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+    return Padding(
+      padding: const .all(5),
+      child: Material(
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
+        clipBehavior: .antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: .circular(8),
+        ),
+        child: InkWell(
+          onTap: () => Navigator.push(context,
+            MaterialPageRoute(
+              builder: (context) => WorkoutConstructorScreen(
+                workout: workout,
+                showDuration: true,
+                showTimers: false,
+                showBottomBarButtons: false,
               ),
-            );
-          },
-        );
-      },
+            ),
+          ),
+          child: Padding(
+            padding: const .all(5),
+            child: Row(
+              children: [
+                Text(workout.name),
+
+                const Spacer(),
+
+                Text(_formatDate(workout.date)),
+
+                const SizedBox(width: 1),
+                IconButton(
+                  icon: const Icon(Icons.delete),
+                  onPressed: () => askBefore(
+                    context: context,
+                    action: () => Boxes.workouts.remove(workout.id)
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

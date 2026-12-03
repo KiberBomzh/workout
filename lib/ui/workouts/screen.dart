@@ -23,6 +23,7 @@ class WorkoutsScreen extends StatelessWidget {
       body: SafeArea(
         child: WorkoutsWidget(
           query: query,
+          groupByMonth: true,
           ifEmptyWidget: Center(
             child: Text("There's nothing here..."),
           ),
