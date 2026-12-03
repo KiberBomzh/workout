@@ -8,13 +8,13 @@ import 'package:workout/data/workout.dart';
 
 const Duration defaultRest = Duration(minutes: 2);
 
-class WorkoutScreen extends StatefulWidget {
+class WorkoutConstructorScreen extends StatefulWidget {
   final WorkoutLog? workout;
   final bool showTimers;
   final bool showBottomBarButtons; // add exercise and done workout
   final bool showDuration;
 
-  const WorkoutScreen({
+  const WorkoutConstructorScreen({
     super.key,
     this.workout,
     this.showTimers = true,
@@ -25,12 +25,12 @@ class WorkoutScreen extends StatefulWidget {
     assert( !(showDuration && workout == null) );
 
   @override
-  State<WorkoutScreen> createState() => _WorkoutScreenState();
+  State<WorkoutConstructorScreen> createState() => _WorkoutConstructorScreenState();
 }
 
-class _WorkoutScreenState extends State<WorkoutScreen> {
+class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
   final GlobalKey<TimersWidgetState> _timersKey = GlobalKey();
-  final GlobalKey<WorkoutWidgetState> _workoutKey = GlobalKey();
+  final GlobalKey<WorkoutConstructorState> _workoutKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +42,7 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         child: Column(
           children: [
             Expanded(
-              child: WorkoutWidget(
+              child: WorkoutConstructor(
                 key: _workoutKey,
                 workout: widget.workout,
                 onAddNewSet: (rest) {

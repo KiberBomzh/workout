@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
 import './exercise.dart';
-import '../exercises/screen.dart';
+import 'package:workout/ui/exercises/screen.dart';
 import 'package:workout/data/exercise.dart';
 import 'package:workout/data/workout.dart';
 import 'package:workout/utils/services/store.dart';
 
 
-class WorkoutWidget extends StatefulWidget {
+class WorkoutConstructor extends StatefulWidget {
   final WorkoutLog? workout;
   final Function(Duration)? onAddNewSet;
   final Function(bool)? onFinishExerciseHook; // bool = if there's unfinished exercises yet
 
-  const WorkoutWidget({
+  const WorkoutConstructor({
     super.key,
     this.workout,
     this.onAddNewSet,
@@ -20,10 +20,10 @@ class WorkoutWidget extends StatefulWidget {
   });
 
   @override
-  State<WorkoutWidget> createState() => WorkoutWidgetState();
+  State<WorkoutConstructor> createState() => WorkoutConstructorState();
 }
 
-class WorkoutWidgetState extends State<WorkoutWidget> {
+class WorkoutConstructorState extends State<WorkoutConstructor> {
   final List<ExerciseLog> _exercises = [];
   final List<ExerciseLog> _finishedExercises = [];
   ExerciseLog? _currentExercise;

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:workout/objectbox.g.dart';
 
-import '../workout/screen.dart';
+import './constructor/screen.dart';
 
 import 'package:workout/data/workout.dart';
 import 'package:workout/utils/services/store.dart';
@@ -72,7 +72,7 @@ class WorkoutsWidget extends StatelessWidget {
                 child: InkWell(
                   onTap: () => Navigator.push(context,
                     MaterialPageRoute(
-                      builder: (context) => WorkoutScreen(
+                      builder: (context) => WorkoutConstructorScreen(
                         workout: workout,
                         showDuration: true,
                         showTimers: false,

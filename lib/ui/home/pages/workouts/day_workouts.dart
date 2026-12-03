@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:workout/objectbox.g.dart';
 
-import 'package:workout/ui/workout/screen.dart';
 import 'package:workout/ui/workouts/screen.dart';
 import 'package:workout/ui/workouts/widget.dart';
+import 'package:workout/ui/workouts/constructor/screen.dart';
 
 import 'package:workout/utils/services/store.dart';
 
@@ -22,7 +22,7 @@ class DayWorkouts extends StatelessWidget {
   void _startWorkout(BuildContext context) {
     Navigator.push(context,
       MaterialPageRoute(
-        builder: (context) => const WorkoutScreen(),
+        builder: (context) => const WorkoutConstructorScreen(),
       )
     );
     onNeedResetDate?.call();
