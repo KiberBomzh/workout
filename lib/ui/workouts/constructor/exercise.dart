@@ -41,18 +41,28 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.of(context).disableAnimations;
+    final duration = reduceMotion ? Duration.zero : const Duration(milliseconds: 200);
+
     return Column(
       children: [
         _buildBody(),
 
-        if (_expanded)
-          Padding(
-            padding: const .symmetric(horizontal: 15),
-            child: SizedBox(
-              width: double.infinity,
-              child: _buildSets(),
+        ClipRect(
+          child: AnimatedAlign(
+            duration: duration,
+            curve: Curves.easeInOut,
+            alignment: .topCenter,
+            heightFactor: _expanded ? 1.0 : 0.0,
+            child: Padding(
+              padding: const .symmetric(horizontal: 15),
+              child: SizedBox(
+                width: double.infinity,
+                child: _buildSets(),
+              ),
             ),
           ),
+        ),
       ],
     );
   }
