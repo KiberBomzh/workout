@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:workout/ui/home.dart';
+import 'package:workout/ui/home/screen.dart';
 import 'package:workout/utils/services/store.dart';
 
 
