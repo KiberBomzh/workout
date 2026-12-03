@@ -73,7 +73,7 @@ class WorkoutsCalendar extends StatelessWidget {
                     : null,
                   child: Padding(
                     padding: const .all(10),
-                    child: Icon(Icons.chevron_left),
+                    child: const Icon(Icons.chevron_left),
                   ),
                 ),
                 const Spacer(),
@@ -90,7 +90,7 @@ class WorkoutsCalendar extends StatelessWidget {
                     : null,
                   child: Padding(
                     padding: const .all(10),
-                    child: Icon(Icons.chevron_right),
+                    child: const Icon(Icons.chevron_right),
                   ),
                 ),
                 const SizedBox(width: 5),
