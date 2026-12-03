@@ -4,6 +4,7 @@ import './widget.dart';
 import './timers.dart';
 
 import 'package:workout/data/workout.dart';
+import 'package:workout/utils/ask_before.dart';
 
 
 const Duration defaultRest = Duration(minutes: 2);
@@ -92,13 +93,16 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
           if (widget.showBottomBarButtons) ...[
             IconButton(
               icon: const Icon(Icons.done),
-              onPressed: () {
-                final elapsed = _timersKey.currentState?.getTotalElapsed();
-                if (elapsed != null) {
-                  _workoutKey.currentState?.finish(elapsed);
-                  Navigator.pop(context);
-                }
-              },
+              onPressed: () => askBefore(
+                context: context,
+                action: () {
+                  final elapsed = _timersKey.currentState?.getTotalElapsed();
+                  if (elapsed != null) {
+                    _workoutKey.currentState?.finish(elapsed);
+                    Navigator.pop(context);
+                  }
+                },
+              ),
             ),
 
             IconButton(

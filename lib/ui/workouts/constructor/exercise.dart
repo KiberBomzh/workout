@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import './screen.dart';
 import 'package:workout/data/exercise.dart';
 import 'package:workout/data/set.dart';
+import 'package:workout/utils/ask_before.dart';
 
 
 class ExerciseLogWidget extends StatefulWidget {
@@ -75,13 +76,16 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
 
               if (widget.isCurrent)
                 IconButton(
+                  icon: const Icon(Icons.done),
                   onPressed: (widget.exercise.sets.isNotEmpty)
-                    ? widget.onFinish
+                    ? () => askBefore(
+                        context: context,
+                        action: widget.onFinish,
+                      )
                     : null,
                   style: IconButton.styleFrom(
                     foregroundColor: Theme.of(context).colorScheme.primary,
                   ),
-                  icon: const Icon(Icons.done),
                 ),
 
               if (widget.isFinished)

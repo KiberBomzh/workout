@@ -6,6 +6,7 @@ import './constructor/screen.dart';
 
 import 'package:workout/data/workout.dart';
 import 'package:workout/utils/services/store.dart';
+import 'package:workout/utils/ask_before.dart';
 
 
 class WorkoutsWidget extends StatelessWidget {
@@ -93,7 +94,10 @@ class WorkoutsWidget extends StatelessWidget {
                         const SizedBox(width: 1),
                         IconButton(
                           icon: const Icon(Icons.delete),
-                          onPressed: () => Boxes.workouts.remove(workout.id),
+                          onPressed: () => askBefore(
+                            context: context,
+                            action: () => Boxes.workouts.remove(workout.id)
+                          ),
                         ),
                       ],
                     ),
