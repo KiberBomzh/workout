@@ -24,7 +24,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(1, 3830048952953994151),
     name: 'Exercise',
-    lastPropertyId: const obx_int.IdUid(3, 1712209266773519264),
+    lastPropertyId: const obx_int.IdUid(4, 8585079482638492681),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -45,9 +45,24 @@ final _entities = <obx_int.ModelEntity>[
         type: 9,
         flags: 0,
       ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(4, 8585079482638492681),
+        name: 'parentId',
+        type: 11,
+        flags: 520,
+        indexId: const obx_int.IdUid(6, 7627740888190222294),
+        relationField: 'parent',
+        relationTarget: 'Exercise',
+      ),
     ],
     relations: <obx_int.ModelRelation>[],
-    backlinks: <obx_int.ModelBacklink>[],
+    backlinks: <obx_int.ModelBacklink>[
+      obx_int.ModelBacklink(
+        name: 'children',
+        srcEntity: 'Exercise',
+        srcField: 'parent',
+      ),
+    ],
   ),
   obx_int.ModelEntity(
     id: const obx_int.IdUid(2, 5452294320373934680),
@@ -93,7 +108,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(3, 1597478632616853569),
     name: 'ExerciseLog',
-    lastPropertyId: const obx_int.IdUid(3, 6969308863195337697),
+    lastPropertyId: const obx_int.IdUid(4, 2017275235861038272),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -213,12 +228,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
     lastEntityId: const obx_int.IdUid(4, 857286348962950264),
-    lastIndexId: const obx_int.IdUid(4, 7272685892318508485),
+    lastIndexId: const obx_int.IdUid(6, 7627740888190222294),
     lastRelationId: const obx_int.IdUid(0, 0),
     lastSequenceId: const obx_int.IdUid(0, 0),
     retiredEntityUids: const [],
-    retiredIndexUids: const [],
-    retiredPropertyUids: const [],
+    retiredIndexUids: const [654862332713141986],
+    retiredPropertyUids: const [2017275235861038272],
     retiredRelationUids: const [],
     modelVersion: 5,
     modelVersionParserMinimum: 5,
@@ -228,8 +243,14 @@ obx_int.ModelDefinition getObjectBoxModel() {
   final bindings = <Type, obx_int.EntityDefinition>{
     Exercise: obx_int.EntityDefinition<Exercise>(
       model: _entities[0],
-      toOneRelations: (Exercise object) => [],
-      toManyRelations: (Exercise object) => {},
+      toOneRelations: (Exercise object) => [object.parent],
+      toManyRelations: (Exercise object) => {
+        obx_int.RelInfo<Exercise>.toOneBacklink(
+          4,
+          object.id,
+          (Exercise srcObject) => srcObject.parent,
+        ): object.children,
+      },
       getId: (Exercise object) => object.id,
       setId: (Exercise object, int id) {
         object.id = id;
@@ -237,10 +258,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
       objectToFB: (Exercise object, fb.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
         final descriptionOffset = fbb.writeString(object.description);
-        fbb.startTable(4);
+        fbb.startTable(5);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, nameOffset);
         fbb.addOffset(2, descriptionOffset);
+        fbb.addInt64(3, object.parent.targetId);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -264,7 +286,22 @@ obx_int.ModelDefinition getObjectBoxModel() {
           name: nameParam,
           description: descriptionParam,
         );
-
+        object.parent.targetId = const fb.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          10,
+          0,
+        );
+        object.parent.attach(store);
+        obx_int.InternalToManyAccess.setRelInfo<Exercise>(
+          object.children,
+          store,
+          obx_int.RelInfo<Exercise>.toOneBacklink(
+            4,
+            object.id,
+            (Exercise srcObject) => srcObject.parent,
+          ),
+        );
         return object;
       },
     ),
@@ -349,7 +386,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (ExerciseLog object, fb.Builder fbb) {
-        fbb.startTable(4);
+        fbb.startTable(5);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.workoutLog.targetId);
         fbb.addInt64(2, object.exercise.targetId);
@@ -460,6 +497,16 @@ class Exercise_ {
   /// See [Exercise.description].
   static final description = obx.QueryStringProperty<Exercise>(
     _entities[0].properties[2],
+  );
+
+  /// See [Exercise.parent].
+  static final parent = obx.QueryRelationToOne<Exercise, Exercise>(
+    _entities[0].properties[3],
+  );
+
+  /// see [Exercise.children]
+  static final children = obx.QueryBacklinkToMany<Exercise, Exercise>(
+    Exercise_.parent,
   );
 }
 

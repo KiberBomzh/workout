@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:3830048952953994151",
-      "lastPropertyId": "3:1712209266773519264",
+      "lastPropertyId": "4:8585079482638492681",
       "name": "Exercise",
       "properties": [
         {
@@ -23,6 +23,14 @@
           "id": "3:1712209266773519264",
           "name": "description",
           "type": 9
+        },
+        {
+          "id": "4:8585079482638492681",
+          "name": "parentId",
+          "indexId": "6:7627740888190222294",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Exercise"
         }
       ],
       "relations": []
@@ -60,7 +68,7 @@
     },
     {
       "id": "3:1597478632616853569",
-      "lastPropertyId": "3:6969308863195337697",
+      "lastPropertyId": "4:2017275235861038272",
       "name": "ExerciseLog",
       "properties": [
         {
@@ -122,14 +130,18 @@
     }
   ],
   "lastEntityId": "4:857286348962950264",
-  "lastIndexId": "4:7272685892318508485",
+  "lastIndexId": "6:7627740888190222294",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
   "modelVersion": 5,
   "modelVersionParserMinimum": 5,
   "retiredEntityUids": [],
-  "retiredIndexUids": [],
-  "retiredPropertyUids": [],
+  "retiredIndexUids": [
+    654862332713141986
+  ],
+  "retiredPropertyUids": [
+    2017275235861038272
+  ],
   "retiredRelationUids": [],
   "version": 1
 }

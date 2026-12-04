@@ -5,6 +5,7 @@ import 'package:workout/data/exercise.dart';
 
 class ExerciseConstructor extends StatefulWidget {
   final Exercise? exercise;
+  final Exercise? parent;
   final VoidCallback? onCancel;
   final Function(Exercise exercise)? onDone;
 
@@ -13,6 +14,7 @@ class ExerciseConstructor extends StatefulWidget {
     required this.onCancel,
     required this.onDone,
     this.exercise,
+    this.parent,
   });
 
   @override
@@ -80,6 +82,7 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
                       name: _nameController.text,
                       description: _descriptionController.text,
                     );
+                    exercise.parent.target = widget.parent;
                   } else {
                     exercise = widget.exercise!;
                     exercise.name = _nameController.text;

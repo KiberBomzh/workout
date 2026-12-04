@@ -12,6 +12,11 @@ class Exercise {
   String name;
   String description;
 
+  final ToOne<Exercise> parent = ToOne<Exercise>();
+
+  @Backlink('parent')
+  final ToMany<Exercise> children = ToMany<Exercise>();
+
   Exercise({
     this.id = 0,
     required this.name,
@@ -29,7 +34,7 @@ class ExerciseLog {
   @Backlink('exerciseLog')
   final ToMany<SetLog> sets = ToMany<SetLog>();
 
-  final exercise = ToOne<Exercise>();
+  final ToOne<Exercise> exercise = ToOne<Exercise>();
 
   ExerciseLog({
     this.id = 0,
