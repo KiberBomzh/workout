@@ -38,8 +38,11 @@ class ExercisesWidget extends StatelessWidget {
           itemCount: exercises.length,
           itemBuilder: (context, index) {
             final exercise = exercises[index];
-            return ExerciseItem(exercise,
-              onPressed: onPressed,
+            return Padding(
+              padding: const .symmetric(vertical: 2.5),
+              child: ExerciseItem(exercise,
+                onPressed: onPressed,
+              ),
             );
           },
         );
@@ -70,35 +73,32 @@ class _ExerciseItemState extends State<ExerciseItem> {
     final reduceMotion = MediaQuery.of(context).disableAnimations;
     final duration = reduceMotion ? Duration.zero : const Duration(milliseconds: 200);
 
-    return Padding(
-      padding: const .symmetric(vertical: 2.5),
-      child: Material(
-        clipBehavior: .antiAlias,
-        type: (widget.isChild)
-          ? .transparency
-          : .canvas,
-        color: Theme.of(context).colorScheme.surfaceContainerHigh,
-        shape: RoundedRectangleBorder(
-          borderRadius: .circular(8),
-        ),
-        child: Column(
-          children: [
-            _buildExercise(),
+    return Material(
+      clipBehavior: .antiAlias,
+      type: (widget.isChild)
+        ? .transparency
+        : .canvas,
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: .circular(8),
+      ),
+      child: Column(
+        children: [
+          _buildExercise(),
 
-            Padding(
-              padding: const .only(left: 10),
-              child: ClipRect(
-                child: AnimatedAlign(
-                  duration: duration,
-                  curve: Curves.easeInOut,
-                  alignment: .topCenter,
-                  heightFactor: _expanded ? 1.0 : 0.0,
-                  child: _buildChildren(),
-                ),
+          Padding(
+            padding: const .only(left: 10),
+            child: ClipRect(
+              child: AnimatedAlign(
+                duration: duration,
+                curve: Curves.easeInOut,
+                alignment: .topCenter,
+                heightFactor: _expanded ? 1.0 : 0.0,
+                child: _buildChildren(),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -112,53 +112,57 @@ class _ExerciseItemState extends State<ExerciseItem> {
       child: Padding(
         padding: const .all(5),
         child: Row(
+          mainAxisAlignment: .spaceBetween,
           children: [
             Text(widget.exercise.name),
-            const Spacer(),
 
-            if (widget.exercise.children.isNotEmpty)
-              IconButton(
-                icon: Icon( (_expanded)
-                  ? Icons.expand_less
-                  : Icons.expand_more
-                ),
-                onPressed: () => setState(() => _expanded = !_expanded),
-              ),
+            Row(
+              children: [
+                if (widget.exercise.children.isNotEmpty)
+                  IconButton(
+                    icon: Icon( (_expanded)
+                      ? Icons.expand_less
+                      : Icons.expand_more
+                    ),
+                    onPressed: () => setState(() => _expanded = !_expanded),
+                  ),
 
-            PopupMenuButton<String>(
-              icon: const Icon(Icons.more_vert),
-              offset: const Offset(0, 40),
-              tooltip: '',
-              shape: RoundedRectangleBorder(
-                borderRadius: .circular(8),
-              ),
-              itemBuilder: (context) => [
-                const PopupMenuItem(
-                  value: 'delete',
-                  child: Text("Delete"),
-                ),
-                const PopupMenuItem(
-                  value: 'add',
-                  child: Text("Add child"),
+                PopupMenuButton<String>(
+                  icon: const Icon(Icons.more_vert),
+                  offset: const Offset(0, 40),
+                  tooltip: '',
+                  shape: RoundedRectangleBorder(
+                    borderRadius: .circular(8),
+                  ),
+                  itemBuilder: (context) => [
+                    const PopupMenuItem(
+                      value: 'delete',
+                      child: Text("Delete"),
+                    ),
+                    const PopupMenuItem(
+                      value: 'add',
+                      child: Text("Add child"),
+                    ),
+                  ],
+                  onSelected: (value) {
+                    switch (value) {
+                      case ('delete'):
+                        askBefore(
+                          context: context,
+                          action: () => Boxes.exercises.remove(widget.exercise.id),
+                        );
+                        break;
+                      case ('add'):
+                        Navigator.push(context,
+                          MaterialPageRoute(
+                            builder: (context) => ExerciseConstructorScreen(parent: widget.exercise),
+                          ),
+                        );
+                        break;
+                    }
+                  },
                 ),
               ],
-              onSelected: (value) {
-                switch (value) {
-                  case ('delete'):
-                    askBefore(
-                      context: context,
-                      action: () => Boxes.exercises.remove(widget.exercise.id),
-                    );
-                    break;
-                  case ('add'):
-                    Navigator.push(context,
-                      MaterialPageRoute(
-                        builder: (context) => ExerciseConstructorScreen(parent: widget.exercise),
-                      ),
-                    );
-                    break;
-                }
-              },
             ),
           ],
         ),
@@ -167,13 +171,73 @@ class _ExerciseItemState extends State<ExerciseItem> {
   }
 
   Widget _buildChildren() {
+    final children = widget.exercise.children;
+    if (children.isEmpty) {
+      return const SizedBox();
+    }
+
     return Column(
-      children: widget.exercise.children.map((exercise) {
-        return ExerciseItem(exercise,
-          onPressed: widget.onPressed,
-          isChild: true,
-        );
-      }).toList(),
+      children: [
+        for (int i = 0; i < children.length; i++)
+          CustomPaint(
+            painter: TreePainter(
+              color: Theme.of(context).colorScheme.outline,
+              isLast: (i == (children.length - 1))
+            ),
+            child: Padding(
+              key: ValueKey(children[i].id),
+              padding: const .only(left: 10),
+              child: ExerciseItem(children[i],
+                onPressed: widget.onPressed,
+                isChild: true,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
+
+class TreePainter extends CustomPainter {
+  final bool isLast;
+  final Color color;
+  final double lineWidth;
+
+  const TreePainter({
+    required this.color,
+    this.lineWidth = 1,
+    this.isLast = false,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = lineWidth;
+
+    final lineCenter = lineWidth / 2;
+    final centerHeight = size.height / 2;
+
+    final top = Offset(lineCenter, 0);
+    final bottom = Offset(lineCenter, size.height);
+    final center = Offset(lineCenter, centerHeight);
+
+    final centerRight = Offset(10, centerHeight);
+    final centerLeft = Offset(0, centerHeight);
+
+    if (isLast) {
+      canvas.drawLine(top, center, paint);
+    } else {
+      canvas.drawLine(top, bottom, paint);
+    }
+
+    canvas.drawLine(centerLeft, centerRight, paint);
+  }
+
+  @override
+  bool shouldRepaint(TreePainter old) =>
+    old.isLast != isLast ||
+    old.color != color ||
+    old.lineWidth != lineWidth;
+}
+
