@@ -34,15 +34,28 @@ class ExercisesWidget extends StatelessWidget {
           );
         }
 
-        return ListView.builder(
-          itemCount: exercises.length,
-          itemBuilder: (context, index) {
-            final exercise = exercises[index];
-            return Padding(
-              padding: const .symmetric(vertical: 2.5),
-              child: ExerciseItem(exercise,
-                onPressed: onPressed,
-              ),
+        return DragTarget<Exercise>(
+          onAcceptWithDetails: (details) {
+            final exercise = details.data;
+            if (exercise.parent.target == null) {
+              return;
+            }
+
+            exercise.parent.target = null;
+            Boxes.exercises.put(exercise);
+          },
+          builder: (context, candidateDate, rejectedData) {
+            return ListView.builder(
+              itemCount: exercises.length,
+              itemBuilder: (context, index) {
+                final exercise = exercises[index];
+                return Padding(
+                  padding: const .symmetric(vertical: 2.5),
+                  child: ExerciseItem(exercise,
+                    onPressed: onPressed,
+                  ),
+                );
+              },
             );
           },
         );
@@ -55,21 +68,54 @@ class ExerciseItem extends StatefulWidget {
   final Exercise exercise;
   final bool isChild;
   final Function(Exercise)? onPressed;
+  final bool expanded;
 
   const ExerciseItem(this.exercise, {
     super.key,
     this.onPressed,
     this.isChild = false,
+    this.expanded = true,
   });
 
   @override
   State<ExerciseItem> createState() => _ExerciseItemState();
 }
 class _ExerciseItemState extends State<ExerciseItem> {
-  bool _expanded = true;
+  late bool _expanded = widget.expanded;
 
   @override
   Widget build(BuildContext context) {
+    return DragTarget<Exercise>(
+      onAcceptWithDetails: (details) {
+        final exercise = details.data;
+        if (exercise == widget.exercise || exercise.parent.target == widget.exercise) {
+          return;
+        }
+
+        exercise.parent.target = widget.exercise;
+        Boxes.exercises.put(exercise);
+      },
+      builder: (context, candidateDate, rejectedData) {
+        return LongPressDraggable<Exercise>(
+          data: widget.exercise,
+          onDragStarted: () {
+            setState(() => _expanded = false);
+          },
+          feedback: SizedBox(
+            width: MediaQuery.of(context).size.width * 0.9,
+            child: ExerciseItem(widget.exercise,
+              isChild: widget.isChild,
+              onPressed: null,
+              expanded: false,
+            ),
+          ),
+          child: _buildBody(),
+        );
+      },
+    );
+  }
+
+  Widget _buildBody() {
     final reduceMotion = MediaQuery.of(context).disableAnimations;
     final duration = reduceMotion ? Duration.zero : const Duration(milliseconds: 200);
 
