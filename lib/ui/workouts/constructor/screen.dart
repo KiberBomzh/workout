@@ -33,34 +33,56 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
   final GlobalKey<TimersWidgetState> _timersKey = GlobalKey();
   final GlobalKey<WorkoutConstructorState> _workoutKey = GlobalKey();
 
+  bool _canPop = false;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("Workout"),
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: WorkoutConstructor(
-                key: _workoutKey,
-                workout: widget.workout,
-                onAddNewSet: (rest) {
-                  _timersKey.currentState?.addNewSet(rest);
-                },
-                onFinishExerciseHook: (isThereUnfinished) {
-                  _timersKey.currentState?.finishExercise(isThereUnfinished);
-                  _timersKey.currentState?.setCurrentExercise(isThereUnfinished);
-                },
-              ),
-            ),
+    return PopScope(
+      canPop: _canPop,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) {
+          return;
+        }
 
-            if (widget.showTimers || widget.showBottomBarButtons || (widget.showDuration && widget.workout != null) )
-              _buildBottomBar(),
-          ],
+        askBefore(
+          context: context,
+          action: () {
+            setState(() => _canPop = true);
+            Navigator.pop(context);
+          }
+        );
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text("Workout"),
+        ),
+        body: SafeArea(
+          child: _buildBody(),
         ),
       ),
+    );
+  }
+
+  Widget _buildBody() {
+    return Column(
+      children: [
+        Expanded(
+          child: WorkoutConstructor(
+            key: _workoutKey,
+            workout: widget.workout,
+            onAddNewSet: (rest) {
+              _timersKey.currentState?.addNewSet(rest);
+            },
+            onFinishExerciseHook: (isThereUnfinished) {
+              _timersKey.currentState?.finishExercise(isThereUnfinished);
+              _timersKey.currentState?.setCurrentExercise(isThereUnfinished);
+            },
+          ),
+        ),
+
+        if (widget.showTimers || widget.showBottomBarButtons || (widget.showDuration && widget.workout != null) )
+          _buildBottomBar(),
+      ],
     );
   }
 
