@@ -155,7 +155,15 @@ class _ExerciseItemState extends State<ExerciseItem> {
                       case ('delete'):
                         askBefore(
                           context: context,
-                          action: () => Boxes.exercises.remove(widget.exercise.id),
+                          action: () {
+                            if (widget.isChild && widget.exercise.children.isNotEmpty) {
+                              for (final child in widget.exercise.children) {
+                                child.parent.target = widget.exercise.parent.target;
+                                Boxes.exercises.put(child);
+                              }
+                            }
+                            Boxes.exercises.remove(widget.exercise.id);
+                          },
                         );
                         break;
                       case ('add'):
