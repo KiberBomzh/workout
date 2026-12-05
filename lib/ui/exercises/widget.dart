@@ -114,7 +114,13 @@ class _ExerciseItemState extends State<ExerciseItem> {
         child: Row(
           mainAxisAlignment: .spaceBetween,
           children: [
-            Text(widget.exercise.name),
+            Flexible(
+              fit: .tight,
+              child: Text(widget.exercise.name,
+                maxLines: 1,
+                overflow: .ellipsis,
+              ),
+            ),
 
             Row(
               children: [
