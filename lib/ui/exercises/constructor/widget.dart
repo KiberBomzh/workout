@@ -29,8 +29,8 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
   void initState() {
     super.initState();
 
-    final name = widget.exercise?.name;
-    final description = widget.exercise?.description;
+    final name = widget.exercise?.name ?? widget.parent?.name;
+    final description = widget.exercise?.description ?? widget.parent?.description;
     _nameController = TextEditingController(text: name);
     _descriptionController = TextEditingController(text: description);
   }
