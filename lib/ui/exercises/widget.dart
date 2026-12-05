@@ -35,12 +35,12 @@ class ExercisesWidget extends StatelessWidget {
         }
 
         return DragTarget<Exercise>(
+          onWillAcceptWithDetails: (details) {
+            final exercise = details.data;
+            return (exercise.parent.target != null);
+          },
           onAcceptWithDetails: (details) {
             final exercise = details.data;
-            if (exercise.parent.target == null) {
-              return;
-            }
-
             exercise.parent.target = null;
             Boxes.exercises.put(exercise);
           },
@@ -86,30 +86,55 @@ class _ExerciseItemState extends State<ExerciseItem> {
   @override
   Widget build(BuildContext context) {
     return DragTarget<Exercise>(
+      onWillAcceptWithDetails: (details) {
+        final exercise = details.data;
+        final accepted = (exercise.id != widget.exercise.id);
+        return accepted;
+      },
       onAcceptWithDetails: (details) {
         final exercise = details.data;
-        if (exercise == widget.exercise || exercise.parent.target == widget.exercise) {
+        if (exercise.parent.target?.id == widget.exercise.id) {
           return;
         }
-
         exercise.parent.target = widget.exercise;
         Boxes.exercises.put(exercise);
       },
-      builder: (context, candidateDate, rejectedData) {
+      builder: (context, candidateData, rejectedData) {
+        final isActive = candidateData.isNotEmpty;
+        final colorScheme = Theme.of(context).colorScheme;
+
         return LongPressDraggable<Exercise>(
           data: widget.exercise,
           onDragStarted: () {
             setState(() => _expanded = false);
           },
-          feedback: SizedBox(
-            width: MediaQuery.of(context).size.width * 0.9,
-            child: ExerciseItem(widget.exercise,
-              isChild: widget.isChild,
-              onPressed: null,
-              expanded: false,
+          feedback: Material(
+            color: colorScheme.surfaceContainerHighest,
+            shape: RoundedRectangleBorder(
+              borderRadius: .circular(8),
+            ),
+            child: SizedBox(
+              width: MediaQuery.of(context).size.width * 0.9,
+              child: ExerciseItem(widget.exercise,
+                isChild: widget.isChild,
+                onPressed: null,
+                expanded: false,
+              ),
             ),
           ),
-          child: _buildBody(),
+          child: Material(
+            clipBehavior: .antiAlias,
+            type: (widget.isChild && !isActive)
+              ? .transparency
+              : .canvas,
+            color: (isActive)
+              ? colorScheme.primary.withAlpha(100)
+              : colorScheme.surfaceContainerHigh,
+            shape: RoundedRectangleBorder(
+              borderRadius: .circular(8),
+            ),
+            child: _buildBody(),
+          ),
         );
       },
     );
@@ -119,33 +144,23 @@ class _ExerciseItemState extends State<ExerciseItem> {
     final reduceMotion = MediaQuery.of(context).disableAnimations;
     final duration = reduceMotion ? Duration.zero : const Duration(milliseconds: 200);
 
-    return Material(
-      clipBehavior: .antiAlias,
-      type: (widget.isChild)
-        ? .transparency
-        : .canvas,
-      color: Theme.of(context).colorScheme.surfaceContainerHigh,
-      shape: RoundedRectangleBorder(
-        borderRadius: .circular(8),
-      ),
-      child: Column(
-        children: [
-          _buildExercise(),
+    return Column(
+      children: [
+        _buildExercise(),
 
-          Padding(
-            padding: const .only(left: 10),
-            child: ClipRect(
-              child: AnimatedAlign(
-                duration: duration,
-                curve: Curves.easeInOut,
-                alignment: .topCenter,
-                heightFactor: _expanded ? 1.0 : 0.0,
-                child: _buildChildren(),
-              ),
+        Padding(
+          padding: const .only(left: 10),
+          child: ClipRect(
+            child: AnimatedAlign(
+              duration: duration,
+              curve: Curves.easeInOut,
+              alignment: .topCenter,
+              heightFactor: _expanded ? 1.0 : 0.0,
+              child: _buildChildren(),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
