@@ -66,7 +66,7 @@ class ExerciseItem extends StatefulWidget {
   State<ExerciseItem> createState() => _ExerciseItemState();
 }
 class _ExerciseItemState extends State<ExerciseItem> {
-  bool _expanded = false;
+  bool _expanded = true;
 
   @override
   Widget build(BuildContext context) {
