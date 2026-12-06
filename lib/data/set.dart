@@ -11,7 +11,10 @@ class SetLog {
 
   final ToOne<ExerciseLog> exerciseLog = ToOne<ExerciseLog>();
 
-  final int reps;
+  final int? reps;
+  final double? weight; // in kilograms
+  final int? duration; // in seconds
+  final double? distance; // in meters
 
   @Transient()
   Effort? effort;
@@ -28,7 +31,10 @@ class SetLog {
 
   SetLog({
     this.id = 0,
-    required this.reps,
+    this.reps,
+    this.weight,
+    this.duration,
+    this.distance,
     this.effort,
   });
 }

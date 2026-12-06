@@ -73,7 +73,7 @@
     },
     {
       "id": "3:1597478632616853569",
-      "lastPropertyId": "4:2017275235861038272",
+      "lastPropertyId": "5:5406249872007166667",
       "name": "ExerciseLog",
       "properties": [
         {
@@ -97,13 +97,18 @@
           "type": 11,
           "flags": 520,
           "relationTarget": "Exercise"
+        },
+        {
+          "id": "5:5406249872007166667",
+          "name": "measures",
+          "type": 27
         }
       ],
       "relations": []
     },
     {
       "id": "4:857286348962950264",
-      "lastPropertyId": "4:275971931989256470",
+      "lastPropertyId": "7:1196741760016500170",
       "name": "SetLog",
       "properties": [
         {
@@ -129,6 +134,21 @@
           "id": "4:275971931989256470",
           "name": "dbEffort",
           "type": 6
+        },
+        {
+          "id": "5:6317824143846052983",
+          "name": "weight",
+          "type": 8
+        },
+        {
+          "id": "6:5965363146795514732",
+          "name": "duration",
+          "type": 6
+        },
+        {
+          "id": "7:1196741760016500170",
+          "name": "distance",
+          "type": 8
         }
       ],
       "relations": []

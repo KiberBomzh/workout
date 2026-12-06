@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import './exercise.dart';
+import './exercise_constructor.dart';
 import 'package:workout/ui/exercises/screen.dart';
 import 'package:workout/data/exercise.dart';
 import 'package:workout/data/workout.dart';
@@ -40,16 +41,54 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
     Navigator.push(context,
       MaterialPageRoute(
         builder: (context) => ExercisesScreen(
-          onPressed: (Exercise exercise) {
-            setState(() {
-              if (_exercises.isEmpty && _currentExercise == null) {
-                _currentExercise = ExerciseLog.fromExercise(exercise);
-                startExerciseStopwatch?.call();
-              } else {
-                _exercises.add(ExerciseLog.fromExercise(exercise));
+          onPressed: (Exercise exercise) async {
+            final result = await showModalBottomSheet<Measurements?>(
+              context: context,
+              builder: (context) {
+                return Container(
+                  height: MediaQuery.of(context).size.height * 0.5,
+                  width: double.infinity,
+                  padding: const .all(10),
+                  child: ExerciseLogConstructor(
+                    onCancel: () => Navigator.pop(context),
+                    onDone: (m) => Navigator.pop(context, m),
+                  ),
+                );
+              },
+            );
+            if (result == null) {
+              if (context.mounted) {
+                Navigator.pop(context);
               }
-            });
-            Navigator.pop(context);
+              return;
+            }
+
+            if (context.mounted) {
+              setState(() {
+                final exerciseL = ExerciseLog.fromExercise(exercise);
+                final measurements = result;
+                if (measurements.reps) {
+                  exerciseL.measures.add(Measure.reps.index);
+                }
+                if (measurements.weight) {
+                  exerciseL.measures.add(Measure.weight.index);
+                }
+                if (measurements.distance) {
+                  exerciseL.measures.add(Measure.distance.index);
+                }
+                if (measurements.duration) {
+                  exerciseL.measures.add(Measure.duration.index);
+                }
+
+                if (_exercises.isEmpty && _currentExercise == null) {
+                  _currentExercise = exerciseL;
+                  startExerciseStopwatch?.call();
+                } else {
+                  _exercises.add(exerciseL);
+                }
+              });
+              Navigator.pop(context);
+            }
           }
         ),
       ),
@@ -143,3 +182,4 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
     );
   }
 }
+

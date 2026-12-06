@@ -88,13 +88,23 @@ class ExerciseLog {
 
   final ToOne<Exercise> exercise = ToOne<Exercise>();
 
+  final List<int> measures;
+
   ExerciseLog({
     this.id = 0,
+    required this.measures,
   });
 
   static ExerciseLog fromExercise(Exercise exercise) {
-    final log = ExerciseLog();
+    final log = ExerciseLog(measures: []);
     log.exercise.target = exercise;
     return log;
   }
+}
+
+enum Measure {
+  reps,
+  weight,
+  duration,
+  distance,
 }
