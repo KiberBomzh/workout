@@ -115,11 +115,7 @@ class _ExerciseItemState extends State<ExerciseItem> {
             ),
             child: SizedBox(
               width: MediaQuery.of(context).size.width * 0.9,
-              child: ExerciseItem(widget.exercise,
-                isChild: widget.isChild,
-                onPressed: null,
-                expanded: false,
-              ),
+              child: _buildExercise(),
             ),
           ),
           child: Material(
