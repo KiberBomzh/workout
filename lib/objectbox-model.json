@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:3830048952953994151",
-      "lastPropertyId": "4:8585079482638492681",
+      "lastPropertyId": "5:8398711914404105195",
       "name": "Exercise",
       "properties": [
         {
@@ -31,6 +31,11 @@
           "type": 11,
           "flags": 520,
           "relationTarget": "Exercise"
+        },
+        {
+          "id": "5:8398711914404105195",
+          "name": "muscles",
+          "type": 27
         }
       ],
       "relations": []

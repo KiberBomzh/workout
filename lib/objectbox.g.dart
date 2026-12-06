@@ -24,7 +24,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(1, 3830048952953994151),
     name: 'Exercise',
-    lastPropertyId: const obx_int.IdUid(4, 8585079482638492681),
+    lastPropertyId: const obx_int.IdUid(5, 8398711914404105195),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -53,6 +53,12 @@ final _entities = <obx_int.ModelEntity>[
         indexId: const obx_int.IdUid(6, 7627740888190222294),
         relationField: 'parent',
         relationTarget: 'Exercise',
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(5, 8398711914404105195),
+        name: 'muscles',
+        type: 27,
+        flags: 0,
       ),
     ],
     relations: <obx_int.ModelRelation>[],
@@ -258,11 +264,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
       objectToFB: (Exercise object, fb.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
         final descriptionOffset = fbb.writeString(object.description);
-        fbb.startTable(5);
+        final musclesOffset = fbb.writeListInt64(object.muscles);
+        fbb.startTable(6);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, nameOffset);
         fbb.addOffset(2, descriptionOffset);
         fbb.addInt64(3, object.parent.targetId);
+        fbb.addOffset(4, musclesOffset);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -281,10 +289,15 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final descriptionParam = const fb.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 8, '');
+        final musclesParam = const fb.ListReader<int>(
+          fb.Int64Reader(),
+          lazy: false,
+        ).vTableGet(buffer, rootOffset, 12, []);
         final object = Exercise(
           id: idParam,
           name: nameParam,
           description: descriptionParam,
+          muscles: musclesParam,
         );
         object.parent.targetId = const fb.Int64Reader().vTableGet(
           buffer,
@@ -502,6 +515,11 @@ class Exercise_ {
   /// See [Exercise.parent].
   static final parent = obx.QueryRelationToOne<Exercise, Exercise>(
     _entities[0].properties[3],
+  );
+
+  /// See [Exercise.muscles].
+  static final muscles = obx.QueryIntegerVectorProperty<Exercise>(
+    _entities[0].properties[4],
   );
 
   /// see [Exercise.children]
