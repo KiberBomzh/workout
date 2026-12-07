@@ -71,11 +71,11 @@ class Calendar extends StatelessWidget {
 
       return AspectRatio(
         aspectRatio: 3 / 4,
-        child: Card(
-          elevation: 0,
-          margin: const .all(2.5),
-          color: backgroundColor,
-          clipBehavior: .antiAlias,
+        child: Container(
+          margin: const .all(1.5),
+          decoration: BoxDecoration(
+            color: backgroundColor,
+          ),
           child: InkWell(
             onTap: (onTap == null)
               ? null
@@ -109,6 +109,7 @@ class Calendar extends StatelessWidget {
     final weeks = daysTotal ~/ DateTime.daysPerWeek;
 
     return Table(
+      // border: .all(),
       children: List.generate(weeks + 1, (weekIndex) {
         final List<Widget> children;
         if (weekIndex == 0) {
