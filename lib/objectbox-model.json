@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:3830048952953994151",
-      "lastPropertyId": "5:8398711914404105195",
+      "lastPropertyId": "7:4689760341648608724",
       "name": "Exercise",
       "properties": [
         {
@@ -33,8 +33,13 @@
           "relationTarget": "Exercise"
         },
         {
-          "id": "5:8398711914404105195",
-          "name": "muscles",
+          "id": "6:5065211555459296539",
+          "name": "primaryMuscles",
+          "type": 27
+        },
+        {
+          "id": "7:4689760341648608724",
+          "name": "secondaryMuscles",
           "type": 27
         }
       ],
@@ -165,7 +170,8 @@
     654862332713141986
   ],
   "retiredPropertyUids": [
-    2017275235861038272
+    2017275235861038272,
+    8398711914404105195
   ],
   "retiredRelationUids": [],
   "version": 1

@@ -17,13 +17,15 @@ class Exercise {
   @Backlink('parent')
   final ToMany<Exercise> children = ToMany<Exercise>();
 
-  List<int> muscles;
+  List<int> primaryMuscles;
+  List<int> secondaryMuscles;
 
   Exercise({
     this.id = 0,
     required this.name,
     required this.description,
-    required this.muscles,
+    required this.primaryMuscles,
+    required this.secondaryMuscles,
   });
 }
 

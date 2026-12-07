@@ -68,7 +68,8 @@ class _SetConstructorState extends State<SetConstructor> {
     _effort = widget.setLog?.effort;
   }
 
-  @override dispose() {
+  @override
+  void dispose() {
     _repsController?.dispose();
     _weightController?.dispose();
     _distanceController?.dispose();

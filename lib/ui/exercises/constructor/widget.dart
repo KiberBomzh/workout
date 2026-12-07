@@ -25,7 +25,8 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
   late final TextEditingController _nameController;
   late final TextEditingController _descriptionController;
 
-  late final List<int> muscleGroups = widget.exercise?.muscles ?? widget.parent?.muscles ?? [];
+  late final List<int> _primaryMuscles = widget.exercise?.primaryMuscles ?? widget.parent?.primaryMuscles ?? [];
+  late final List<int> _secondaryMuscles = widget.exercise?.secondaryMuscles ?? widget.parent?.secondaryMuscles ?? [];
 
   @override
   void initState() {
@@ -72,43 +73,33 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
               ),
               const SizedBox(height: 10),
 
-              Container(
-                padding: const .all(10),
-                margin: const .all(5),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surfaceContainer,
-                  borderRadius: .circular(8),
-                ),
-                child: Column(
-                  crossAxisAlignment: .start,
-                  children: [
-                    Align(
-                      alignment: .centerRight,
-                      child: Text("Muscle groups",
-                        style: TextStyle(fontWeight: .w300),
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Wrap(
-                      spacing: 5,
-                      runSpacing: 5,
-                      children: Muscle.values.map((v) {
-                        final selected = muscleGroups.contains(v.id);
-                        return FilterChip(
-                          label: Text(v.to_string()),
-                          selected: selected,
-                          onSelected: (value) => setState(() {
-                            if (selected) {
-                              muscleGroups.remove(v.id);
-                            } else {
-                              muscleGroups.add(v.id);
-                            }
-                          }),
-                        );
-                      }).toList(),
-                    ),
-                  ],
-                ),
+              _buildMuscleGroup(
+                title: "Primary muscle groups",
+                selected: (group) => _primaryMuscles.contains(group.index),
+                onSelected: (group, value) => setState(() {
+                  if (value) {
+                    if (_secondaryMuscles.contains(group.index)) {
+                      _secondaryMuscles.remove(group.index);
+                    }
+                    _primaryMuscles.add(group.index);
+                  } else {
+                    _primaryMuscles.remove(group.index);
+                  }
+                }),
+              ),
+              _buildMuscleGroup(
+                title: "Secondary muscle groups",
+                selected: (group) => _secondaryMuscles.contains(group.index),
+                onSelected: (group, value) => setState(() {
+                  if (value) {
+                    if (_primaryMuscles.contains(group.index)) {
+                      _primaryMuscles.remove(group.index);
+                    }
+                    _secondaryMuscles.add(group.index);
+                  } else {
+                    _secondaryMuscles.remove(group.index);
+                  }
+                }),
               ),
             ],
           ),
@@ -130,14 +121,16 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
                     exercise = Exercise(
                       name: _nameController.text,
                       description: _descriptionController.text,
-                      muscles: muscleGroups,
+                      primaryMuscles: _primaryMuscles,
+                      secondaryMuscles: _secondaryMuscles,
                     );
                     exercise.parent.target = widget.parent;
                   } else {
                     exercise = widget.exercise!;
                     exercise.name = _nameController.text;
                     exercise.description = _descriptionController.text;
-                    exercise.muscles = muscleGroups;
+                    exercise.primaryMuscles = _primaryMuscles;
+                    exercise.secondaryMuscles = _secondaryMuscles;
                   }
 
                   widget.onDone?.call(exercise);
@@ -147,6 +140,44 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
           ],
         ),
       ],
+    );
+  }
+
+  Widget _buildMuscleGroup({
+    required String title,
+    required bool Function(Muscle) selected,
+    required Function(Muscle, bool) onSelected,
+  }) {
+    return Container(
+      padding: const .all(10),
+      margin: const .all(5),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        borderRadius: .circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: .start,
+        children: [
+          Align(
+            alignment: .centerRight,
+            child: Text(title,
+              style: TextStyle(fontWeight: .w300),
+            ),
+          ),
+          const SizedBox(height: 5),
+          Wrap(
+            spacing: 5,
+            runSpacing: 5,
+            children: Muscle.values.map((v) {
+              return FilterChip(
+                label: Text(v.to_string()),
+                selected: selected(v),
+                onSelected: (value) => onSelected(v, value),
+              );
+            }).toList(),
+          ),
+        ],
+      ),
     );
   }
 }
