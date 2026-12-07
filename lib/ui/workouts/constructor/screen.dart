@@ -38,7 +38,7 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: _canPop,
+      canPop: (_canPop || widget.workout != null),
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           return;
