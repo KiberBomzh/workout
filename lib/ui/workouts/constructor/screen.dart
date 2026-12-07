@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import './widget.dart';
 import './timers.dart';
@@ -34,6 +35,18 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
   final GlobalKey<WorkoutConstructorState> _workoutKey = GlobalKey();
 
   bool _canPop = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WakelockPlus.enable();
+  }
+
+  @override
+  void dispose() {
+    WakelockPlus.disable();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
