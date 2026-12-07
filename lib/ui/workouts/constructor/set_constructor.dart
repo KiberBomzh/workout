@@ -151,6 +151,12 @@ class _SetConstructorState extends State<SetConstructor> {
     return Duration(seconds: v);
   }
 
+  Color? _getFgForBg(Color? bg) {
+    if (bg == null) return null;
+
+    return bg.computeLuminance() > 0.5 ? Colors.black : Colors.white;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -242,8 +248,8 @@ class _SetConstructorState extends State<SetConstructor> {
               },
               style: SegmentedButton.styleFrom(
                 foregroundColor: _effort?.getColor(),
-                selectedBackgroundColor: Colors.black.withAlpha(0),
-                selectedForegroundColor: _effort?.getColor(),
+                selectedBackgroundColor: _effort?.getColor(),
+                selectedForegroundColor: _getFgForBg(_effort?.getColor()),
                 shape: RoundedRectangleBorder(
                   borderRadius: .circular(12),
                 ),
