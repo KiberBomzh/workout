@@ -83,11 +83,15 @@ class Calendar extends StatelessWidget {
             child: Column(
               mainAxisAlignment: .center,
               children: [
+                const SizedBox(height: 15),
+
                 Text(date.day.toString(),
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: foregroundColor),
                 ),
-                if (dayChild != null)
-                  dayChild!.call(date, foregroundColor),
+                SizedBox(  
+                  height: 15,
+                  child: dayChild?.call(date, foregroundColor)
+                ),
               ],
             ),
           ),

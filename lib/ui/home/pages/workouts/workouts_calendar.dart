@@ -119,10 +119,9 @@ class WorkoutsCalendar extends StatelessWidget {
                     return const SizedBox();
                   }
                   final workouts = data[date]!;
-                  final double iconSize = 18;
                   final icon = Icon(Icons.fitness_center_outlined,
                     color: foregroundColor,
-                    size: iconSize,
+                    size: 15,
                   );
 
                   if (workouts.length == 1) {
@@ -135,7 +134,7 @@ class WorkoutsCalendar extends StatelessWidget {
                       spacing: 5,
                       children: [
                         Text(workouts.length.toString(),
-                          style: TextStyle(color: foregroundColor),
+                          style: TextStyle(color: foregroundColor, fontSize: 12),
                         ),
                         icon,
                       ],
