@@ -18,7 +18,11 @@ class WorkoutsCalendar extends StatelessWidget {
   });
 
   void _changeMonth(int newMonth) {
-    final newDate = date.copyWith(month: newMonth, day: 1);
+    final now = DateTime.now();
+    DateTime newDate = date.copyWith(month: newMonth, day: 1);
+    if (newDate.month == now.month && newDate.year == now.year) {
+      newDate = newDate.copyWith(day: now.day);
+    }
     onDateChanged?.call(newDate);
   }
 
