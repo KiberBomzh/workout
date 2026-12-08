@@ -44,16 +44,12 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
           onPressed: (Exercise exercise) async {
             final result = await showModalBottomSheet<ExerciseLog?>(
               context: context,
+              isScrollControlled: true,
               builder: (context) {
-                return Container(
-                  height: MediaQuery.of(context).size.height * 0.5,
-                  width: double.infinity,
-                  padding: const .all(10),
-                  child: ExerciseLogConstructor(
-                    exercise: exercise,
-                    onCancel: () => Navigator.pop(context),
-                    onDone: (e) => Navigator.pop(context, e),
-                  ),
+                return ExerciseLogConstructor(
+                  exercise: exercise,
+                  onCancel: () => Navigator.pop(context),
+                  onDone: (e) => Navigator.pop(context, e),
                 );
               },
             );

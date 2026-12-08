@@ -58,88 +58,101 @@ class _ExerciseLogConstructorState extends State<ExerciseLogConstructor> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      spacing: 5,
-      children: [
-        _buildContainer(
-          title: "Measures",
-          child: Wrap(
-            spacing: 5,
-            runSpacing: 5,
+    return Container(
+      height: MediaQuery.of(context).size.height * 0.5,
+      width: double.infinity,
+      margin: .only(
+        bottom: MediaQuery.of(context).padding.bottom + MediaQuery.of(context).viewInsets.bottom,
+      ),
+      padding: .only(
+        bottom: 5,
+        top: 20,
+        left: 10,
+        right: 10,
+      ),
+      child: Column(
+        spacing: 5,
+        children: [
+          _buildContainer(
+            title: "Measures",
+            child: Wrap(
+              spacing: 5,
+              runSpacing: 5,
+              children: [
+                FilterChip(
+                  label: Text("Reps"),
+                  selected: _reps,
+                  onSelected: (value) => setState(() => _reps = value),
+                ),
+                FilterChip(
+                  label: Text("Weight"),
+                  selected: _weight,
+                  onSelected: (value) => setState(() => _weight = value),
+                ),
+                FilterChip(
+                  label: Text("Distance"),
+                  selected: _distance,
+                  onSelected: (value) => setState(() => _distance = value),
+                ),
+                FilterChip(
+                  label: Text("Duration"),
+                  selected: _duration,
+                  onSelected: (value) => setState(() => _duration = value),
+                ),
+              ],
+            ),
+          ),
+
+          _buildContainer(
+            title: "Rest",
+            child: TextField(
+              controller: _restController,
+              keyboardType: .numberWithOptions(),
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Rest (in seconds)...",
+                errorText: _restErrorText,
+              ),
+              onChanged: _validateRest,
+            ),
+          ),
+
+          const Spacer(),
+          Row(
+            mainAxisAlignment: .spaceBetween,
             children: [
-              FilterChip(
-                label: Text("Reps"),
-                selected: _reps,
-                onSelected: (value) => setState(() => _reps = value),
+              TextButton(
+                onPressed: widget.onCancel,
+                child: Text("Cancel"),
               ),
-              FilterChip(
-                label: Text("Weight"),
-                selected: _weight,
-                onSelected: (value) => setState(() => _weight = value),
-              ),
-              FilterChip(
-                label: Text("Distance"),
-                selected: _distance,
-                onSelected: (value) => setState(() => _distance = value),
-              ),
-              FilterChip(
-                label: Text("Duration"),
-                selected: _duration,
-                onSelected: (value) => setState(() => _duration = value),
+              ElevatedButton(
+                onPressed: () {
+                  final rest = _validateRest(_restController.text);
+                  if (rest == null) return;
+
+                  final exerciseL = ExerciseLog.fromExercise(widget.exercise);
+                  if (_reps) {
+                    exerciseL.measures.add(Measure.reps.index);
+                  }
+                  if (_weight) {
+                    exerciseL.measures.add(Measure.weight.index);
+                  }
+                  if (_distance) {
+                    exerciseL.measures.add(Measure.distance.index);
+                  }
+                  if (_duration) {
+                    exerciseL.measures.add(Measure.duration.index);
+                  }
+                  exerciseL.rest = rest;
+
+                  widget.onDone(exerciseL);
+                },
+                child: Text("Done"),
               ),
             ],
           ),
-        ),
-
-        _buildContainer(
-          title: "Rest",
-          child: TextField(
-            controller: _restController,
-            keyboardType: .numberWithOptions(),
-            decoration: InputDecoration(
-              border: OutlineInputBorder(),
-              hintText: "Rest (in seconds)...",
-              errorText: _restErrorText,
-            ),
-            onChanged: _validateRest,
-          ),
-        ),
-
-        const Spacer(),
-        Row(
-          mainAxisAlignment: .spaceBetween,
-          children: [
-            TextButton(
-              onPressed: widget.onCancel,
-              child: Text("Cancel"),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                final rest = _validateRest(_restController.text);
-                if (rest == null) return;
-
-                final exerciseL = ExerciseLog.fromExercise(widget.exercise);
-                if (_reps) {
-                  exerciseL.measures.add(Measure.reps.index);
-                }
-                if (_weight) {
-                  exerciseL.measures.add(Measure.weight.index);
-                }
-                if (_distance) {
-                  exerciseL.measures.add(Measure.distance.index);
-                }
-                if (_duration) {
-                  exerciseL.measures.add(Measure.duration.index);
-                }
-                exerciseL.rest = rest;
-
-                widget.onDone(exerciseL);
-              },
-              child: Text("Done"),
-            ),
-          ],
-        ),
-      ],
+        ],
+      ),
     );
   }
 

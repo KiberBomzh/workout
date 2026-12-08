@@ -164,11 +164,19 @@ class _SetConstructorState extends State<SetConstructor> {
     return Container(
       width: double.infinity,
       height: MediaQuery.of(context).size.height * 0.7,
-      padding: const .all(5),
+      margin: .only(
+        bottom: MediaQuery.of(context).padding.bottom + MediaQuery.of(context).viewInsets.bottom,
+      ),
+      padding: .only(
+        bottom: 5,
+        top: 20,
+        left: 10,
+        right: 10,
+      ),
       child: Column(
         spacing: 10,
         children: [
-          const SizedBox(height: 20),
+          SizedBox(height: MediaQuery.of(context).padding.top),
 
           if (_repsController != null)
             TextField(
