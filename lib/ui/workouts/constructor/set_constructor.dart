@@ -8,11 +8,13 @@ import 'package:workout/data/exercise.dart';
 class SetConstructor extends StatefulWidget {
   final SetLog? setLog;
   final List<Measure> measures;
+  final Duration? exerciseRest;
 
   const SetConstructor({
     super.key,
     this.setLog,
     required this.measures,
+    this.exerciseRest,
   });
 
   @override
@@ -64,7 +66,7 @@ class _SetConstructorState extends State<SetConstructor> {
       _durationController = null;
     }
 
-    _restController = TextEditingController(text: defaultRest.inSeconds.toString());
+    _restController = TextEditingController(text: widget.exerciseRest?.inSeconds.toString() ?? defaultRest.inSeconds.toString());
     _effort = widget.setLog?.effort;
   }
 

@@ -42,7 +42,7 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
       MaterialPageRoute(
         builder: (context) => ExercisesScreen(
           onPressed: (Exercise exercise) async {
-            final result = await showModalBottomSheet<Measurements?>(
+            final result = await showModalBottomSheet<ExerciseLog?>(
               context: context,
               builder: (context) {
                 return Container(
@@ -50,8 +50,9 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
                   width: double.infinity,
                   padding: const .all(10),
                   child: ExerciseLogConstructor(
+                    exercise: exercise,
                     onCancel: () => Navigator.pop(context),
-                    onDone: (m) => Navigator.pop(context, m),
+                    onDone: (e) => Navigator.pop(context, e),
                   ),
                 );
               },
@@ -65,21 +66,7 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
 
             if (context.mounted) {
               setState(() {
-                final exerciseL = ExerciseLog.fromExercise(exercise);
-                final measurements = result;
-                if (measurements.reps) {
-                  exerciseL.measures.add(Measure.reps.index);
-                }
-                if (measurements.weight) {
-                  exerciseL.measures.add(Measure.weight.index);
-                }
-                if (measurements.distance) {
-                  exerciseL.measures.add(Measure.distance.index);
-                }
-                if (measurements.duration) {
-                  exerciseL.measures.add(Measure.duration.index);
-                }
-
+                final exerciseL = result;
                 if (_exercises.isEmpty && _currentExercise == null) {
                   _currentExercise = exerciseL;
                   startExerciseStopwatch?.call();

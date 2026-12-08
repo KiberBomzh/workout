@@ -138,6 +138,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                         return SetConstructor(  
                           setLog: setL,
                           measures: widget.exercise.measures.map((i) => Measure.values[i]).toList(),
+                          exerciseRest: widget.exercise.rest,
                         );
                       },
                     );
@@ -198,6 +199,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                     builder: (context) { 
                       return SetConstructor(
                         measures: widget.exercise.measures.map((i) => Measure.values[i]).toList(),
+                        exerciseRest: widget.exercise.rest,
                       );
                     },
                   );

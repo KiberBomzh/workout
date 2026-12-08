@@ -92,9 +92,13 @@ class ExerciseLog {
 
   final List<int> measures;
 
+  @Transient()
+  Duration? rest;
+
   ExerciseLog({
     this.id = 0,
     required this.measures,
+    this.rest,
   });
 
   static ExerciseLog fromExercise(Exercise exercise) {
