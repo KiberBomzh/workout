@@ -90,7 +90,7 @@ class TimersWidgetState extends State<TimersWidget> {
       _ringtonePlayer.play(
         const RingtoneSource.asset('assets/sounds/beep.wav'),
         options: const PlaybackOptions(
-          usage: .alarm,
+          usage: .media,
         ),
       );
     });
