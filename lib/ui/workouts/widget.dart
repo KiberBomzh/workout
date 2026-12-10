@@ -5,13 +5,13 @@ import 'package:workout/objectbox.g.dart';
 import './constructor/screen.dart';
 
 import 'package:workout/data/workout.dart';
-import 'package:workout/utils/services/store.dart';
 import 'package:workout/utils/ask_before.dart';
 import 'package:workout/utils/calendar.dart';
 
 
 class WorkoutsWidget extends StatelessWidget {
-  final QueryBuilder<WorkoutLog> query;
+  final QueryBuilder<AbstractWorkout> query;
+  final Function(AbstractWorkout) onDelete;
   final Widget ifEmptyWidget;
   final bool shrinkWrap;
   final ScrollPhysics? physics;
@@ -20,6 +20,7 @@ class WorkoutsWidget extends StatelessWidget {
   const WorkoutsWidget({
     super.key,
     required this.query,
+    required this.onDelete,
     required this.ifEmptyWidget,
     this.shrinkWrap = false,
     this.physics,
@@ -28,7 +29,7 @@ class WorkoutsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder<List<WorkoutLog>>(
+    return StreamBuilder<List<AbstractWorkout>>(
       stream: query
         .order(WorkoutLog_.date)
         .watch(triggerImmediately: true)
@@ -44,13 +45,13 @@ class WorkoutsWidget extends StatelessWidget {
           return ifEmptyWidget;
         }
 
-        if (groupByMonth) {
+        if (groupByMonth && workouts.first.date != null) {
           final now = DateTime.now();
-          final Map<DateTime, List<WorkoutLog>> groupedWorkouts = {};
+          final Map<DateTime, List<AbstractWorkout>> groupedWorkouts = {};
           for (final workout in workouts) {
             DateTime date = DateTime(
-              workout.date.year, 
-              workout.date.month,
+              workout.date!.year, 
+              workout.date!.month,
             );
 
             if (groupedWorkouts[date] != null) {
@@ -83,7 +84,9 @@ class WorkoutsWidget extends StatelessWidget {
                   ),
                   children: [
                     ...workouts.map((workout) {
-                      return WorkoutItem(workout);
+                      return WorkoutItem(workout,
+                        onDelete: onDelete,
+                      );
                     }),
                   ],
                 );
@@ -98,7 +101,9 @@ class WorkoutsWidget extends StatelessWidget {
           itemCount: workouts.length,
           itemBuilder: (context, index) {
             final workout = workouts[index];
-            return WorkoutItem(workout);
+            return WorkoutItem(workout,
+              onDelete: onDelete
+            );
           },
         );
       },
@@ -107,10 +112,12 @@ class WorkoutsWidget extends StatelessWidget {
 }
 
 class WorkoutItem extends StatelessWidget {
-  final WorkoutLog workout;
+  final AbstractWorkout workout;
+  final Function(AbstractWorkout) onDelete;
 
   const WorkoutItem(this.workout, {
     super.key,
+    required this.onDelete,
   });
 
   String _getWithZeroBehind(int number) {
@@ -158,14 +165,15 @@ class WorkoutItem extends StatelessWidget {
 
                 const Spacer(),
 
-                Text(_formatDate(workout.date)),
+                if (workout.date != null)
+                  Text(_formatDate(workout.date!)),
 
                 const SizedBox(width: 1),
                 IconButton(
                   icon: const Icon(Icons.delete),
                   onPressed: () => askBefore(
                     context: context,
-                    action: () => Boxes.workoutLogs.remove(workout.id)
+                    action: () => onDelete(workout),
                   ),
                 ),
               ],

@@ -59,6 +59,10 @@ class DayWorkouts extends StatelessWidget {
                 MaterialPageRoute(
                   builder: (context) => WorkoutsScreen(
                     query: Boxes.workoutLogs.query(),
+                    onDelete: (workout) {
+                      final log = workout.asLog;
+                      Boxes.workoutLogs.remove(log.id);
+                    },
                   ),
                 ),
               ),
@@ -95,6 +99,10 @@ class DayWorkouts extends StatelessWidget {
                 second: 59,
               ),
             )),
+            onDelete: (workout) {
+              final log = workout.asLog;
+              Boxes.workoutLogs.remove(log.id);
+            },
             ifEmptyWidget: Center(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(

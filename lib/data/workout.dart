@@ -7,6 +7,10 @@ abstract class AbstractWorkout {
   String get name;
   List<AbstractExercise> get exercises;
   String get durationStr;
+  DateTime? get date;
+
+  WorkoutLog get asLog;
+  WorkoutTemplate get asTemplate;
 }
 
 @Entity()
@@ -19,6 +23,7 @@ class WorkoutLog implements AbstractWorkout {
 
   @Index()
   @Property(type: .date)
+  @override
   final DateTime date;
 
   final int durationInSeconds;
@@ -38,6 +43,7 @@ class WorkoutLog implements AbstractWorkout {
     required Duration duration,
   }) {
     final log = WorkoutLog(
+      name: template.name,
       date: DateTime.now().subtract(duration),
       durationInSeconds: duration.inSeconds,
     );
@@ -47,6 +53,14 @@ class WorkoutLog implements AbstractWorkout {
 
     return log;
   }
+
+  @Transient()
+  @override
+  WorkoutLog get asLog => this;
+
+  @Transient()
+  @override
+  WorkoutTemplate get asTemplate => WorkoutTemplate.fromLog(this);
 
   Duration get duration => Duration(seconds: durationInSeconds);
   @Transient()
@@ -74,8 +88,29 @@ class WorkoutTemplate implements AbstractWorkout {
   @override
   String get durationStr => '';
 
+  @Transient()
+  @override
+  DateTime? get date => null;
+
   WorkoutTemplate({
     this.id = 0,
     this.name = "Workout",
   });
+
+  static WorkoutTemplate fromLog(WorkoutLog log) {
+    final template = WorkoutTemplate(name: log.name);
+    for (final exerciseLog in log.exercises) {
+      template.exercises.add(exerciseLog.asTemplate);
+    }
+
+    return template;
+  }
+
+  @Transient()
+  @override
+  WorkoutTemplate get asTemplate => this;
+
+  @Transient()
+  @override
+  WorkoutLog get asLog => WorkoutLog.fromTemplate(this, duration: Duration());
 }

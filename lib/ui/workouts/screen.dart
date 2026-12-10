@@ -7,11 +7,13 @@ import './widget.dart';
 
 
 class WorkoutsScreen extends StatelessWidget {
-  final QueryBuilder<WorkoutLog> query;
+  final QueryBuilder<AbstractWorkout> query;
+  final Function(AbstractWorkout) onDelete;
 
   const WorkoutsScreen({
     super.key,
     required this.query,
+    required this.onDelete,
   });
 
   @override
@@ -23,6 +25,7 @@ class WorkoutsScreen extends StatelessWidget {
       body: SafeArea(
         child: WorkoutsWidget(
           query: query,
+          onDelete: onDelete,
           groupByMonth: true,
           ifEmptyWidget: Center(
             child: Text("There's nothing here..."),
