@@ -5,11 +5,10 @@ import './exercise_constructor.dart';
 import 'package:workout/ui/exercises/screen.dart';
 import 'package:workout/data/exercise.dart';
 import 'package:workout/data/workout.dart';
-import 'package:workout/utils/services/store.dart';
 
 
 class WorkoutConstructor extends StatefulWidget {
-  final WorkoutLog? workout;
+  final AbstractWorkout? workout;
   final Function(Duration)? onAddNewSet;
   final Function(bool)? onFinishExerciseHook; // bool = if there's unfinished exercises yet
 
@@ -25,15 +24,15 @@ class WorkoutConstructor extends StatefulWidget {
 }
 
 class WorkoutConstructorState extends State<WorkoutConstructor> {
-  final List<ExerciseLog> _exercises = [];
-  final List<ExerciseLog> _finishedExercises = [];
-  ExerciseLog? _currentExercise;
+  final List<ExerciseTemplate> _exercises = [];
+  final List<ExerciseTemplate> _finishedExercises = [];
+  ExerciseTemplate? _currentExercise;
 
   @override
   void initState() {
     super.initState();
     if (widget.workout != null) {
-      _finishedExercises.addAll(widget.workout!.exercises);
+      _finishedExercises.addAll(widget.workout!.exercises.map((e) => e.asTemplate));
     }
   }
 
@@ -42,11 +41,11 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
       MaterialPageRoute(
         builder: (context) => ExercisesScreen(
           onPressed: (Exercise exercise) async {
-            final result = await showModalBottomSheet<ExerciseLog?>(
+            final result = await showModalBottomSheet<ExerciseTemplate?>(
               context: context,
               isScrollControlled: true,
               builder: (context) {
-                return ExerciseLogConstructor(
+                return ExerciseTemplateConstructor(
                   exercise: exercise,
                   onCancel: () => Navigator.pop(context),
                   onDone: (e) => Navigator.pop(context, e),
@@ -62,12 +61,12 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
 
             if (context.mounted) {
               setState(() {
-                final exerciseL = result;
+                final exerciseTemplate = result;
                 if (_exercises.isEmpty && _currentExercise == null) {
-                  _currentExercise = exerciseL;
+                  _currentExercise = exerciseTemplate;
                   startExerciseStopwatch?.call();
                 } else {
-                  _exercises.add(exerciseL);
+                  _exercises.add(exerciseTemplate);
                 }
               });
               Navigator.pop(context);
@@ -78,13 +77,10 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
     );
   }
 
-  void finish(Duration totalElapsed) {
-    final workout = WorkoutLog(
-      durationInSeconds: totalElapsed.inSeconds,
-      date: DateTime.now().subtract(totalElapsed),
-    );
+  WorkoutTemplate finish() {
+    final workout = WorkoutTemplate();
     workout.exercises.addAll(_finishedExercises);
-    Boxes.workouts.put(workout);
+    return workout;
   }
 
   @override
@@ -99,7 +95,7 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
       children: [
         ..._finishedExercises.map((exercise) => Padding(
           padding: const .symmetric(horizontal: 5, vertical: 2.5),
-          child: ExerciseLogWidget(
+          child: ExerciseTemplateWidget(
             exercise: exercise,
             isFinished: true,
           ),
@@ -111,14 +107,14 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
               padding: const .symmetric(horizontal: 5),
               margin: const .only(bottom: 10),
               width: double.infinity,
-              child: ExerciseLogWidget(
+              child: ExerciseTemplateWidget(
                 exercise: _currentExercise!,
                 isCurrent: true,
                 onAddNewSet: widget.onAddNewSet,
                 onFinish: () => setState(() {
                   _finishedExercises.add(_currentExercise!);
             
-                  ExerciseLog? first;
+                  ExerciseTemplate? first;
                   bool isThereUnfinished = false;
                   if (_exercises.isNotEmpty) {
                     isThereUnfinished = true;
@@ -151,7 +147,7 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
             },
             child: Padding(
               padding: const .symmetric(horizontal: 5, vertical: 2.5),
-              child: ExerciseLogWidget(
+              child: ExerciseTemplateWidget(
                 exercise: _exercises[index],
                 dragHandle: ReorderableDragStartListener(
                   index: index,

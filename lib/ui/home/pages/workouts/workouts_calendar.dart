@@ -29,7 +29,7 @@ class WorkoutsCalendar extends StatelessWidget {
   Stream<Map<DateTime, List<WorkoutLog>>> _watchWorkoutsPerDay(int year, int month) {
     final firstDay = DateTime(year, month, 1);
     final lastDay = DateTime(year, month + 1, 0, 23, 59, 59);
-    final queryBuilder = Boxes.workouts.query(
+    final queryBuilder = Boxes.workoutLogs.query(
       WorkoutLog_.date.betweenDate(firstDay, lastDay)
     );
 

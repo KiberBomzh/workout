@@ -11,7 +11,8 @@ import 'package:workout/utils/ask_before.dart';
 const Duration defaultRest = Duration(minutes: 2);
 
 class WorkoutConstructorScreen extends StatefulWidget {
-  final WorkoutLog? workout;
+  final AbstractWorkout? workout;
+  final Function(WorkoutTemplate, Duration?)? onFinish;
   final bool showTimers;
   final bool showBottomBarButtons; // add exercise and done workout
   final bool showDuration;
@@ -19,6 +20,7 @@ class WorkoutConstructorScreen extends StatefulWidget {
   const WorkoutConstructorScreen({
     super.key,
     this.workout,
+    this.onFinish,
     this.showTimers = true,
     this.showBottomBarButtons = true,
     this.showDuration = false,
@@ -132,10 +134,10 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
                 context: context,
                 action: () {
                   final elapsed = _timersKey.currentState?.getTotalElapsed();
-                  if (elapsed != null) {
-                    _workoutKey.currentState?.finish(elapsed);
-                    Navigator.pop(context);
-                  }
+                  final workout = _workoutKey.currentState?.finish();
+                  if (workout == null) return;
+
+                  widget.onFinish?.call(workout, elapsed);
                 },
               ),
             ),

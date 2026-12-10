@@ -47,7 +47,7 @@
     },
     {
       "id": "2:5452294320373934680",
-      "lastPropertyId": "4:9099109776996808300",
+      "lastPropertyId": "5:7712093571561865510",
       "name": "WorkoutLog",
       "properties": [
         {
@@ -69,7 +69,7 @@
           "type": 6
         },
         {
-          "id": "4:9099109776996808300",
+          "id": "5:7712093571561865510",
           "name": "name",
           "type": 9
         }
@@ -78,7 +78,7 @@
     },
     {
       "id": "3:1597478632616853569",
-      "lastPropertyId": "5:5406249872007166667",
+      "lastPropertyId": "6:4979430082623346470",
       "name": "ExerciseLog",
       "properties": [
         {
@@ -96,17 +96,17 @@
           "relationTarget": "WorkoutLog"
         },
         {
-          "id": "3:6969308863195337697",
-          "name": "exerciseId",
-          "indexId": "3:6862535964695045317",
-          "type": 11,
-          "flags": 520,
-          "relationTarget": "Exercise"
-        },
-        {
           "id": "5:5406249872007166667",
           "name": "measures",
           "type": 27
+        },
+        {
+          "id": "6:4979430082623346470",
+          "name": "exerciseRelationId",
+          "indexId": "10:3118289221347967151",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Exercise"
         }
       ],
       "relations": []
@@ -157,21 +157,140 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "5:820947538657989845",
+      "lastPropertyId": "7:2458023780626460709",
+      "name": "ExerciseTemplate",
+      "properties": [
+        {
+          "id": "1:2130504741531244683",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:6344182834464708558",
+          "name": "workoutTemplateId",
+          "indexId": "7:5013395611704795547",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "WorkoutTemplate"
+        },
+        {
+          "id": "4:7292071693966755528",
+          "name": "measures",
+          "type": 27
+        },
+        {
+          "id": "6:5083548606630665658",
+          "name": "dbRest",
+          "type": 6
+        },
+        {
+          "id": "7:2458023780626460709",
+          "name": "exerciseRelationId",
+          "indexId": "11:2610405991847263228",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "Exercise"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "6:8885450605534332646",
+      "lastPropertyId": "9:6045357239206298872",
+      "name": "SetTemplate",
+      "properties": [
+        {
+          "id": "1:4535163954033537225",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:9044716005736012819",
+          "name": "exerciseTemplateId",
+          "indexId": "9:8633852822893465061",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "ExerciseTemplate"
+        },
+        {
+          "id": "3:6760828706584680842",
+          "name": "reps",
+          "type": 6
+        },
+        {
+          "id": "4:8939697812410911071",
+          "name": "weight",
+          "type": 8
+        },
+        {
+          "id": "5:1044810920443579715",
+          "name": "duration",
+          "type": 6
+        },
+        {
+          "id": "6:642412996614867912",
+          "name": "distance",
+          "type": 8
+        },
+        {
+          "id": "7:6618056655207870779",
+          "name": "dbEffort",
+          "type": 6
+        },
+        {
+          "id": "9:6045357239206298872",
+          "name": "dbRest",
+          "type": 6
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "7:5892703935024996916",
+      "lastPropertyId": "3:57226913281708695",
+      "name": "WorkoutTemplate",
+      "properties": [
+        {
+          "id": "1:8717550054450412764",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "3:57226913281708695",
+          "name": "name",
+          "type": 9
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "4:857286348962950264",
-  "lastIndexId": "6:7627740888190222294",
+  "lastEntityId": "7:5892703935024996916",
+  "lastIndexId": "11:2610405991847263228",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
   "modelVersion": 5,
   "modelVersionParserMinimum": 5,
   "retiredEntityUids": [],
   "retiredIndexUids": [
-    654862332713141986
+    654862332713141986,
+    6862535964695045317,
+    3545678685720223342
   ],
   "retiredPropertyUids": [
     2017275235861038272,
-    8398711914404105195
+    8398711914404105195,
+    6460762905868817340,
+    4188006642520610534,
+    9099109776996808300,
+    5332960844576794272,
+    6969308863195337697,
+    179384267319967790
   ],
   "retiredRelationUids": [],
   "version": 1

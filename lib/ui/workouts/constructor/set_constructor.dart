@@ -6,13 +6,13 @@ import 'package:workout/data/exercise.dart';
 
 
 class SetConstructor extends StatefulWidget {
-  final SetLog? setLog;
+  final SetTemplate? setTemplate;
   final List<Measure> measures;
   final Duration? exerciseRest;
 
   const SetConstructor({
     super.key,
-    this.setLog,
+    this.setTemplate,
     required this.measures,
     this.exerciseRest,
   });
@@ -43,31 +43,31 @@ class _SetConstructorState extends State<SetConstructor> {
   void initState() {
     super.initState();
     if (widget.measures.contains(Measure.reps)) {
-      _repsController = TextEditingController(text: widget.setLog?.reps.toString());
+      _repsController = TextEditingController(text: widget.setTemplate?.reps.toString());
     } else {
       _repsController = null;
     }
 
     if (widget.measures.contains(Measure.weight)) {
-      _weightController = TextEditingController(text: widget.setLog?.weight.toString());
+      _weightController = TextEditingController(text: widget.setTemplate?.weight.toString());
     } else {
       _weightController = null;
     }
 
     if (widget.measures.contains(Measure.distance)) {
-      _distanceController = TextEditingController(text: widget.setLog?.distance.toString());
+      _distanceController = TextEditingController(text: widget.setTemplate?.distance.toString());
     } else {
       _distanceController = null;
     }
 
     if (widget.measures.contains(Measure.duration)) {
-      _durationController = TextEditingController(text: widget.setLog?.duration.toString());
+      _durationController = TextEditingController(text: widget.setTemplate?.duration.toString());
     } else {
       _durationController = null;
     }
 
     _restController = TextEditingController(text: widget.exerciseRest?.inSeconds.toString() ?? defaultRest.inSeconds.toString());
-    _effort = widget.setLog?.effort;
+    _effort = widget.setTemplate?.effort;
   }
 
   @override
@@ -329,14 +329,15 @@ class _SetConstructorState extends State<SetConstructor> {
                       return;
                     }
 
-                    final setL = SetLog(
+                    final setTemplate = SetTemplate(
                       reps: reps,
                       weight: weight,
                       distance: distance,
                       duration: duration,
                       effort: _effort,
+                      rest: rest,
                     );
-                    Navigator.pop(context, (setL, rest));
+                    Navigator.pop(context, setTemplate);
                   },
                   child: Text("Done"),
                 ),

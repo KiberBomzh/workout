@@ -4,12 +4,12 @@ import './screen.dart';
 import 'package:workout/data/exercise.dart';
 
 
-class ExerciseLogConstructor extends StatefulWidget {
+class ExerciseTemplateConstructor extends StatefulWidget {
   final Exercise exercise;
   final VoidCallback onCancel;
-  final Function(ExerciseLog) onDone;
+  final Function(ExerciseTemplate) onDone;
 
-  const ExerciseLogConstructor({
+  const ExerciseTemplateConstructor({
     super.key,
     required this.exercise,
     required this.onCancel,
@@ -17,9 +17,9 @@ class ExerciseLogConstructor extends StatefulWidget {
   });
 
   @override
-  State<ExerciseLogConstructor> createState() => _ExerciseLogConstructorState();
+  State<ExerciseTemplateConstructor> createState() => _ExerciseTemplateConstructorState();
 }
-class _ExerciseLogConstructorState extends State<ExerciseLogConstructor> {
+class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructor> {
   bool _reps = false;
   bool _weight = false;
   bool _distance = false;
@@ -130,22 +130,25 @@ class _ExerciseLogConstructorState extends State<ExerciseLogConstructor> {
                   final rest = _validateRest(_restController.text);
                   if (rest == null) return;
 
-                  final exerciseL = ExerciseLog.fromExercise(widget.exercise);
+                  final List<int> measures = [];
                   if (_reps) {
-                    exerciseL.measures.add(Measure.reps.index);
+                    measures.add(Measure.reps.index);
                   }
                   if (_weight) {
-                    exerciseL.measures.add(Measure.weight.index);
+                    measures.add(Measure.weight.index);
                   }
                   if (_distance) {
-                    exerciseL.measures.add(Measure.distance.index);
+                    measures.add(Measure.distance.index);
                   }
                   if (_duration) {
-                    exerciseL.measures.add(Measure.duration.index);
+                    measures.add(Measure.duration.index);
                   }
-                  exerciseL.rest = rest;
+                  final exerciseTemplate = ExerciseTemplate.fromExercise(widget.exercise,
+                    measures: measures,
+                    rest: rest,
+                  );
 
-                  widget.onDone(exerciseL);
+                  widget.onDone(exerciseTemplate);
                 },
                 child: Text("Done"),
               ),

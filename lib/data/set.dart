@@ -4,19 +4,39 @@ import 'package:objectbox/objectbox.dart';
 import './exercise.dart';
 
 
+abstract class AbstractSet {
+  int? get reps;
+  double? get weight;
+  int? get duration;
+  double? get distance;
+  Effort? get effort;
+  Duration? get rest;
+
+  SetLog get asLog;
+  SetTemplate get asTemplate;
+}
+
 @Entity()
-class SetLog {
+class SetLog implements AbstractSet {
   @Id()
   int id;
 
   final ToOne<ExerciseLog> exerciseLog = ToOne<ExerciseLog>();
 
+  @override
   final int? reps;
+
+  @override
   final double? weight; // in kilograms
+
+  @override
   final int? duration; // in seconds
+
+  @override
   final double? distance; // in meters
 
   @Transient()
+  @override
   Effort? effort;
   int? get dbEffort {
     return effort?.index;
@@ -29,6 +49,10 @@ class SetLog {
     }
   }
 
+  @Transient()
+  @override
+  Duration? get rest => null;
+
   SetLog({
     this.id = 0,
     this.reps,
@@ -37,6 +61,95 @@ class SetLog {
     this.distance,
     this.effort,
   });
+
+  static SetLog fromTemplate(SetTemplate template) {
+    return SetLog(
+      reps: template.reps,
+      weight: template.weight,
+      duration: template.duration,
+      distance: template.distance,
+      effort: template.effort
+    );
+  }
+
+  @Transient()
+  @override
+  SetLog get asLog => this;
+
+  @Transient()
+  @override
+  SetTemplate get asTemplate => SetTemplate.fromLog(this);
+}
+
+@Entity()
+class SetTemplate implements AbstractSet {
+  @Id()
+  int id;
+
+  final ToOne<ExerciseTemplate> exerciseTemplate = ToOne<ExerciseTemplate>();
+
+  @override
+  final int? reps;
+
+  @override
+  final double? weight; // in kilograms
+
+  @override
+  final int? duration; // in seconds
+
+  @override
+  final double? distance; // in meters
+
+  @Transient()
+  @override
+  Effort? effort;
+  int? get dbEffort {
+    return effort?.index;
+  }
+  set dbEffort(int? value) {
+    if (value == null) {
+      effort = null;
+    } else {
+      effort = Effort.values[value];
+    }
+  }
+
+  @Transient()
+  @override
+  Duration? rest;
+  int? get dbRest => rest?.inSeconds;
+  set dbRest(int? value) => rest = value != null ? Duration(seconds: value) : null;
+
+  SetTemplate({
+    this.id = 0,
+    this.reps,
+    this.weight,
+    this.duration,
+    this.distance,
+    this.effort,
+    this.rest,
+  });
+
+  static SetTemplate fromLog(SetLog log, {
+    Duration? rest,
+  }) {
+    return SetTemplate(
+      reps: log.reps,
+      weight: log.weight,
+      duration: log.duration,
+      distance: log.distance,
+      effort: log.effort,
+      rest: rest,
+    );
+  }
+
+  @Transient()
+  @override
+  SetTemplate get asTemplate => this;
+
+  @Transient()
+  @override
+  SetLog get asLog => SetLog.fromTemplate(this);
 }
 
 enum Effort {

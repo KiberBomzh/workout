@@ -25,11 +25,13 @@ Future<void> initStore() async {
   );
 
   Boxes.exercises = _store.box<Exercise>();
-  Boxes.workouts = _store.box<WorkoutLog>();
+  Boxes.workoutLogs = _store.box<WorkoutLog>();
+  Boxes.workoutTemplates = _store.box<WorkoutTemplate>();
 }
 
 
 class Boxes {
   static late final Box<Exercise> exercises;
-  static late final Box<WorkoutLog> workouts;
+  static late final Box<WorkoutLog> workoutLogs;
+  static late final Box<WorkoutTemplate> workoutTemplates;
 }

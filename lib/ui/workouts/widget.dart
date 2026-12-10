@@ -165,7 +165,7 @@ class WorkoutItem extends StatelessWidget {
                   icon: const Icon(Icons.delete),
                   onPressed: () => askBefore(
                     context: context,
-                    action: () => Boxes.workouts.remove(workout.id)
+                    action: () => Boxes.workoutLogs.remove(workout.id)
                   ),
                 ),
               ],

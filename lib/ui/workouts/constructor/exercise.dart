@@ -6,8 +6,8 @@ import 'package:workout/data/set.dart';
 import 'package:workout/utils/ask_before.dart';
 
 
-class ExerciseLogWidget extends StatefulWidget {
-  final ExerciseLog exercise;
+class ExerciseTemplateWidget extends StatefulWidget {
+  final ExerciseTemplate exercise;
   final bool isCurrent;
   final bool isFinished;
   final bool isExpanded;
@@ -15,7 +15,7 @@ class ExerciseLogWidget extends StatefulWidget {
   final Function(Duration)? onAddNewSet;
   final Widget? dragHandle;
 
-  const ExerciseLogWidget({
+  const ExerciseTemplateWidget({
     super.key,
     required this.exercise,
     this.isCurrent = false,
@@ -28,9 +28,9 @@ class ExerciseLogWidget extends StatefulWidget {
     isExpanded = isCurrent;
 
   @override
-  State<ExerciseLogWidget> createState() => _ExerciseLogWidgetState();
+  State<ExerciseTemplateWidget> createState() => _ExerciseTemplateWidgetState();
 }
-class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
+class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
   late bool _expanded;
 
   @override
@@ -81,7 +81,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
           padding: const .all(20),
           child: Row(
             children: [
-              Text(widget.exercise.exercise.target?.name ?? ''),
+              Text(widget.exercise.exercise?.name ?? ''),
               const Spacer(),
 
               if (widget.isCurrent)
@@ -123,7 +123,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
         children: [
           ...widget.exercise.sets.asMap().entries.map<Widget>((entry) {
             final index = entry.key;
-            final setL = entry.value;
+            final setTemplate = entry.value;
 
             return SizedBox(
               width: double.infinity,
@@ -131,12 +131,12 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                 borderRadius: .circular(8),
                 onTap: (widget.isCurrent)
                   ? () async {
-                    final maybe = await showModalBottomSheet<(SetLog, Duration)?>(
+                    final maybe = await showModalBottomSheet<SetTemplate?>(
                       context: context,
                       isScrollControlled: true,
                       builder: (context) { 
                         return SetConstructor(  
-                          setLog: setL,
+                          setTemplate: setTemplate,
                           measures: widget.exercise.measures.map((i) => Measure.values[i]).toList(),
                           exerciseRest: widget.exercise.rest,
                         );
@@ -144,10 +144,10 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                     );
                       
                     if (maybe != null) {
-                      final (setLog, rest) = maybe;
+                      final setTemplate = maybe;
                       setState(() {
                         widget.exercise.sets.removeAt(index);
-                        widget.exercise.sets.insert(index, setLog);
+                        widget.exercise.sets.insert(index, setTemplate);
                       });
                     }
                   }
@@ -163,23 +163,23 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                           border: Border(
                             right: BorderSide(
                               width: 5,
-                              color: setL.effort?.getColor() ?? Theme.of(context).colorScheme.secondary,
+                              color: setTemplate.effort?.getColor() ?? Theme.of(context).colorScheme.secondary,
                             )
                           ),
                         ),
                         child: Text((index + 1).toString()),
                       ),
-                      if (setL.reps != null)
-                        Text("${setL.reps}"),
+                      if (setTemplate.reps != null)
+                        Text("${setTemplate.reps}"),
 
-                      if (setL.weight != null)
-                        Text("${setL.weight} kg"),
+                      if (setTemplate.weight != null)
+                        Text("${setTemplate.weight} kg"),
 
-                      if (setL.distance != null)
-                        Text("${setL.distance} m"),
+                      if (setTemplate.distance != null)
+                        Text("${setTemplate.distance} m"),
 
-                      if (setL.duration != null)
-                        Text("${setL.duration} s"),
+                      if (setTemplate.duration != null)
+                        Text("${setTemplate.duration} s"),
                     ],
                   ),
                 ),
@@ -193,7 +193,7 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
               child: InkWell(
                 borderRadius: .circular(8),
                 onTap: () async {
-                  final maybe = await showModalBottomSheet<(SetLog, Duration)?>(
+                  final maybe = await showModalBottomSheet<SetTemplate?>(
                     context: context,
                     isScrollControlled: true,
                     builder: (context) { 
@@ -204,9 +204,9 @@ class _ExerciseLogWidgetState extends State<ExerciseLogWidget> {
                     },
                   );
                   if (maybe != null) {
-                    final (setLog, rest) = maybe;
-                    setState(() => widget.exercise.sets.add(setLog));
-                    widget.onAddNewSet?.call(rest);
+                    final setTemplate = maybe;
+                    setState(() => widget.exercise.sets.add(setTemplate));
+                    widget.onAddNewSet?.call(setTemplate.rest!);
                   }
 
                 },

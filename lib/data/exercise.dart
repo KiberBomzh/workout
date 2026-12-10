@@ -78,34 +78,142 @@ enum Muscle {
   }
 }
 
+abstract class AbstractExercise {
+  Exercise? get exercise;
+  List<AbstractSet> get sets;
+  List<int> get measures;
+  Duration? get rest;
+
+  ExerciseLog get asLog;
+  ExerciseTemplate get asTemplate;
+}
+
 @Entity()
-class ExerciseLog {
+class ExerciseLog implements AbstractExercise {
   @Id()
   int id;
 
   final workoutLog = ToOne<WorkoutLog>();
 
   @Backlink('exerciseLog')
+  @override
   final ToMany<SetLog> sets = ToMany<SetLog>();
 
-  final ToOne<Exercise> exercise = ToOne<Exercise>();
+  final ToOne<Exercise> exerciseRelation = ToOne<Exercise>();
 
+  @Transient()
+  @override
+  Exercise? get exercise => exerciseRelation.target;
+  set exercise(Exercise? value) => exerciseRelation.target = value;
+
+  @override
   final List<int> measures;
 
   @Transient()
-  Duration? rest;
+  @override
+  Duration? get rest => null;
 
   ExerciseLog({
+    this.id = 0,
+    required this.measures,
+  });
+
+  static ExerciseLog fromExercise(Exercise exercise, {
+    List<int> measures = const [],
+  }) {
+    final log = ExerciseLog(measures: measures);
+    log.exercise = exercise;
+    return log;
+  }
+
+  static ExerciseLog fromTemplate(ExerciseTemplate template) {
+    final log =  ExerciseLog(
+      measures: template.measures,
+    );
+    log.exercise = template.exercise;
+    for (final setT in template.sets) {
+      log.sets.add(setT.asLog);
+    }
+
+    return log;
+  }
+
+  @Transient()
+  @override
+  ExerciseLog get asLog => this;
+
+  @Transient()
+  @override
+  ExerciseTemplate get asTemplate => ExerciseTemplate.fromLog(this);
+}
+
+@Entity()
+class ExerciseTemplate implements AbstractExercise {
+  @Id()
+  int id;
+
+  final workoutTemplate = ToOne<WorkoutTemplate>();
+
+  @Backlink('exerciseTemplate')
+  @override
+  final ToMany<SetTemplate> sets = ToMany<SetTemplate>();
+
+  final ToOne<Exercise> exerciseRelation = ToOne<Exercise>();
+
+  @Transient()
+  @override
+  Exercise? get exercise => exerciseRelation.target;
+  set exercise(Exercise? value) => exerciseRelation.target = value;
+
+  @override
+  final List<int> measures;
+
+  @Transient()
+  @override
+  Duration? rest;
+  int? get dbRest => rest?.inSeconds;
+  set dbRest(int? value) => rest = value != null ? Duration(seconds: value) : null;
+
+  ExerciseTemplate({
     this.id = 0,
     required this.measures,
     this.rest,
   });
 
-  static ExerciseLog fromExercise(Exercise exercise) {
-    final log = ExerciseLog(measures: []);
-    log.exercise.target = exercise;
-    return log;
+  static ExerciseTemplate fromExercise(Exercise exercise, {
+    List<int> measures = const [],
+    Duration? rest,
+  }) {
+    final template = ExerciseTemplate(
+      measures: measures,
+      rest: rest,
+    );
+    template.exercise = exercise;
+    return template;
   }
+
+  static ExerciseTemplate fromLog(ExerciseLog log, {
+    Duration? rest,
+  }) {
+    final template = ExerciseTemplate(
+      measures: log.measures,
+      rest: rest,
+    );
+    template.exercise = log.exercise;
+    for (final setL in log.sets) {
+      template.sets.add(setL.asTemplate);
+    }
+
+    return template;
+  }
+
+  @Transient()
+  @override
+  ExerciseTemplate get asTemplate => this;
+
+  @Transient()
+  @override
+  ExerciseLog get asLog => ExerciseLog.fromTemplate(this);
 }
 
 enum Measure {

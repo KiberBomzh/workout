@@ -6,6 +6,7 @@ import 'package:workout/ui/workouts/screen.dart';
 import 'package:workout/ui/workouts/widget.dart';
 import 'package:workout/ui/workouts/constructor/screen.dart';
 
+import 'package:workout/data/workout.dart';
 import 'package:workout/utils/services/store.dart';
 
 
@@ -22,7 +23,15 @@ class DayWorkouts extends StatelessWidget {
   void _startWorkout(BuildContext context) {
     Navigator.push(context,
       MaterialPageRoute(
-        builder: (context) => const WorkoutConstructorScreen(),
+        builder: (context) => WorkoutConstructorScreen(
+          onFinish: (workoutTemplate, totalDuration) {
+            final log = WorkoutLog.fromTemplate(workoutTemplate,
+              duration: totalDuration!,
+            );
+            Boxes.workoutLogs.put(log);
+            Navigator.pop(context);
+          },
+        ),
       )
     );
     onNeedResetDate?.call();
@@ -49,7 +58,7 @@ class DayWorkouts extends StatelessWidget {
               onTap: () => Navigator.push(context,
                 MaterialPageRoute(
                   builder: (context) => WorkoutsScreen(
-                    query: Boxes.workouts.query(),
+                    query: Boxes.workoutLogs.query(),
                   ),
                 ),
               ),
@@ -74,7 +83,7 @@ class DayWorkouts extends StatelessWidget {
           WorkoutsWidget(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            query: Boxes.workouts.query(WorkoutLog_.date.betweenDate(
+            query: Boxes.workoutLogs.query(WorkoutLog_.date.betweenDate(
               date.copyWith(
                 hour: 0,
                 minute: 0,
