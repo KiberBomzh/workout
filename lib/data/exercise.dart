@@ -174,10 +174,13 @@ class ExerciseTemplate implements AbstractExercise {
   int? get dbRest => rest?.inSeconds;
   set dbRest(int? value) => rest = value != null ? Duration(seconds: value) : null;
 
+  int orderIndex;
+
   ExerciseTemplate({
     this.id = 0,
     required this.measures,
     this.rest,
+    this.orderIndex = 0,
   });
 
   static ExerciseTemplate fromExercise(Exercise exercise, {
@@ -203,6 +206,24 @@ class ExerciseTemplate implements AbstractExercise {
     for (final setL in log.sets) {
       template.sets.add(setL.asTemplate);
     }
+
+    return template;
+  }
+
+  ExerciseTemplate copyWith({
+    List<int>? measures,
+    Duration? rest,
+    int? orderIndex,
+    required List<SetTemplate> sets,
+  }) {
+    final template = ExerciseTemplate(
+      id: id,
+      measures: measures ?? this.measures,
+      rest: rest ?? this.rest,
+      orderIndex: orderIndex ?? this.orderIndex,
+    );
+    template.exercise = exercise;
+    template.sets.addAll(sets);
 
     return template;
   }

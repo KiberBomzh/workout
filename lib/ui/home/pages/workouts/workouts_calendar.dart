@@ -57,7 +57,6 @@ class WorkoutsCalendar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const .only(top: 10, left: 10, right: 10),
       padding: const .all(5),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainer,

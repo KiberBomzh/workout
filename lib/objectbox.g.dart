@@ -221,7 +221,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(5, 820947538657989845),
     name: 'ExerciseTemplate',
-    lastPropertyId: const obx_int.IdUid(7, 2458023780626460709),
+    lastPropertyId: const obx_int.IdUid(9, 5345379091279142113),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -259,6 +259,12 @@ final _entities = <obx_int.ModelEntity>[
         indexId: const obx_int.IdUid(11, 2610405991847263228),
         relationField: 'exerciseRelation',
         relationTarget: 'Exercise',
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(9, 5345379091279142113),
+        name: 'orderIndex',
+        type: 6,
+        flags: 0,
       ),
     ],
     relations: <obx_int.ModelRelation>[],
@@ -423,6 +429,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       5332960844576794272,
       6969308863195337697,
       179384267319967790,
+      5164152302498083711,
     ],
     retiredRelationUids: const [],
     modelVersion: 5,
@@ -732,12 +739,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
       objectToFB: (ExerciseTemplate object, fb.Builder fbb) {
         final measuresOffset = fbb.writeListInt64(object.measures);
-        fbb.startTable(8);
+        fbb.startTable(10);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.workoutTemplate.targetId);
         fbb.addOffset(3, measuresOffset);
         fbb.addInt64(5, object.dbRest);
         fbb.addInt64(6, object.exerciseRelation.targetId);
+        fbb.addInt64(8, object.orderIndex);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -754,12 +762,23 @@ obx_int.ModelDefinition getObjectBoxModel() {
           fb.Int64Reader(),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 10, []);
-        final object = ExerciseTemplate(id: idParam, measures: measuresParam)
-          ..dbRest = const fb.Int64Reader().vTableGetNullable(
-            buffer,
-            rootOffset,
-            14,
-          );
+        final orderIndexParam = const fb.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          20,
+          0,
+        );
+        final object =
+            ExerciseTemplate(
+                id: idParam,
+                measures: measuresParam,
+                orderIndex: orderIndexParam,
+              )
+              ..dbRest = const fb.Int64Reader().vTableGetNullable(
+                buffer,
+                rootOffset,
+                14,
+              );
         object.workoutTemplate.targetId = const fb.Int64Reader().vTableGet(
           buffer,
           rootOffset,
@@ -1076,6 +1095,11 @@ class ExerciseTemplate_ {
       obx.QueryRelationToOne<ExerciseTemplate, Exercise>(
         _entities[4].properties[4],
       );
+
+  /// See [ExerciseTemplate.orderIndex].
+  static final orderIndex = obx.QueryIntegerProperty<ExerciseTemplate>(
+    _entities[4].properties[5],
+  );
 
   /// see [ExerciseTemplate.sets]
   static final sets = obx.QueryBacklinkToMany<SetTemplate, ExerciseTemplate>(

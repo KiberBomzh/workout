@@ -6,6 +6,7 @@ import './timers.dart';
 
 import 'package:workout/data/workout.dart';
 import 'package:workout/utils/ask_before.dart';
+import 'package:workout/utils/wait_for_state.dart';
 
 
 const Duration defaultRest = Duration(minutes: 2);
@@ -13,6 +14,7 @@ const Duration defaultRest = Duration(minutes: 2);
 class WorkoutConstructorScreen extends StatefulWidget {
   final AbstractWorkout? workout;
   final Function(WorkoutTemplate, Duration?)? onFinish;
+  final bool template;
   final bool showTimers;
   final bool showBottomBarButtons; // add exercise and done workout
   final bool showDuration;
@@ -21,12 +23,31 @@ class WorkoutConstructorScreen extends StatefulWidget {
     super.key,
     this.workout,
     this.onFinish,
+    this.template = false,
     this.showTimers = true,
     this.showBottomBarButtons = true,
     this.showDuration = false,
   }) : 
     assert( !(showTimers && showDuration) ),
     assert( !(showDuration && workout == null) );
+
+  static WorkoutConstructorScreen logViewer(AbstractWorkout workout, {
+    Function(WorkoutTemplate, Duration?)? onFinish,
+  }) => WorkoutConstructorScreen(
+    workout: workout,
+    showDuration: true,
+    showTimers: false,
+    showBottomBarButtons: false,
+    onFinish: onFinish,
+  );
+  static WorkoutConstructorScreen templateViewer(AbstractWorkout workout,{
+    Function(WorkoutTemplate, Duration?)? onFinish,
+  }) => WorkoutConstructorScreen(
+    workout: workout,
+    template: true,
+    showTimers: false,
+    onFinish: onFinish,
+  );
 
   @override
   State<WorkoutConstructorScreen> createState() => _WorkoutConstructorScreenState();
@@ -36,7 +57,14 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
   final GlobalKey<TimersWidgetState> _timersKey = GlobalKey();
   final GlobalKey<WorkoutConstructorState> _workoutKey = GlobalKey();
 
-  bool _canPop = false;
+  late bool _showTimers = widget.showTimers;
+  late bool _showBottomBarButtons = widget.showBottomBarButtons;
+  late bool _showDuration = widget.showDuration;
+
+  late bool _showStartWorkout = widget.workout != null;
+
+
+  late bool _canPop = widget.workout != null;
 
   @override
   void initState() {
@@ -50,10 +78,22 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
     super.dispose();
   }
 
+  void _startWorkout() { // from widget.workout
+    setState(() {
+      _showTimers = true;
+      _showBottomBarButtons = true;
+      _showDuration = false;
+
+      _showStartWorkout = false;
+      _canPop = false;
+    });
+    waitForState(_timersKey, _workoutKey.currentState?.startWorkout);
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: (_canPop || widget.workout != null),
+      canPop: _canPop,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           return;
@@ -85,6 +125,7 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
           child: WorkoutConstructor(
             key: _workoutKey,
             workout: widget.workout,
+            template: widget.template,
             onAddNewSet: (rest) {
               _timersKey.currentState?.addNewSet(rest);
             },
@@ -92,10 +133,14 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
               _timersKey.currentState?.finishExercise(isThereUnfinished);
               _timersKey.currentState?.setCurrentExercise(isThereUnfinished);
             },
+            onSetCurrentExercise: () {
+              _timersKey.currentState?.startExerciseStopwatch();
+              _timersKey.currentState?.setCurrentExercise(true);
+            },
           ),
         ),
 
-        if (widget.showTimers || widget.showBottomBarButtons || (widget.showDuration && widget.workout != null) )
+        if (_showTimers || _showBottomBarButtons || (_showDuration && widget.workout != null) )
           _buildBottomBar(),
       ],
     );
@@ -110,13 +155,13 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
       ),
       child: Row(
         children: [
-          if (widget.showTimers)
+          if (_showTimers)
             TimersWidget(
               key: _timersKey,
               defaultRest: defaultRest,
               isThereCurrentExercise: false,
-            ),
-          if (widget.showDuration)
+            )
+          else if (_showDuration)
             Container(
               padding: const .all(10),
               decoration: BoxDecoration(
@@ -125,9 +170,17 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
               ),
               child: Text("Total duration: ${widget.workout!.durationStr}"),
             ),
-          const Spacer(),
+          if (_showTimers || _showDuration)
+            const Spacer(),
 
-          if (widget.showBottomBarButtons) ...[
+          if (_showStartWorkout)
+            ElevatedButton(
+              onPressed: _startWorkout,
+              child: Text("Start workout"),
+            ),
+
+          if (_showBottomBarButtons) ...[
+            const Spacer(),
             IconButton(
               icon: const Icon(Icons.done),
               onPressed: () => askBefore(
@@ -138,16 +191,14 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
                   if (workout == null) return;
 
                   widget.onFinish?.call(workout, elapsed);
+                  Navigator.pop(context);
                 },
               ),
             ),
 
             IconButton(
               icon: const Icon(Icons.add),
-              onPressed: () => _workoutKey.currentState?.addNewExercise(() {
-                _timersKey.currentState?.startExerciseStopwatch();
-                _timersKey.currentState?.setCurrentExercise(true);
-              }),
+              onPressed: () => _workoutKey.currentState?.addNewExercise(),
             ),
           ],
         ],

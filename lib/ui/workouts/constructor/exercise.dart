@@ -11,7 +11,9 @@ class ExerciseTemplateWidget extends StatefulWidget {
   final bool isCurrent;
   final bool isFinished;
   final bool isExpanded;
-  final VoidCallback? onFinish;
+  final bool isTemplate;
+  final bool fromExisting;
+  final Function(List<SetTemplate>)? onFinish;
   final Function(Duration)? onAddNewSet;
   final Widget? dragHandle;
 
@@ -20,11 +22,14 @@ class ExerciseTemplateWidget extends StatefulWidget {
     required this.exercise,
     this.isCurrent = false,
     this.isFinished = false,
+    this.isTemplate = false,
+    this.fromExisting = false,
     this.onFinish,
     this.onAddNewSet,
     this.dragHandle,
   }) :
     assert( !(isCurrent && isFinished) ),
+    assert( !(isTemplate && fromExisting) ),
     isExpanded = isCurrent;
 
   @override
@@ -32,11 +37,18 @@ class ExerciseTemplateWidget extends StatefulWidget {
 }
 class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
   late bool _expanded;
+  final List<SetTemplate> _finished = [];
+  final List<SetTemplate> _unfinished = [];
 
   @override
   void initState() {
     super.initState();
     _expanded = widget.isExpanded;
+    if (widget.fromExisting) {
+      _unfinished.addAll(widget.exercise.sets);
+    } else {
+      _finished.addAll(widget.exercise.sets);
+    }
   }
 
   @override
@@ -87,10 +99,12 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
               if (widget.isCurrent)
                 IconButton(
                   icon: const Icon(Icons.done),
-                  onPressed: (widget.exercise.sets.isNotEmpty)
+                  onPressed: (_finished.isNotEmpty)
                     ? () => askBefore(
                         context: context,
-                        action: widget.onFinish,
+                        action: () {
+                          widget.onFinish?.call(_finished);
+                        },
                       )
                     : null,
                   style: IconButton.styleFrom(
@@ -121,73 +135,79 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
       ),
       child: Column(
         children: [
-          ...widget.exercise.sets.asMap().entries.map<Widget>((entry) {
+          ..._finished.asMap().entries.map<Widget>((entry) {
             final index = entry.key;
             final setTemplate = entry.value;
 
-            return SizedBox(
-              width: double.infinity,
-              child: InkWell(
-                borderRadius: .circular(8),
-                onTap: (widget.isCurrent)
-                  ? () async {
-                    final maybe = await showModalBottomSheet<SetTemplate?>(
-                      context: context,
-                      isScrollControlled: true,
-                      builder: (context) { 
-                        return SetConstructor(  
-                          setTemplate: setTemplate,
-                          measures: widget.exercise.measures.map((i) => Measure.values[i]).toList(),
-                          exerciseRest: widget.exercise.rest,
-                        );
-                      },
-                    );
-                      
-                    if (maybe != null) {
-                      final setTemplate = maybe;
-                      setState(() {
+            return _buildSet(
+              setTemplate: setTemplate,
+              index: (index + 1).toString(),
+              onTap: (widget.isCurrent || widget.isTemplate)
+                ? () async {
+                  final maybe = await showModalBottomSheet<SetTemplate?>(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (context) { 
+                      return SetConstructor(  
+                        setTemplate: setTemplate,
+                        measures: widget.exercise.measures.map((i) => Measure.values[i]).toList(),
+                        exerciseRest: widget.exercise.rest,
+                      );
+                    },
+                  );
+                    
+                  if (maybe != null) {
+                    final setTemplate = maybe;
+                    setState(() {
+                      _finished.removeAt(index);
+                      _finished.insert(index, setTemplate);
+                      if (!widget.fromExisting && widget.isTemplate) {
                         widget.exercise.sets.removeAt(index);
                         widget.exercise.sets.insert(index, setTemplate);
-                      });
-                    }
+                      }
+                    });
                   }
-                  : () {},
-                child: Padding(
-                  padding: const .all(10),
-                  child: Row(
-                    mainAxisAlignment: .spaceBetween,
-                    children: [
-                      Container(
-                        padding: const .only(right: 3),
-                        decoration: BoxDecoration(
-                          border: Border(
-                            right: BorderSide(
-                              width: 5,
-                              color: setTemplate.effort?.getColor() ?? Theme.of(context).colorScheme.secondary,
-                            )
-                          ),
-                        ),
-                        child: Text((index + 1).toString()),
-                      ),
-                      if (setTemplate.reps != null)
-                        Text("${setTemplate.reps}"),
-
-                      if (setTemplate.weight != null)
-                        Text("${setTemplate.weight} kg"),
-
-                      if (setTemplate.distance != null)
-                        Text("${setTemplate.distance} m"),
-
-                      if (setTemplate.duration != null)
-                        Text("${setTemplate.duration} s"),
-                    ],
-                  ),
-                ),
-              ),
+                }
+                : () {},
             );
           }),
 
-          if (widget.isCurrent)
+          ..._unfinished.asMap().entries.map<Widget>((entry) {
+            final index = entry.key;
+            final setTemplate = entry.value;
+
+            return _buildSet(
+              setTemplate: setTemplate,
+              index: (index + _finished.length + 1).toString(),
+              unfinished: true,
+              onTap: (widget.isCurrent || widget.isTemplate)
+                ? () async {
+                  final maybe = await showModalBottomSheet<SetTemplate?>(
+                    context: context,
+                    isScrollControlled: true,
+                    builder: (context) { 
+                      return SetConstructor(  
+                        setTemplate: setTemplate,
+                        measures: widget.exercise.measures.map((i) => Measure.values[i]).toList(),
+                        exerciseRest: widget.exercise.rest,
+                      );
+                    },
+                  );
+                    
+                  if (maybe != null) {
+                    final setTemplate = maybe;
+                    setState(() {
+                      _unfinished.removeAt(0);
+                      _finished.add(setTemplate);
+                    });
+                    widget.onAddNewSet?.call(setTemplate.rest!);
+                  }
+                }
+                : () {},
+            );
+          }),
+
+          if ( (widget.isCurrent || widget.isTemplate) && _unfinished.isEmpty)
             Padding(
               padding: const .only(top: 10),
               child: InkWell(
@@ -205,7 +225,10 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
                   );
                   if (maybe != null) {
                     final setTemplate = maybe;
-                    setState(() => widget.exercise.sets.add(setTemplate));
+                    setState(() => _finished.add(setTemplate));
+                    if (!widget.fromExisting && widget.isTemplate) {
+                      widget.exercise.sets.add(setTemplate);
+                    }
                     widget.onAddNewSet?.call(setTemplate.rest!);
                   }
 
@@ -220,6 +243,58 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
               ),
             ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildSet({
+    required SetTemplate setTemplate,
+    required String index,
+    bool unfinished = false,
+    required VoidCallback? onTap,
+  }) {
+    final style = TextStyle(
+      color: (unfinished)
+        ? Theme.of(context).colorScheme.outline
+        : null,
+    );
+
+    return SizedBox(
+      width: double.infinity,
+      child: InkWell(
+        borderRadius: .circular(8),
+        onTap: onTap,
+        child: Padding(
+          padding: const .all(10),
+          child: Row(
+            mainAxisAlignment: .spaceBetween,
+            children: [
+              Container(
+                padding: const .only(right: 3),
+                decoration: BoxDecoration(
+                  border: Border(
+                    right: BorderSide(
+                      width: 5,
+                      color: setTemplate.effort?.getColor() ?? Theme.of(context).colorScheme.secondary,
+                    )
+                  ),
+                ),
+                child: Text(index, style: style),
+              ),
+              if (setTemplate.reps != null)
+                Text("${setTemplate.reps}", style: style),
+
+              if (setTemplate.weight != null)
+                Text("${setTemplate.weight} kg", style: style),
+
+              if (setTemplate.distance != null)
+                Text("${setTemplate.distance} m", style: style),
+
+              if (setTemplate.duration != null)
+                Text("${setTemplate.duration} s", style: style),
+            ],
+          ),
+        ),
       ),
     );
   }

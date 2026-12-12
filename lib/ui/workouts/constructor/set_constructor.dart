@@ -66,7 +66,11 @@ class _SetConstructorState extends State<SetConstructor> {
       _durationController = null;
     }
 
-    _restController = TextEditingController(text: widget.exerciseRest?.inSeconds.toString() ?? defaultRest.inSeconds.toString());
+    _restController = TextEditingController(text:
+      widget.setTemplate?.rest?.inSeconds.toString() ??
+      widget.exerciseRest?.inSeconds.toString() ??
+      defaultRest.inSeconds.toString()
+    );
     _effort = widget.setTemplate?.effort;
   }
 

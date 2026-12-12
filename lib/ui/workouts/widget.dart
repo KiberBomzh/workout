@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:workout/objectbox.g.dart';
 
-import './constructor/screen.dart';
-
 import 'package:workout/data/workout.dart';
 import 'package:workout/utils/ask_before.dart';
 import 'package:workout/utils/calendar.dart';
@@ -11,6 +9,7 @@ import 'package:workout/utils/calendar.dart';
 
 class WorkoutsWidget extends StatelessWidget {
   final QueryBuilder<AbstractWorkout> query;
+  final Function(AbstractWorkout) onTap;
   final Function(AbstractWorkout) onDelete;
   final Widget ifEmptyWidget;
   final bool shrinkWrap;
@@ -20,6 +19,7 @@ class WorkoutsWidget extends StatelessWidget {
   const WorkoutsWidget({
     super.key,
     required this.query,
+    required this.onTap,
     required this.onDelete,
     required this.ifEmptyWidget,
     this.shrinkWrap = false,
@@ -31,7 +31,6 @@ class WorkoutsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return StreamBuilder<List<AbstractWorkout>>(
       stream: query
-        .order(WorkoutLog_.date)
         .watch(triggerImmediately: true)
         .map((query) => query.find()),
       builder: (context, snapshot) {
@@ -86,6 +85,7 @@ class WorkoutsWidget extends StatelessWidget {
                     ...workouts.map((workout) {
                       return WorkoutItem(workout,
                         onDelete: onDelete,
+                        onTap: onTap,
                       );
                     }),
                   ],
@@ -102,7 +102,8 @@ class WorkoutsWidget extends StatelessWidget {
           itemBuilder: (context, index) {
             final workout = workouts[index];
             return WorkoutItem(workout,
-              onDelete: onDelete
+              onDelete: onDelete,
+              onTap: onTap,
             );
           },
         );
@@ -113,10 +114,12 @@ class WorkoutsWidget extends StatelessWidget {
 
 class WorkoutItem extends StatelessWidget {
   final AbstractWorkout workout;
+  final Function(AbstractWorkout) onTap;
   final Function(AbstractWorkout) onDelete;
 
   const WorkoutItem(this.workout, {
     super.key,
+    required this.onTap,
     required this.onDelete,
   });
 
@@ -147,16 +150,7 @@ class WorkoutItem extends StatelessWidget {
           borderRadius: .circular(8),
         ),
         child: InkWell(
-          onTap: () => Navigator.push(context,
-            MaterialPageRoute(
-              builder: (context) => WorkoutConstructorScreen(
-                workout: workout,
-                showDuration: true,
-                showTimers: false,
-                showBottomBarButtons: false,
-              ),
-            ),
-          ),
+          onTap: () => onTap(workout),
           child: Padding(
             padding: const .all(5),
             child: Row(

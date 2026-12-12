@@ -11,6 +11,9 @@ abstract class AbstractWorkout {
 
   WorkoutLog get asLog;
   WorkoutTemplate get asTemplate;
+
+  bool get isLog;
+  bool get isTemplate;
 }
 
 @Entity()
@@ -61,6 +64,14 @@ class WorkoutLog implements AbstractWorkout {
   @Transient()
   @override
   WorkoutTemplate get asTemplate => WorkoutTemplate.fromLog(this);
+
+  @Transient()
+  @override
+  bool get isLog => true;
+
+  @Transient()
+  @override
+  bool get isTemplate => false;
 
   Duration get duration => Duration(seconds: durationInSeconds);
   @Transient()
@@ -113,4 +124,12 @@ class WorkoutTemplate implements AbstractWorkout {
   @Transient()
   @override
   WorkoutLog get asLog => WorkoutLog.fromTemplate(this, duration: Duration());
+
+  @Transient()
+  @override
+  bool get isTemplate => true;
+
+  @Transient()
+  @override
+  bool get isLog => false;
 }
