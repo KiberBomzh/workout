@@ -5,6 +5,7 @@ import './exercise_constructor.dart';
 import 'package:workout/ui/exercises/screen.dart';
 import 'package:workout/data/exercise.dart';
 import 'package:workout/data/workout.dart';
+import 'package:workout/utils/services/store.dart';
 
 
 class WorkoutConstructor extends StatefulWidget {
@@ -128,7 +129,9 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
     for (int i = 0; i < exercises.length; i++) {
       final exercise = exercises[i];
       exercise.orderIndex = i;
+      exercise.removedSets?.forEach((setId) => Boxes.setTemplates.remove(setId));
     }
+    workout.exercises.clear();
     workout.exercises.addAll(exercises);
     return workout;
   }

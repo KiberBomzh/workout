@@ -158,6 +158,9 @@ class ExerciseTemplate implements AbstractExercise {
   @override
   final ToMany<SetTemplate> sets = ToMany<SetTemplate>();
 
+  @Transient()
+  List<int>? removedSets = [];
+
   final ToOne<Exercise> exerciseRelation = ToOne<Exercise>();
 
   @Transient()
@@ -178,6 +181,7 @@ class ExerciseTemplate implements AbstractExercise {
 
   ExerciseTemplate({
     this.id = 0,
+    this.removedSets,
     required this.measures,
     this.rest,
     this.orderIndex = 0,

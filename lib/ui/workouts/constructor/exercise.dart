@@ -42,6 +42,8 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
   final List<SetTemplate> _finished = [];
   final List<SetTemplate> _unfinished = [];
 
+  bool get _canModify => widget.isCurrent || widget.isTemplate;
+
   @override
   void initState() {
     super.initState();
@@ -152,7 +154,18 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
             return _buildSet(
               setTemplate: setTemplate,
               index: (index + 1).toString(),
-              onTap: (widget.isCurrent || widget.isTemplate)
+              onDelete: (_canModify)
+                ? () => setState(() {
+                  _finished.removeAt(index);
+                  if (!widget.fromExisting && widget.isTemplate) {
+                    widget.exercise.sets.removeAt(index);
+                    if (widget.exercise.removedSets == null) {
+                      widget.exercise.removedSets = [];
+                    }
+                    widget.exercise.removedSets!.add(setTemplate.id);
+                  }
+                }) : null,
+              onTap: (_canModify)
                 ? () async {
                   final maybe = await showModalBottomSheet<SetTemplate?>(
                     context: context,
@@ -178,8 +191,7 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
                       }
                     });
                   }
-                }
-                : () {},
+                } : () {},
             );
           }),
 
@@ -191,7 +203,7 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
               setTemplate: setTemplate,
               index: (index + _finished.length + 1).toString(),
               unfinished: true,
-              onTap: (widget.isCurrent || widget.isTemplate)
+              onTap: (_canModify)
                 ? () async {
                   final maybe = await showModalBottomSheet<SetTemplate?>(
                     context: context,
@@ -218,7 +230,7 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
             );
           }),
 
-          if ( (widget.isCurrent || widget.isTemplate) && _unfinished.isEmpty)
+          if ( _canModify && _unfinished.isEmpty)
             Padding(
               padding: const .only(top: 10),
               child: InkWell(
@@ -262,7 +274,8 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
     required SetTemplate setTemplate,
     required String index,
     bool unfinished = false,
-    required VoidCallback? onTap,
+    VoidCallback? onTap,
+    VoidCallback? onDelete,
   }) {
     final style = TextStyle(
       color: (unfinished)
@@ -303,6 +316,17 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
 
               if (setTemplate.duration != null)
                 Text("${setTemplate.duration} s", style: style),
+
+              if (!unfinished && _canModify)
+                IconButton(
+                  icon: const Icon(Icons.delete),
+                  onPressed: onDelete,
+                )
+              else
+                const IconButton(
+                  icon: Icon(Icons.delete),
+                  onPressed: null,
+                ),
             ],
           ),
         ),
