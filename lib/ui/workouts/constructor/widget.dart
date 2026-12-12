@@ -133,6 +133,18 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
     return workout;
   }
 
+  void _setNewCurrentExercise() {
+    ExerciseTemplate? first;
+    bool isThereUnfinished = false;
+    if (_exercises.isNotEmpty) {
+      isThereUnfinished = true;
+      first = _exercises.removeAt(0);
+    }
+    _currentExercise = first;
+
+    widget.onFinishExerciseHook?.call(isThereUnfinished);
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_exercises.isEmpty && _currentExercise == null && _finishedExercises.isEmpty) {
@@ -162,6 +174,7 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
                 isCurrent: true,
                 fromExisting: _fromExisting,
                 onAddNewSet: widget.onAddNewSet,
+                onDelete: () => setState(() => _setNewCurrentExercise()),
                 onFinish: (finishedSets) => setState(() {
                   if (_fromExisting) {
                     final exercise = _currentExercise!
@@ -172,16 +185,9 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
                     _currentExercise!.sets.addAll(finishedSets);
                     _finishedExercises.add(_currentExercise!);
                   }
-            
-                  ExerciseTemplate? first;
-                  bool isThereUnfinished = false;
-                  if (_exercises.isNotEmpty) {
-                    isThereUnfinished = true;
-                    first = _exercises.removeAt(0);
-                  }
-                  _currentExercise = first;
 
-                  widget.onFinishExerciseHook?.call(isThereUnfinished);
+                  _setNewCurrentExercise();
+            
                 }),
               ),
             ),

@@ -14,6 +14,7 @@ class ExerciseTemplateWidget extends StatefulWidget {
   final bool isTemplate;
   final bool fromExisting;
   final Function(List<SetTemplate>)? onFinish;
+  final VoidCallback? onDelete;
   final Function(Duration)? onAddNewSet;
   final Widget? dragHandle;
 
@@ -25,6 +26,7 @@ class ExerciseTemplateWidget extends StatefulWidget {
     this.isTemplate = false,
     this.fromExisting = false,
     this.onFinish,
+    this.onDelete,
     this.onAddNewSet,
     this.dragHandle,
   }) :
@@ -96,7 +98,14 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
               Text(widget.exercise.exercise?.name ?? ''),
               const Spacer(),
 
-              if (widget.isCurrent)
+              if (widget.isCurrent) ...[
+                IconButton(
+                  icon: const Icon(Icons.delete),
+                  onPressed: () => askBefore(
+                    context: context,
+                    action: widget.onDelete,
+                  ),
+                ),
                 IconButton(
                   icon: const Icon(Icons.done),
                   onPressed: (_finished.isNotEmpty)
@@ -111,6 +120,7 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
                     foregroundColor: Theme.of(context).colorScheme.primary,
                   ),
                 ),
+              ],
 
               if (widget.isFinished)
                 Icon(Icons.done_all, color: Theme.of(context).colorScheme.secondary),
