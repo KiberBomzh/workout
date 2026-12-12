@@ -162,7 +162,8 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
                       _finished.removeAt(index);
                       _finished.insert(index, setTemplate);
                       if (!widget.fromExisting && widget.isTemplate) {
-                        widget.exercise.sets.removeAt(index);
+                        final removed = widget.exercise.sets.removeAt(index);
+                        setTemplate.id = removed.id;
                         widget.exercise.sets.insert(index, setTemplate);
                       }
                     });

@@ -163,7 +163,9 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
                 onAddNewSet: widget.onAddNewSet,
                 onFinish: (finishedSets) => setState(() {
                   if (_fromExisting) {
-                    final exercise = _currentExercise!.copyWith(sets: finishedSets);
+                    final exercise = _currentExercise!
+                      .copyWith(sets: finishedSets)
+                      ..id = 0;
                     _finishedExercises.add(exercise);
                   } else {
                     _currentExercise!.sets.addAll(finishedSets);
