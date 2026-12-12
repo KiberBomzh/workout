@@ -116,12 +116,13 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
     widget.onSetCurrentExercise?.call();
   }
 
-  WorkoutTemplate finish() {
+  WorkoutTemplate finish(String name) {
     final WorkoutTemplate workout;
-    if (widget.workout != null && widget.workout!.isTemplate && _template) {
+    if (_fromTemplate && _template) {
       workout = widget.workout!.asTemplate;
+      workout.name = name;
     } else {
-      workout = WorkoutTemplate();
+      workout = WorkoutTemplate(name: name);
     }
     final exercises = _template ? _exercises : _finishedExercises;
     for (int i = 0; i < exercises.length; i++) {

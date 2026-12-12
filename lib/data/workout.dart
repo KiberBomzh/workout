@@ -16,6 +16,8 @@ abstract class AbstractWorkout {
   bool get isTemplate;
 }
 
+const defaultWorkoutName = "Workout";
+
 @Entity()
 class WorkoutLog implements AbstractWorkout {
   @Id()
@@ -37,7 +39,7 @@ class WorkoutLog implements AbstractWorkout {
 
   WorkoutLog({
     this.id = 0,
-    this.name = "Workout",
+    this.name = defaultWorkoutName,
     required this.date,
     required this.durationInSeconds,
   });
@@ -89,7 +91,7 @@ class WorkoutTemplate implements AbstractWorkout {
   int id;
 
   @override
-  final String name;
+  String name;
 
   @Backlink('workoutTemplate')
   @override
@@ -105,7 +107,7 @@ class WorkoutTemplate implements AbstractWorkout {
 
   WorkoutTemplate({
     this.id = 0,
-    this.name = "Workout",
+    this.name = defaultWorkoutName,
   });
 
   static WorkoutTemplate fromLog(WorkoutLog log) {

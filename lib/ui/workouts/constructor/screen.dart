@@ -63,18 +63,22 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
 
   late bool _showStartWorkout = widget.workout != null;
 
+  late final TextEditingController _workoutNameController;
+
 
   late bool _canPop = widget.workout != null;
 
   @override
   void initState() {
     super.initState();
+    _workoutNameController = TextEditingController(text: widget.workout?.name ?? defaultWorkoutName);
     WakelockPlus.enable();
   }
 
   @override
   void dispose() {
     WakelockPlus.disable();
+    _workoutNameController.dispose();
     super.dispose();
   }
 
@@ -109,7 +113,13 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text("Workout"),
+          title: TextField(
+            controller: _workoutNameController,
+            enabled: _showBottomBarButtons,
+            decoration: InputDecoration(
+              border: InputBorder.none,
+            ),
+          ),
         ),
         body: SafeArea(
           child: _buildBody(),
@@ -187,7 +197,7 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
                 context: context,
                 action: () {
                   final elapsed = _timersKey.currentState?.getTotalElapsed();
-                  final workout = _workoutKey.currentState?.finish();
+                  final workout = _workoutKey.currentState?.finish(_workoutNameController.text);
                   if (workout == null) return;
 
                   widget.onFinish?.call(workout, elapsed);
