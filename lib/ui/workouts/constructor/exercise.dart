@@ -165,47 +165,58 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
             final index = entry.key;
             final setTemplate = entry.value;
 
-            return _buildSet(
-              setTemplate: setTemplate,
-              index: (index + 1).toString(),
-              onDelete: (_canModify)
-                ? () => setState(() {
-                  _finished.removeAt(index);
-                  if (!widget.fromExisting && widget.isTemplate) {
-                    widget.exercise.sets.removeAt(index);
-                    if (widget.exercise.removedSets == null) {
-                      widget.exercise.removedSets = [];
+            return Dismissible(
+              key: ValueKey(setTemplate),
+              direction: _canModify ? .horizontal : .none,
+              onDismissed: (direction) => setState(() {
+                _finished.removeAt(index);
+                if (!widget.fromExisting && widget.isTemplate) {
+                  widget.exercise.sets.removeAt(index);
+                  if (widget.exercise.removedSets == null) {
+                    widget.exercise.removedSets = [];
+                  }
+                  widget.exercise.removedSets!.add(setTemplate.id);
+                }
+              }),
+              confirmDismiss: (direction) async {
+                bool dismiss = false;
+                await askBefore(
+                  context: context,
+                  action: () => dismiss = true,
+                );
+                return dismiss;
+              },
+              child: SetTemplateWidget(
+                setTemplate: setTemplate,
+                index: (index + 1).toString(),
+                onTap: (_canModify)
+                  ? () async {
+                    final maybe = await showModalBottomSheet<SetTemplate?>(
+                      context: context,
+                      isScrollControlled: true,
+                      builder: (context) { 
+                        return SetConstructor(  
+                          setTemplate: setTemplate,
+                          measures: widget.exercise.measures.map((i) => Measure.values[i]).toList(),
+                          exerciseRest: widget.exercise.rest,
+                        );
+                      },
+                    );
+                      
+                    if (maybe != null) {
+                      final setTemplate = maybe;
+                      setState(() {
+                        _finished.removeAt(index);
+                        _finished.insert(index, setTemplate);
+                        if (!widget.fromExisting && widget.isTemplate) {
+                          final removed = widget.exercise.sets.removeAt(index);
+                          setTemplate.id = removed.id;
+                          widget.exercise.sets.insert(index, setTemplate);
+                        }
+                      });
                     }
-                    widget.exercise.removedSets!.add(setTemplate.id);
-                  }
-                }) : null,
-              onTap: (_canModify)
-                ? () async {
-                  final maybe = await showModalBottomSheet<SetTemplate?>(
-                    context: context,
-                    isScrollControlled: true,
-                    builder: (context) { 
-                      return SetConstructor(  
-                        setTemplate: setTemplate,
-                        measures: widget.exercise.measures.map((i) => Measure.values[i]).toList(),
-                        exerciseRest: widget.exercise.rest,
-                      );
-                    },
-                  );
-                    
-                  if (maybe != null) {
-                    final setTemplate = maybe;
-                    setState(() {
-                      _finished.removeAt(index);
-                      _finished.insert(index, setTemplate);
-                      if (!widget.fromExisting && widget.isTemplate) {
-                        final removed = widget.exercise.sets.removeAt(index);
-                        setTemplate.id = removed.id;
-                        widget.exercise.sets.insert(index, setTemplate);
-                      }
-                    });
-                  }
-                } : () {},
+                  } : () {},
+              ),
             );
           }),
 
@@ -213,7 +224,7 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
             final index = entry.key;
             final setTemplate = entry.value;
 
-            return _buildSet(
+            return SetTemplateWidget(
               setTemplate: setTemplate,
               index: (index + _finished.length + 1).toString(),
               unfinished: true,
@@ -283,14 +294,26 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
       ),
     );
   }
+}
 
-  Widget _buildSet({
-    required SetTemplate setTemplate,
-    required String index,
-    bool unfinished = false,
-    VoidCallback? onTap,
-    VoidCallback? onDelete,
-  }) {
+class SetTemplateWidget extends StatelessWidget {
+  final SetTemplate setTemplate;
+  final String index;
+  final bool unfinished;
+  final VoidCallback? onTap;
+  final VoidCallback? onDelete;
+
+  const SetTemplateWidget({
+    super.key,
+    required this.setTemplate,
+    required this.index,
+    this.unfinished = false,
+    this.onTap,
+    this.onDelete,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     final style = TextStyle(
       color: (unfinished)
         ? Theme.of(context).colorScheme.outline
@@ -330,17 +353,6 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
 
               if (setTemplate.duration != null)
                 Text("${setTemplate.duration} s", style: style),
-
-              if (!unfinished && _canModify)
-                IconButton(
-                  icon: const Icon(Icons.delete),
-                  onPressed: onDelete,
-                )
-              else
-                const IconButton(
-                  icon: Icon(Icons.delete),
-                  onPressed: null,
-                ),
             ],
           ),
         ),
@@ -348,4 +360,3 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
     );
   }
 }
-
