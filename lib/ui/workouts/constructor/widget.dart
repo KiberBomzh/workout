@@ -129,7 +129,9 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
     for (int i = 0; i < exercises.length; i++) {
       final exercise = exercises[i];
       exercise.orderIndex = i;
-      exercise.removedSets?.forEach((setId) => Boxes.setTemplates.remove(setId));
+      exercise.removedSets?.forEach((setId) {
+        if (setId != 0) Boxes.setTemplates.remove(setId);
+      });
     }
     workout.exercises.clear();
     workout.exercises.addAll(exercises);

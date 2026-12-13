@@ -65,11 +65,19 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
         Dismissible(
           key: ValueKey(widget.exercise),
           onDismissed: (direction) => widget.onDelete?.call(),
+          confirmDismiss: (direction) async {
+            bool dismiss = false;
+            await askBefore(
+              context: context,
+              action: () => dismiss = true,
+            );
+            return dismiss;
+          },
           child: GestureDetector(
-            onHorizontalDragStart: _expanded ? (_) {} : null,
-            onHorizontalDragUpdate: _expanded ? (_) {} : null,
-            onHorizontalDragEnd: _expanded ? (_) {} : null,
-            onHorizontalDragCancel: _expanded ? () {} : null,
+            onHorizontalDragStart: _expanded || !_canModify ? (_) {} : null,
+            onHorizontalDragUpdate: _expanded || !_canModify ? (_) {} : null,
+            onHorizontalDragEnd: _expanded || !_canModify ? (_) {} : null,
+            onHorizontalDragCancel: _expanded || !_canModify ? () {} : null,
             child: _buildBody(),
           ),
         ),
@@ -103,7 +111,7 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
       ),
       child: InkWell(
         onTap: () {
-          if (_unfinished.isNotEmpty || _finished.isNotEmpty) {
+          if (_unfinished.isNotEmpty || _finished.isNotEmpty || _canModify) {
             setState(() => _expanded = !_expanded);
           }
         },
