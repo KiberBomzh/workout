@@ -42,7 +42,7 @@ class ExercisesPage extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: .spaceBetween,
                   children: [
-                    Text("Exercises"),
+                    Text("Exercises", style: Theme.of(context).textTheme.titleLarge),
                     IconButton(
                       icon: const Icon(Icons.add),
                       onPressed: () => Navigator.push(context,

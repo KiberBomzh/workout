@@ -37,7 +37,7 @@ class WorkoutsContainer extends StatelessWidget {
                 padding: const .all(5),
                 child: Row(
                   children: [
-                    Text(headTitle),
+                    Text(headTitle, style: Theme.of(context).textTheme.titleMedium),
                     const Spacer(),
 
                     ...headActions,
