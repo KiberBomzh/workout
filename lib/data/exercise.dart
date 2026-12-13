@@ -79,10 +79,13 @@ enum Muscle {
 }
 
 abstract class AbstractExercise {
+  int get id;
   Exercise? get exercise;
   List<AbstractSet> get sets;
   List<int> get measures;
   Duration? get rest;
+
+  AbstractWorkout? get backlink;
 
   ExerciseLog get asLog;
   ExerciseTemplate get asTemplate;
@@ -91,9 +94,15 @@ abstract class AbstractExercise {
 @Entity()
 class ExerciseLog implements AbstractExercise {
   @Id()
+  @override
   int id;
 
   final workoutLog = ToOne<WorkoutLog>();
+
+  @Transient()
+  @override
+  AbstractWorkout? get backlink => workoutLog.target;
+
 
   @Backlink('exerciseLog')
   @override
@@ -150,9 +159,14 @@ class ExerciseLog implements AbstractExercise {
 @Entity()
 class ExerciseTemplate implements AbstractExercise {
   @Id()
+  @override
   int id;
 
   final workoutTemplate = ToOne<WorkoutTemplate>();
+
+  @Transient()
+  @override
+  AbstractWorkout? get backlink => workoutTemplate.target;
 
   @Backlink('exerciseTemplate')
   @override

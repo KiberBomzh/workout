@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import './pages/workouts/page.dart';
 import './pages/exercises_page.dart';
-import './pages/settings_page.dart';
+import './pages/settings/page.dart';
 
 
 class Home extends StatefulWidget {

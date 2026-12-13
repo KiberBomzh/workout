@@ -4,6 +4,7 @@ import './exercise.dart';
 
 
 abstract class AbstractWorkout {
+  int get id;
   String get name;
   List<AbstractExercise> get exercises;
   String get durationStr;
@@ -21,6 +22,7 @@ const defaultWorkoutName = "Workout";
 @Entity()
 class WorkoutLog implements AbstractWorkout {
   @Id()
+  @override
   int id;
 
   @override
@@ -88,6 +90,7 @@ class WorkoutLog implements AbstractWorkout {
 @Entity()
 class WorkoutTemplate implements AbstractWorkout {
   @Id()
+  @override
   int id;
 
   @override

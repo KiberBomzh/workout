@@ -25,16 +25,30 @@ Future<void> initStore() async {
     directory: '${dir.path}/objectbox',
   );
 
-  Boxes.exercises = _store.box<Exercise>();
-  Boxes.workoutLogs = _store.box<WorkoutLog>();
-  Boxes.workoutTemplates = _store.box<WorkoutTemplate>();
-  Boxes.setTemplates = _store.box<SetTemplate>();
+  Boxes.init(_store);
 }
 
 
 class Boxes {
   static late final Box<Exercise> exercises;
+
   static late final Box<WorkoutLog> workoutLogs;
+  static late final Box<ExerciseLog> exerciseLogs;
+  static late final Box<SetLog> setLogs;
+
   static late final Box<WorkoutTemplate> workoutTemplates;
+  static late final Box<ExerciseTemplate> exerciseTemplates;
   static late final Box<SetTemplate> setTemplates;
+
+  static void init(Store store) {
+    exercises = store.box();
+
+    workoutLogs = store.box();
+    exerciseLogs = store.box();
+    setLogs = store.box();
+
+    workoutTemplates = store.box();
+    exerciseTemplates = store.box();
+    setTemplates = store.box();
+  }
 }

@@ -5,12 +5,15 @@ import './exercise.dart';
 
 
 abstract class AbstractSet {
+  int get id;
   int? get reps;
   double? get weight;
   int? get duration;
   double? get distance;
   Effort? get effort;
   Duration? get rest;
+
+  AbstractExercise? get backlink;
 
   SetLog get asLog;
   SetTemplate get asTemplate;
@@ -19,9 +22,15 @@ abstract class AbstractSet {
 @Entity()
 class SetLog implements AbstractSet {
   @Id()
+  @override
   int id;
 
   final ToOne<ExerciseLog> exerciseLog = ToOne<ExerciseLog>();
+
+  @Transient()
+  @override
+  AbstractExercise? get backlink => exerciseLog.target;
+
 
   @override
   final int? reps;
@@ -84,9 +93,15 @@ class SetLog implements AbstractSet {
 @Entity()
 class SetTemplate implements AbstractSet {
   @Id()
+  @override
   int id;
 
   final ToOne<ExerciseTemplate> exerciseTemplate = ToOne<ExerciseTemplate>();
+
+  @Transient()
+  @override
+  AbstractExercise? get backlink => exerciseTemplate.target;
+
 
   @override
   final int? reps;
