@@ -173,6 +173,7 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
               margin: const .only(bottom: 10),
               width: double.infinity,
               child: ExerciseTemplateWidget(
+                key: ValueKey(_currentExercise!),
                 exercise: _currentExercise!,
                 isCurrent: true,
                 fromExisting: _fromExisting,
@@ -206,14 +207,9 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
             });
           },
           itemCount: _exercises.length,
-          itemBuilder: (context, index) => Dismissible(
-            key: ValueKey(_exercises[index]),
-            onDismissed: (direction) {
-              setState(() {
-                _exercises.removeAt(index);
-              });
-            },
-            child: Padding(
+          itemBuilder: (context, index) {
+            return Padding(
+              key: ValueKey(_exercises[index]),
               padding: const .symmetric(horizontal: 5, vertical: 2.5),
               child: ExerciseTemplateWidget(
                 exercise: _exercises[index],
@@ -223,9 +219,10 @@ class WorkoutConstructorState extends State<WorkoutConstructor> {
                   index: index,
                   child: const Icon(Icons.drag_indicator),
                 ),
+                onDelete: () => setState(() => _exercises.removeAt(index)),
               ),
-            )
-          ),
+            );
+          },
         ),
       ],
     );

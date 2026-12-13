@@ -62,7 +62,17 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
 
     return Column(
       children: [
-        _buildBody(),
+        Dismissible(
+          key: ValueKey(widget.exercise),
+          onDismissed: (direction) => widget.onDelete?.call(),
+          child: GestureDetector(
+            onHorizontalDragStart: _expanded ? (_) {} : null,
+            onHorizontalDragUpdate: _expanded ? (_) {} : null,
+            onHorizontalDragEnd: _expanded ? (_) {} : null,
+            onHorizontalDragCancel: _expanded ? () {} : null,
+            child: _buildBody(),
+          ),
+        ),
 
         ClipRect(
           child: AnimatedAlign(
@@ -92,7 +102,11 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
         borderRadius: .circular(8),
       ),
       child: InkWell(
-        onTap: () => setState(() => _expanded = !_expanded),
+        onTap: () {
+          if (_unfinished.isNotEmpty || _finished.isNotEmpty) {
+            setState(() => _expanded = !_expanded);
+          }
+        },
         child: Padding(
           padding: const .all(20),
           child: Row(
@@ -100,14 +114,7 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
               Text(widget.exercise.exercise?.name ?? ''),
               const Spacer(),
 
-              if (widget.isCurrent) ...[
-                IconButton(
-                  icon: const Icon(Icons.delete),
-                  onPressed: () => askBefore(
-                    context: context,
-                    action: widget.onDelete,
-                  ),
-                ),
+              if (widget.isCurrent)
                 IconButton(
                   icon: const Icon(Icons.done),
                   onPressed: (_finished.isNotEmpty)
@@ -122,7 +129,6 @@ class _ExerciseTemplateWidgetState extends State<ExerciseTemplateWidget> {
                     foregroundColor: Theme.of(context).colorScheme.primary,
                   ),
                 ),
-              ],
 
               if (widget.isFinished)
                 Icon(Icons.done_all, color: Theme.of(context).colorScheme.secondary),
