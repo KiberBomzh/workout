@@ -10,11 +10,13 @@ import 'package:workout/utils/calendar.dart';
 class WorkoutsCalendar extends StatelessWidget {
   final DateTime date;
   final Function(DateTime)? onDateChanged;
+  final VoidCallback? onNeedResetDate;
 
   const WorkoutsCalendar({
     super.key,
     required this.date,
     this.onDateChanged,
+    this.onNeedResetDate,
   });
 
   void _changeMonth(int newMonth) {
@@ -79,13 +81,24 @@ class WorkoutsCalendar extends StatelessWidget {
                     child: const Icon(Icons.chevron_left),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 5),
 
-                Text('${Calendar.monthToString(date.month)} ${date.year}',
-                  style: Theme.of(context).textTheme.titleMedium,
+                Expanded(
+                  child: InkWell(
+                    onLongPress: onNeedResetDate,
+                    borderRadius: .circular(8),
+                    child: Padding(
+                      padding: const .all(5),
+                      child: Center(
+                        child: Text('${Calendar.monthToString(date.month)} ${date.year}',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
 
-                const Spacer(),
+                const SizedBox(width: 5),
                 InkWell(
                   borderRadius: .circular(8),
                   onTap: (onDateChanged != null)

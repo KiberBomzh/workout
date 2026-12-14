@@ -13,6 +13,8 @@ class WorkoutsPage extends StatefulWidget {
 }
 class _WorkoutsPageState extends State<WorkoutsPage> {
   DateTime _currentDate = DateTime.now();
+  void _setDate(DateTime value) => setState(() => _currentDate = value);
+  void _resetDate() => _setDate(DateTime.now());
 
   @override
   Widget build(BuildContext context) {
@@ -23,12 +25,13 @@ class _WorkoutsPageState extends State<WorkoutsPage> {
         children: [
           WorkoutsCalendar(
             date: _currentDate,
-            onDateChanged: (newDate) => setState(() => _currentDate = newDate),
+            onDateChanged: _setDate,
+            onNeedResetDate: _resetDate,
           ),
 
           DayWorkouts(
             date: _currentDate,
-            onNeedResetDate: () => setState(() => _currentDate = DateTime.now()),
+            onNeedResetDate: _resetDate,
           ),
 
           const WorkoutTemplates(),
