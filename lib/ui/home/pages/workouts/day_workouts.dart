@@ -55,10 +55,6 @@ class DayWorkouts extends StatelessWidget {
                 ),
               ),
             ),
-            onDelete: (workout) {
-              final log = workout.asLog;
-              Boxes.workoutLogs.remove(log.id);
-            },
           ),
         ),
       ),
@@ -90,10 +86,6 @@ class DayWorkouts extends StatelessWidget {
             ),
           ),
         ),
-        onDelete: (workout) {
-          final log = workout.asLog;
-          Boxes.workoutLogs.remove(log.id);
-        },
         ifEmptyWidget: Center(
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(

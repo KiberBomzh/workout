@@ -51,10 +51,6 @@ class WorkoutTemplates extends StatelessWidget {
                 ),
               ),
             ),
-            onDelete: (workout) {
-              final template = workout.asTemplate;
-              Boxes.workoutLogs.remove(template.id);
-            },
           ),
         ),
       ),
@@ -75,10 +71,6 @@ class WorkoutTemplates extends StatelessWidget {
             ),
           ),
         ),
-        onDelete: (workout) {
-          final template = workout.asTemplate;
-          Boxes.workoutTemplates.remove(template.id);
-        },
         ifEmptyWidget: Center(
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(

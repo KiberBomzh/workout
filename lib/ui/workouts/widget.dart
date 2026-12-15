@@ -10,7 +10,6 @@ import 'package:workout/utils/calendar.dart';
 class WorkoutsWidget extends StatelessWidget {
   final QueryBuilder<AbstractWorkout> query;
   final Function(AbstractWorkout) onTap;
-  final Function(AbstractWorkout) onDelete;
   final Widget ifEmptyWidget;
   final bool shrinkWrap;
   final ScrollPhysics? physics;
@@ -20,7 +19,6 @@ class WorkoutsWidget extends StatelessWidget {
     super.key,
     required this.query,
     required this.onTap,
-    required this.onDelete,
     required this.ifEmptyWidget,
     this.shrinkWrap = false,
     this.physics,
@@ -84,7 +82,6 @@ class WorkoutsWidget extends StatelessWidget {
                   children: [
                     ...workouts.map((workout) {
                       return WorkoutItem(workout,
-                        onDelete: onDelete,
                         onTap: onTap,
                       );
                     }),
@@ -102,7 +99,6 @@ class WorkoutsWidget extends StatelessWidget {
           itemBuilder: (context, index) {
             final workout = workouts[index];
             return WorkoutItem(workout,
-              onDelete: onDelete,
               onTap: onTap,
             );
           },
@@ -115,12 +111,10 @@ class WorkoutsWidget extends StatelessWidget {
 class WorkoutItem extends StatelessWidget {
   final AbstractWorkout workout;
   final Function(AbstractWorkout) onTap;
-  final Function(AbstractWorkout) onDelete;
 
   const WorkoutItem(this.workout, {
     super.key,
     required this.onTap,
-    required this.onDelete,
   });
 
   String _getWithZeroBehind(int number) {
@@ -167,7 +161,7 @@ class WorkoutItem extends StatelessWidget {
                   icon: const Icon(Icons.delete),
                   onPressed: () => askBefore(
                     context: context,
-                    action: () => onDelete(workout),
+                    action: () => workout.removeFromDb(),
                   ),
                 ),
               ],

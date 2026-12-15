@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:objectbox/objectbox.dart';
+import 'package:workout/utils/services/store.dart';
 
 import './exercise.dart';
 
@@ -17,6 +18,8 @@ abstract class AbstractSet {
 
   SetLog get asLog;
   SetTemplate get asTemplate;
+
+  void removeFromDb();
 }
 
 @Entity()
@@ -88,6 +91,12 @@ class SetLog implements AbstractSet {
   @Transient()
   @override
   SetTemplate get asTemplate => SetTemplate.fromLog(this);
+
+  @override
+  void removeFromDb() {
+    if (id == 0) return;
+    Boxes.setLogs.remove(id);
+  }
 }
 
 @Entity()
@@ -165,6 +174,12 @@ class SetTemplate implements AbstractSet {
   @Transient()
   @override
   SetLog get asLog => SetLog.fromTemplate(this);
+
+  @override
+  void removeFromDb() {
+    if (id == 0) return;
+    Boxes.setTemplates.remove(id);
+  }
 }
 
 enum Effort {

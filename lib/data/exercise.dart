@@ -1,4 +1,5 @@
 import 'package:objectbox/objectbox.dart';
+import 'package:workout/utils/services/store.dart';
 
 import './set.dart';
 import './workout.dart';
@@ -99,6 +100,8 @@ abstract class AbstractExercise {
 
   ExerciseLog get asLog;
   ExerciseTemplate get asTemplate;
+
+  void removeFromDb();
 }
 
 @Entity()
@@ -164,6 +167,15 @@ class ExerciseLog implements AbstractExercise {
   @Transient()
   @override
   ExerciseTemplate get asTemplate => ExerciseTemplate.fromLog(this);
+
+  @override
+  void removeFromDb() {
+    for (final s in sets) {
+      s.removeFromDb();
+    }
+    if (id == 0) return;
+    Boxes.exerciseLogs.remove(id);
+  }
 }
 
 @Entity()
@@ -263,6 +275,15 @@ class ExerciseTemplate implements AbstractExercise {
   @Transient()
   @override
   ExerciseLog get asLog => ExerciseLog.fromTemplate(this);
+
+  @override
+  void removeFromDb() {
+    for (final s in sets) {
+      s.removeFromDb();
+    }
+    if (id == 0) return;
+    Boxes.exerciseTemplates.remove(id);
+  }
 }
 
 enum Measure {

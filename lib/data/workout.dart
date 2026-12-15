@@ -1,4 +1,5 @@
 import 'package:objectbox/objectbox.dart';
+import 'package:workout/utils/services/store.dart';
 
 import './exercise.dart';
 
@@ -15,6 +16,8 @@ abstract class AbstractWorkout {
 
   bool get isLog;
   bool get isTemplate;
+
+  void removeFromDb();
 }
 
 const defaultWorkoutName = "Workout";
@@ -85,6 +88,15 @@ class WorkoutLog implements AbstractWorkout {
     final index = duration.indexOf('.');
     return duration.substring(0, index);
   }
+
+  @override
+  void removeFromDb() {
+    for (final e in exercises) {
+      e.removeFromDb();
+    }
+    if (id == 0) return;
+    Boxes.workoutLogs.remove(id);
+  }
 }
 
 @Entity()
@@ -137,4 +149,13 @@ class WorkoutTemplate implements AbstractWorkout {
   @Transient()
   @override
   bool get isLog => false;
+
+  @override
+  void removeFromDb() {
+    for (final e in exercises) {
+      e.removeFromDb();
+    }
+    if (id == 0) return;
+    Boxes.workoutTemplates.remove(id);
+  }
 }
