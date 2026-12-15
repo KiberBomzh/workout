@@ -198,10 +198,11 @@ class _ExerciseItemState extends State<ExerciseItem> {
                     borderRadius: .circular(8),
                   ),
                   itemBuilder: (context) => [
-                    const PopupMenuItem(
-                      value: 'delete',
-                      child: Text("Delete"),
-                    ),
+                    if (!widget.exercise.isUsed)
+                      const PopupMenuItem(
+                        value: 'delete',
+                        child: Text("Delete"),
+                      ),
                     const PopupMenuItem(
                       value: 'add',
                       child: Text("Add child"),

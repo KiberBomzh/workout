@@ -74,6 +74,16 @@ final _entities = <obx_int.ModelEntity>[
         srcEntity: 'Exercise',
         srcField: 'parent',
       ),
+      obx_int.ModelBacklink(
+        name: 'usedInLogs',
+        srcEntity: 'ExerciseLog',
+        srcField: 'exerciseRelation',
+      ),
+      obx_int.ModelBacklink(
+        name: 'usedInTemplates',
+        srcEntity: 'ExerciseTemplate',
+        srcField: 'exerciseRelation',
+      ),
     ],
   ),
   obx_int.ModelEntity(
@@ -447,6 +457,16 @@ obx_int.ModelDefinition getObjectBoxModel() {
           object.id,
           (Exercise srcObject) => srcObject.parent,
         ): object.children,
+        obx_int.RelInfo<ExerciseLog>.toOneBacklink(
+          6,
+          object.id,
+          (ExerciseLog srcObject) => srcObject.exerciseRelation,
+        ): object.usedInLogs,
+        obx_int.RelInfo<ExerciseTemplate>.toOneBacklink(
+          7,
+          object.id,
+          (ExerciseTemplate srcObject) => srcObject.exerciseRelation,
+        ): object.usedInTemplates,
       },
       getId: (Exercise object) => object.id,
       setId: (Exercise object, int id) {
@@ -513,6 +533,24 @@ obx_int.ModelDefinition getObjectBoxModel() {
             4,
             object.id,
             (Exercise srcObject) => srcObject.parent,
+          ),
+        );
+        obx_int.InternalToManyAccess.setRelInfo<Exercise>(
+          object.usedInLogs,
+          store,
+          obx_int.RelInfo<ExerciseLog>.toOneBacklink(
+            6,
+            object.id,
+            (ExerciseLog srcObject) => srcObject.exerciseRelation,
+          ),
+        );
+        obx_int.InternalToManyAccess.setRelInfo<Exercise>(
+          object.usedInTemplates,
+          store,
+          obx_int.RelInfo<ExerciseTemplate>.toOneBacklink(
+            7,
+            object.id,
+            (ExerciseTemplate srcObject) => srcObject.exerciseRelation,
           ),
         );
         return object;
@@ -971,6 +1009,17 @@ class Exercise_ {
   static final children = obx.QueryBacklinkToMany<Exercise, Exercise>(
     Exercise_.parent,
   );
+
+  /// see [Exercise.usedInLogs]
+  static final usedInLogs = obx.QueryBacklinkToMany<ExerciseLog, Exercise>(
+    ExerciseLog_.exerciseRelation,
+  );
+
+  /// see [Exercise.usedInTemplates]
+  static final usedInTemplates =
+      obx.QueryBacklinkToMany<ExerciseTemplate, Exercise>(
+        ExerciseTemplate_.exerciseRelation,
+      );
 }
 
 /// [WorkoutLog] entity fields to define ObjectBox queries.

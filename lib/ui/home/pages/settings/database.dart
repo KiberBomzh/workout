@@ -250,6 +250,28 @@ class ExerciseNodeW extends StatelessWidget {
             )),
           ],
         ),
+        Column(
+          spacing: 10,
+          children: [
+            Text('used in logs:'),
+            ...exercise.usedInLogs.map((e) => Container(
+              padding: const .all(10),
+              color: Theme.of(context).colorScheme.surfaceContainerLow,
+              child: ExerciseW(e),
+            )),
+          ],
+        ),
+        Column(
+          spacing: 10,
+          children: [
+            Text('used in templates:'),
+            ...exercise.usedInTemplates.map((e) => Container(
+              padding: const .all(10),
+              color: Theme.of(context).colorScheme.surfaceContainerLow,
+              child: ExerciseW(e),
+            )),
+          ],
+        ),
       ],
     );
   }

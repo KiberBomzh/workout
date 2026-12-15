@@ -17,6 +17,16 @@ class Exercise {
   @Backlink('parent')
   final ToMany<Exercise> children = ToMany<Exercise>();
 
+
+  @Backlink('exerciseRelation')
+  final ToMany<ExerciseLog> usedInLogs = ToMany<ExerciseLog>();
+
+  @Backlink('exerciseRelation')
+  final ToMany<ExerciseTemplate> usedInTemplates = ToMany<ExerciseTemplate>();
+
+  @Transient()
+  bool get isUsed => usedInLogs.isNotEmpty || usedInTemplates.isNotEmpty;
+
   List<int> primaryMuscles;
   List<int> secondaryMuscles;
 
