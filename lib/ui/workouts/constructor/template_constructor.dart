@@ -137,6 +137,15 @@ class WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor> 
     }
   }
 
+  Future<void> _copySet(SetTemplate set, ExerciseTemplate exercise) async {
+    final newSet = set.copyWith(); // SetConstructor will change the set
+    final maybe = await _setConstructorDialog(exercise: exercise, set: newSet);
+    if (maybe != null) {
+      final set = maybe;
+      setState(() => exercise.sets.add(set));
+    }
+  }
+
   Future<void> _addNewSet(ExerciseTemplate exercise) async {
     final maybe = await _setConstructorDialog(exercise: exercise);
     if (maybe != null) {
@@ -238,7 +247,8 @@ class WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor> 
                 set: set,
                 foregroundColor: Theme.of(context).colorScheme.onSurface,
                 index: (index + 1).toString(),
-                onTap: () => _editSet(set, exercise),
+                onEdit: () => _editSet(set, exercise),
+                onTap: () => _copySet(set, exercise),
               ),
             );
           }),

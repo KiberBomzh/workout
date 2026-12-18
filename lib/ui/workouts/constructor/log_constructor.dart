@@ -226,6 +226,19 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     }
   }
 
+  void _addSetFromFinished(int index) async {
+    final set = _finishedSets[index].copyWith(); // SetConstructor will change the set
+    final maybe = await _setConstructorDialog(exercise: _currentExercise!, set: set);
+    if (maybe != null) {
+      final set = maybe;
+      setState(() {
+        _finishedSets.add(set);
+        if (_unfinishedSets.isNotEmpty) _unfinishedSets.removeAt(0);
+        _onAddNewSet(set.rest!);
+      });
+    }
+  }
+
   void _addSetFromUnfinished(int index) async {
     final set = _unfinishedSets[index].copyWith(); // SetConstructor will change the set
     final maybe = await _setConstructorDialog(exercise: _currentExercise!, set: set);
@@ -339,7 +352,8 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
                                 set: set,
                                 index: (index + 1).toString(),
                                 foregroundColor: colorScheme.onSurface,
-                                onTap: () => _editFinishedSet(index),
+                                onEdit: () => _editFinishedSet(index),
+                                onTap: () => _addSetFromFinished(index),
                               ),
                             );
                           }),
