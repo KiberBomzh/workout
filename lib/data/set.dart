@@ -63,7 +63,9 @@ class SetLog implements AbstractSet {
 
   @Transient()
   @override
-  Duration? get rest => null;
+  Duration? rest;
+  int? get dbRest => rest?.inSeconds;
+  set dbRest(int? value) => rest = value != null ? Duration(seconds: value) : null;
 
   SetLog({
     this.id = 0,
@@ -72,6 +74,7 @@ class SetLog implements AbstractSet {
     this.duration,
     this.distance,
     this.effort,
+    this.rest,
   });
 
   static SetLog fromTemplate(SetTemplate template) {
@@ -80,9 +83,26 @@ class SetLog implements AbstractSet {
       weight: template.weight,
       duration: template.duration,
       distance: template.distance,
-      effort: template.effort
+      effort: template.effort,
+      rest: template.rest,
     );
   }
+
+  SetLog copyWith({
+    int? reps,
+    double? weight,
+    int? duration,
+    double? distance,
+    Effort? effort,
+    Duration? rest,
+  }) => SetLog(
+    reps: reps ?? this.reps,
+    weight: weight ?? this.weight,
+    duration: duration ?? this.duration,
+    distance: distance ?? this.distance,
+    effort: effort ?? this.effort,
+    rest: rest ?? this.rest,
+  );
 
   @Transient()
   @override
@@ -113,16 +133,16 @@ class SetTemplate implements AbstractSet {
 
 
   @override
-  final int? reps;
+  int? reps;
 
   @override
-  final double? weight; // in kilograms
+  double? weight; // in kilograms
 
   @override
-  final int? duration; // in seconds
+  int? duration; // in seconds
 
   @override
-  final double? distance; // in meters
+  double? distance; // in meters
 
   @Transient()
   @override
@@ -154,18 +174,32 @@ class SetTemplate implements AbstractSet {
     this.rest,
   });
 
-  static SetTemplate fromLog(SetLog log, {
-    Duration? rest,
-  }) {
+  static SetTemplate fromLog(SetLog log) {
     return SetTemplate(
       reps: log.reps,
       weight: log.weight,
       duration: log.duration,
       distance: log.distance,
       effort: log.effort,
-      rest: rest,
+      rest: log.rest,
     );
   }
+
+  SetTemplate copyWith({
+    int? reps,
+    double? weight,
+    int? duration,
+    double? distance,
+    Effort? effort,
+    Duration? rest,
+  }) => SetTemplate(
+    reps: reps ?? this.reps,
+    weight: weight ?? this.weight,
+    duration: duration ?? this.duration,
+    distance: distance ?? this.distance,
+    effort: effort ?? this.effort,
+    rest: rest ?? this.rest,
+  );
 
   @Transient()
   @override

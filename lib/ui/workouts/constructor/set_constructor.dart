@@ -333,14 +333,18 @@ class _SetConstructorState extends State<SetConstructor> {
                       return;
                     }
 
-                    final setTemplate = SetTemplate(
-                      reps: reps,
-                      weight: weight,
-                      distance: distance,
-                      duration: duration,
-                      effort: _effort,
-                      rest: rest,
-                    );
+                    final SetTemplate setTemplate;
+                    if (widget.setTemplate == null) {
+                      setTemplate = SetTemplate();
+                    } else {
+                      setTemplate = widget.setTemplate!;
+                    }
+                    setTemplate.reps = reps;
+                    setTemplate.weight = weight;
+                    setTemplate.distance = distance;
+                    setTemplate.duration = duration;
+                    setTemplate.effort = _effort;
+                    setTemplate.rest = rest;
                     Navigator.pop(context, setTemplate);
                   },
                   child: Text("Done"),

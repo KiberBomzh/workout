@@ -25,18 +25,11 @@ class DayWorkouts extends StatelessWidget {
     Navigator.push(context,
       MaterialPageRoute(
         builder: (context) => WorkoutConstructorScreen(
-          onFinish: _saveWorkout,
+          mode: .logConstructor,
         ),
       )
     );
     onNeedResetDate?.call();
-  }
-
-  void _saveWorkout(WorkoutTemplate template, Duration? totalDuration) {
-    final log = WorkoutLog.fromTemplate(template,
-      duration: totalDuration!,
-    );
-    Boxes.workoutLogs.put(log);
   }
 
   @override
@@ -50,8 +43,9 @@ class DayWorkouts extends StatelessWidget {
             query: Boxes.workoutLogs.query(),
             onTap: (workout) => Navigator.push(context,
               MaterialPageRoute(
-                builder: (context) => WorkoutConstructorScreen.logViewer(workout,
-                  onFinish: _saveWorkout,
+                builder: (context) => WorkoutConstructorScreen(
+                  workout: workout,
+                  mode: .logViewer,
                 ),
               ),
             ),
@@ -81,8 +75,9 @@ class DayWorkouts extends StatelessWidget {
         )),
         onTap: (workout) => Navigator.push(context,
           MaterialPageRoute(
-            builder: (context) => WorkoutConstructorScreen.logViewer(workout,
-              onFinish: _saveWorkout,
+            builder: (context) => WorkoutConstructorScreen(
+              workout: workout,
+              mode: .logViewer,
             ),
           ),
         ),

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 Future<void> askBefore({
   required BuildContext context,
   VoidCallback? action,
+  Widget? content,
 }) async {
   final VoidCallback? doAction;
   if (action != null) {
@@ -19,6 +20,7 @@ Future<void> askBefore({
     context: context,
     builder: (context) => AlertDialog(
       title: Text("Are you sure?"),
+      content: content,
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),

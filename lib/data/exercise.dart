@@ -133,29 +133,74 @@ class ExerciseLog implements AbstractExercise {
 
   @Transient()
   @override
-  Duration? get rest => null;
+  Duration? rest;
+  int? get dbRest => rest?.inSeconds;
+  set dbRest(int? value) => rest = value != null ? Duration(seconds: value) : null;
+
+  final int durationInSeconds;
+
+  @Transient()
+  Duration get duration => Duration(seconds: durationInSeconds);
+
+  @Transient()
+  String get durationStr {
+    final duration = this.duration.toString();
+    final endIndex = duration.indexOf('.');
+    int startIndex = duration.indexOf(':') + 1;
+    if (!duration.startsWith('0')) startIndex = 0;
+    return duration.substring(startIndex, endIndex);
+  }
 
   ExerciseLog({
     this.id = 0,
     required this.measures,
+    this.rest,
+    required this.durationInSeconds,
   });
 
   static ExerciseLog fromExercise(Exercise exercise, {
     List<int> measures = const [],
+    required Duration duration,
   }) {
-    final log = ExerciseLog(measures: measures);
+    final log = ExerciseLog(
+      measures: measures,
+      durationInSeconds: duration.inSeconds,
+    );
     log.exercise = exercise;
     return log;
   }
 
-  static ExerciseLog fromTemplate(ExerciseTemplate template) {
+  static ExerciseLog fromTemplate(ExerciseTemplate template, {
+    required Duration duration,
+  }) {
     final log =  ExerciseLog(
       measures: template.measures,
+      rest: template.rest,
+      durationInSeconds: duration.inSeconds,
     );
     log.exercise = template.exercise;
     for (final setT in template.sets) {
       log.sets.add(setT.asLog);
     }
+
+    return log;
+  }
+
+  ExerciseLog copyWith({
+    List<int>? measures,
+    Duration? rest,
+    Duration? duration,
+    List<SetLog>? sets,
+  }) {
+    final log = ExerciseLog(
+      measures: measures ?? this.measures,
+      rest: rest ?? this.rest,
+      durationInSeconds: duration?.inSeconds ?? durationInSeconds,
+    );
+    log.exercise = exercise;
+    log.sets.addAll(
+      sets ?? this.sets.map((s) => s.copyWith())
+    );
 
     return log;
   }
@@ -194,9 +239,6 @@ class ExerciseTemplate implements AbstractExercise {
   @override
   final ToMany<SetTemplate> sets = ToMany<SetTemplate>();
 
-  @Transient()
-  List<int>? removedSets = [];
-
   final ToOne<Exercise> exerciseRelation = ToOne<Exercise>();
 
   @Transient()
@@ -217,7 +259,6 @@ class ExerciseTemplate implements AbstractExercise {
 
   ExerciseTemplate({
     this.id = 0,
-    this.removedSets,
     required this.measures,
     this.rest,
     this.orderIndex = 0,
@@ -235,12 +276,10 @@ class ExerciseTemplate implements AbstractExercise {
     return template;
   }
 
-  static ExerciseTemplate fromLog(ExerciseLog log, {
-    Duration? rest,
-  }) {
+  static ExerciseTemplate fromLog(ExerciseLog log) {
     final template = ExerciseTemplate(
       measures: log.measures,
-      rest: rest,
+      rest: log.rest,
     );
     template.exercise = log.exercise;
     for (final setL in log.sets) {
@@ -253,17 +292,16 @@ class ExerciseTemplate implements AbstractExercise {
   ExerciseTemplate copyWith({
     List<int>? measures,
     Duration? rest,
-    int? orderIndex,
-    required List<SetTemplate> sets,
+    List<SetTemplate>? sets,
   }) {
     final template = ExerciseTemplate(
-      id: id,
       measures: measures ?? this.measures,
       rest: rest ?? this.rest,
-      orderIndex: orderIndex ?? this.orderIndex,
     );
     template.exercise = exercise;
-    template.sets.addAll(sets);
+    template.sets.addAll(
+      sets ?? this.sets.map((s) => s.copyWith())
+    );
 
     return template;
   }
@@ -274,7 +312,7 @@ class ExerciseTemplate implements AbstractExercise {
 
   @Transient()
   @override
-  ExerciseLog get asLog => ExerciseLog.fromTemplate(this);
+  ExerciseLog get asLog => ExerciseLog.fromTemplate(this, duration: Duration());
 
   @override
   void removeFromDb() {

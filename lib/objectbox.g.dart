@@ -130,7 +130,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(3, 1597478632616853569),
     name: 'ExerciseLog',
-    lastPropertyId: const obx_int.IdUid(6, 4979430082623346470),
+    lastPropertyId: const obx_int.IdUid(9, 5062142691819951222),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -163,6 +163,18 @@ final _entities = <obx_int.ModelEntity>[
         relationField: 'exerciseRelation',
         relationTarget: 'Exercise',
       ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(8, 3030510089901643690),
+        name: 'dbRest',
+        type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(9, 5062142691819951222),
+        name: 'durationInSeconds',
+        type: 6,
+        flags: 0,
+      ),
     ],
     relations: <obx_int.ModelRelation>[],
     backlinks: <obx_int.ModelBacklink>[
@@ -176,7 +188,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(4, 857286348962950264),
     name: 'SetLog',
-    lastPropertyId: const obx_int.IdUid(7, 1196741760016500170),
+    lastPropertyId: const obx_int.IdUid(9, 359223029695608497),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -224,6 +236,12 @@ final _entities = <obx_int.ModelEntity>[
         type: 8,
         flags: 0,
       ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(9, 359223029695608497),
+        name: 'dbRest',
+        type: 6,
+        flags: 0,
+      ),
     ],
     relations: <obx_int.ModelRelation>[],
     backlinks: <obx_int.ModelBacklink>[],
@@ -231,7 +249,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(5, 820947538657989845),
     name: 'ExerciseTemplate',
-    lastPropertyId: const obx_int.IdUid(9, 5345379091279142113),
+    lastPropertyId: const obx_int.IdUid(10, 5365746354689069472),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -271,7 +289,7 @@ final _entities = <obx_int.ModelEntity>[
         relationTarget: 'Exercise',
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(9, 5345379091279142113),
+        id: const obx_int.IdUid(10, 5365746354689069472),
         name: 'orderIndex',
         type: 6,
         flags: 0,
@@ -440,6 +458,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
       6969308863195337697,
       179384267319967790,
       5164152302498083711,
+      5345379091279142113,
+      253874669455138477,
+      5739950150948282684,
     ],
     retiredRelationUids: const [],
     modelVersion: 5,
@@ -638,11 +659,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
       objectToFB: (ExerciseLog object, fb.Builder fbb) {
         final measuresOffset = fbb.writeListInt64(object.measures);
-        fbb.startTable(7);
+        fbb.startTable(10);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.workoutLog.targetId);
         fbb.addOffset(4, measuresOffset);
         fbb.addInt64(5, object.exerciseRelation.targetId);
+        fbb.addInt64(7, object.dbRest);
+        fbb.addInt64(8, object.durationInSeconds);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -659,7 +682,23 @@ obx_int.ModelDefinition getObjectBoxModel() {
           fb.Int64Reader(),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 12, []);
-        final object = ExerciseLog(id: idParam, measures: measuresParam);
+        final durationInSecondsParam = const fb.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          20,
+          0,
+        );
+        final object =
+            ExerciseLog(
+                id: idParam,
+                measures: measuresParam,
+                durationInSeconds: durationInSecondsParam,
+              )
+              ..dbRest = const fb.Int64Reader().vTableGetNullable(
+                buffer,
+                rootOffset,
+                18,
+              );
         object.workoutLog.targetId = const fb.Int64Reader().vTableGet(
           buffer,
           rootOffset,
@@ -695,7 +734,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (SetLog object, fb.Builder fbb) {
-        fbb.startTable(8);
+        fbb.startTable(10);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.exerciseLog.targetId);
         fbb.addInt64(2, object.reps);
@@ -703,6 +742,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         fbb.addFloat64(4, object.weight);
         fbb.addInt64(5, object.duration);
         fbb.addFloat64(6, object.distance);
+        fbb.addInt64(8, object.dbRest);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -747,6 +787,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 buffer,
                 rootOffset,
                 10,
+              )
+              ..dbRest = const fb.Int64Reader().vTableGetNullable(
+                buffer,
+                rootOffset,
+                20,
               );
         object.exerciseLog.targetId = const fb.Int64Reader().vTableGet(
           buffer,
@@ -777,13 +822,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
       objectToFB: (ExerciseTemplate object, fb.Builder fbb) {
         final measuresOffset = fbb.writeListInt64(object.measures);
-        fbb.startTable(10);
+        fbb.startTable(11);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.workoutTemplate.targetId);
         fbb.addOffset(3, measuresOffset);
         fbb.addInt64(5, object.dbRest);
         fbb.addInt64(6, object.exerciseRelation.targetId);
-        fbb.addInt64(8, object.orderIndex);
+        fbb.addInt64(9, object.orderIndex);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -803,7 +848,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final orderIndexParam = const fb.Int64Reader().vTableGet(
           buffer,
           rootOffset,
-          20,
+          22,
           0,
         );
         final object =
@@ -1072,6 +1117,16 @@ class ExerciseLog_ {
     _entities[2].properties[3],
   );
 
+  /// See [ExerciseLog.dbRest].
+  static final dbRest = obx.QueryIntegerProperty<ExerciseLog>(
+    _entities[2].properties[4],
+  );
+
+  /// See [ExerciseLog.durationInSeconds].
+  static final durationInSeconds = obx.QueryIntegerProperty<ExerciseLog>(
+    _entities[2].properties[5],
+  );
+
   /// see [ExerciseLog.sets]
   static final sets = obx.QueryBacklinkToMany<SetLog, ExerciseLog>(
     SetLog_.exerciseLog,
@@ -1113,6 +1168,11 @@ class SetLog_ {
   /// See [SetLog.distance].
   static final distance = obx.QueryDoubleProperty<SetLog>(
     _entities[3].properties[6],
+  );
+
+  /// See [SetLog.dbRest].
+  static final dbRest = obx.QueryIntegerProperty<SetLog>(
+    _entities[3].properties[7],
   );
 }
 

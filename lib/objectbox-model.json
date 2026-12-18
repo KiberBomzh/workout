@@ -78,7 +78,7 @@
     },
     {
       "id": "3:1597478632616853569",
-      "lastPropertyId": "6:4979430082623346470",
+      "lastPropertyId": "9:5062142691819951222",
       "name": "ExerciseLog",
       "properties": [
         {
@@ -107,13 +107,23 @@
           "type": 11,
           "flags": 520,
           "relationTarget": "Exercise"
+        },
+        {
+          "id": "8:3030510089901643690",
+          "name": "dbRest",
+          "type": 6
+        },
+        {
+          "id": "9:5062142691819951222",
+          "name": "durationInSeconds",
+          "type": 6
         }
       ],
       "relations": []
     },
     {
       "id": "4:857286348962950264",
-      "lastPropertyId": "7:1196741760016500170",
+      "lastPropertyId": "9:359223029695608497",
       "name": "SetLog",
       "properties": [
         {
@@ -154,13 +164,18 @@
           "id": "7:1196741760016500170",
           "name": "distance",
           "type": 8
+        },
+        {
+          "id": "9:359223029695608497",
+          "name": "dbRest",
+          "type": 6
         }
       ],
       "relations": []
     },
     {
       "id": "5:820947538657989845",
-      "lastPropertyId": "9:5345379091279142113",
+      "lastPropertyId": "10:5365746354689069472",
       "name": "ExerciseTemplate",
       "properties": [
         {
@@ -196,7 +211,7 @@
           "relationTarget": "Exercise"
         },
         {
-          "id": "9:5345379091279142113",
+          "id": "10:5365746354689069472",
           "name": "orderIndex",
           "type": 6
         }
@@ -296,7 +311,10 @@
     5332960844576794272,
     6969308863195337697,
     179384267319967790,
-    5164152302498083711
+    5164152302498083711,
+    5345379091279142113,
+    253874669455138477,
+    5739950150948282684
   ],
   "retiredRelationUids": [],
   "version": 1

@@ -5,7 +5,6 @@ import 'package:workout/ui/workouts/screen.dart';
 import 'package:workout/ui/workouts/widget.dart';
 import 'package:workout/ui/workouts/constructor/screen.dart';
 
-import 'package:workout/data/workout.dart';
 import 'package:workout/utils/services/store.dart';
 
 
@@ -16,23 +15,10 @@ class WorkoutTemplates extends StatelessWidget {
     Navigator.push(context,
       MaterialPageRoute(
         builder: (context) => WorkoutConstructorScreen(
-          template: true,
-          showTimers: false,
-          onFinish: _saveTemplate,
+          mode: .templateConstructor,
         ),
       )
     );
-  }
-
-  void _saveTemplate(WorkoutTemplate template, Duration? totalDuration) {
-    if (totalDuration == null) {
-      Boxes.workoutTemplates.put(template);
-    } else {
-      final log = WorkoutLog.fromTemplate(template,
-        duration: totalDuration,
-      );
-      Boxes.workoutLogs.put(log);
-    }
   }
 
   @override
@@ -46,8 +32,9 @@ class WorkoutTemplates extends StatelessWidget {
             query: Boxes.workoutTemplates.query(),
             onTap: (workout) => Navigator.push(context,
               MaterialPageRoute(
-                builder: (context) => WorkoutConstructorScreen.templateViewer(workout,
-                  onFinish: _saveTemplate,
+                builder: (context) => WorkoutConstructorScreen(
+                  workout: workout,
+                  mode: .templateConstructor,
                 ),
               ),
             ),
@@ -66,8 +53,9 @@ class WorkoutTemplates extends StatelessWidget {
         query: Boxes.workoutTemplates.query(),
         onTap: (workout) => Navigator.push(context,
           MaterialPageRoute(
-            builder: (context) => WorkoutConstructorScreen.templateViewer(workout,
-              onFinish: _saveTemplate,
+            builder: (context) => WorkoutConstructorScreen(
+              workout: workout,
+              mode: .templateConstructor,
             ),
           ),
         ),

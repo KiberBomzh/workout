@@ -104,7 +104,7 @@ class _DatabaseState extends State<Database> {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: const .all(10),
-                  child: WorkoutW(_workouts[index]),
+                  child: WorkoutW(_workouts[index], onDelete: _updateData),
                 );
               },
             ),
@@ -114,7 +114,7 @@ class _DatabaseState extends State<Database> {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: const .all(10),
-                  child: ExerciseW(_exercises[index]),
+                  child: ExerciseW(_exercises[index], onDelete: _updateData),
                 );
               },
             ),
@@ -124,7 +124,7 @@ class _DatabaseState extends State<Database> {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: const .all(10),
-                  child: SetW(_sets[index]),
+                  child: SetW(_sets[index], onDelete: _updateData),
                 );
               },
             ),
@@ -142,7 +142,7 @@ class _DatabaseState extends State<Database> {
         itemBuilder: (context, index) {
           return Padding(
             padding: const .all(10),
-            child: ExerciseNodeW(_exerciseNodes[index])
+            child: ExerciseNodeW(_exerciseNodes[index], onDelete: _updateData)
           );
         },
       ),
@@ -204,9 +204,11 @@ class _DatabaseScaffold extends StatelessWidget {
 
 class ExerciseNodeW extends StatelessWidget {
   final Exercise exercise; 
+  final VoidCallback? onDelete;
 
   const ExerciseNodeW(this.exercise, {
     super.key,
+    this.onDelete,
   });
 
   @override
@@ -214,6 +216,14 @@ class ExerciseNodeW extends StatelessWidget {
     return ColumnContainer(
       color: Theme.of(context).colorScheme.surfaceContainer,
       children: [
+        ElevatedButton.icon(
+          icon: const Icon(Icons.delete),
+          label: Text("Delete from db"),
+          onPressed: () {
+            Boxes.exercises.remove(exercise.id);
+            onDelete?.call();
+          },
+        ),
         Text('id: ${exercise.id}'),
         Text('name: ${exercise.name}'),
         Container(
@@ -246,7 +256,7 @@ class ExerciseNodeW extends StatelessWidget {
             ...exercise.children.map((e) => Container(
               padding: const .all(10),
               color: Theme.of(context).colorScheme.surfaceContainerLow,
-              child: ExerciseNodeW(e),
+              child: ExerciseNodeW(e, onDelete: onDelete),
             )),
           ],
         ),
@@ -257,7 +267,7 @@ class ExerciseNodeW extends StatelessWidget {
             ...exercise.usedInLogs.map((e) => Container(
               padding: const .all(10),
               color: Theme.of(context).colorScheme.surfaceContainerLow,
-              child: ExerciseW(e),
+              child: ExerciseW(e, onDelete: onDelete),
             )),
           ],
         ),
@@ -268,7 +278,7 @@ class ExerciseNodeW extends StatelessWidget {
             ...exercise.usedInTemplates.map((e) => Container(
               padding: const .all(10),
               color: Theme.of(context).colorScheme.surfaceContainerLow,
-              child: ExerciseW(e),
+              child: ExerciseW(e, onDelete: onDelete),
             )),
           ],
         ),
@@ -279,9 +289,11 @@ class ExerciseNodeW extends StatelessWidget {
 
 class WorkoutW extends StatelessWidget {
   final AbstractWorkout workout;
+  final VoidCallback? onDelete;
 
   const WorkoutW(this.workout, {
     super.key,
+    this.onDelete,
   });
 
   @override
@@ -289,6 +301,18 @@ class WorkoutW extends StatelessWidget {
     return ColumnContainer(
       color: Theme.of(context).colorScheme.surfaceContainer,
       children: [
+        ElevatedButton.icon(
+          icon: const Icon(Icons.delete),
+          label: Text("Delete from db"),
+          onPressed: () {
+            if (workout.isTemplate) {
+              Boxes.workoutTemplates.remove(workout.id);
+            } else if (workout.isLog) {
+              Boxes.workoutLogs.remove(workout.id);
+            }
+            onDelete?.call();
+          },
+        ),
         Text('id: ${workout.id}'),
         Text('name: ${workout.name}'),
         Text('duration: ${workout.durationStr}'),
@@ -297,7 +321,7 @@ class WorkoutW extends StatelessWidget {
           spacing: 10,
           children: [
             Text('exercises:'),
-            ...workout.exercises.map((e) => ExerciseW(e)),
+            ...workout.exercises.map((e) => ExerciseW(e, onDelete: onDelete)),
           ],
         ),
       ],
@@ -306,9 +330,11 @@ class WorkoutW extends StatelessWidget {
 }
 class ExerciseW extends StatelessWidget {
   final AbstractExercise exercise;
+  final VoidCallback? onDelete;
 
   const ExerciseW(this.exercise, {
     super.key,
+    this.onDelete,
   });
 
   @override
@@ -316,6 +342,18 @@ class ExerciseW extends StatelessWidget {
     return ColumnContainer(
       color: Theme.of(context).colorScheme.surfaceContainerHigh,
       children: [
+        ElevatedButton.icon(
+          icon: const Icon(Icons.delete),
+          label: Text("Delete from db"),
+          onPressed: () {
+            if (exercise is ExerciseTemplate) {
+              Boxes.exerciseTemplates.remove(exercise.id);
+            } else if (exercise is ExerciseLog) {
+              Boxes.exerciseLogs.remove(exercise.id);
+            }
+            onDelete?.call();
+          },
+        ),
         Text('id: ${exercise.id}'),
         Text('backlink id: ${exercise.backlink?.id}'),
         Text('exercise target name: ${exercise.exercise?.name}'),
@@ -331,7 +369,7 @@ class ExerciseW extends StatelessWidget {
           spacing: 5,
           children: [
             Text('sets:'),
-            ...exercise.sets.map((s) => SetW(s)),
+            ...exercise.sets.map((s) => SetW(s, onDelete: onDelete)),
           ],
         ),
       ],
@@ -340,9 +378,11 @@ class ExerciseW extends StatelessWidget {
 }
 class SetW extends StatelessWidget {
   final AbstractSet set;
+  final VoidCallback? onDelete;
 
   const SetW(this.set, {
     super.key,
+    this.onDelete,
   });
 
   @override
@@ -350,6 +390,18 @@ class SetW extends StatelessWidget {
     return ColumnContainer(
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
       children: [
+        ElevatedButton.icon(
+          icon: const Icon(Icons.delete),
+          label: Text("Delete from db"),
+          onPressed: () {
+            if (set is SetTemplate) {
+              Boxes.setTemplates.remove(set.id);
+            } else if (set is SetLog) {
+              Boxes.setLogs.remove(set.id);
+            }
+            onDelete?.call();
+          },
+        ),
         Text('id: ${set.id}'),
         Text('backlink id: ${set.backlink?.id}'),
         Text('reps: ${set.reps}'),
