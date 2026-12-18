@@ -9,10 +9,12 @@ import './set.dart';
 
 class WorkoutLogViewer extends StatelessWidget {
   final WorkoutLog workout;
+  final void Function(WorkoutTemplate) onStartWorkout;
 
   const WorkoutLogViewer({
     super.key,
     required this.workout,
+    required this.onStartWorkout,
   });
 
   @override
@@ -81,6 +83,11 @@ class WorkoutLogViewer extends StatelessWidget {
               child: Text("Total duration: ${workout.durationStr}"),
             ),
             const Spacer(),
+
+            ElevatedButton(
+              onPressed: () => onStartWorkout(workout.asTemplate),
+              child: Text("Start workout"),
+            ),
           ],
         ),
       ],

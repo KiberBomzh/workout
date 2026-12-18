@@ -37,7 +37,6 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
   late WorkoutConstructorMode _currentMode = widget.mode;
 
   late final TextEditingController _workoutNameController;
-  final _templateConstructorKey = GlobalKey<WorkoutTemplateConstructorState>();
   WorkoutTemplate? _workout;
 
   @override
@@ -56,13 +55,9 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
 
   String _getCurrentWorkoutName() => _workoutNameController.text;
 
-  void _startWorkout() {
+  void _startWorkout(WorkoutTemplate workout) {
     setState(() {
-      _workout = switch (_currentMode) {
-        .logConstructor => null,
-        .logViewer => widget.workout?.asTemplate,
-        .templateConstructor => _templateConstructorKey.currentState?.finish(),
-      };
+      _workout = workout;
       _currentMode = .logConstructor;
       _canPop = false;
     });
@@ -98,13 +93,6 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
         body: SafeArea(
           child: _buildBody(),
         ),
-        floatingActionButton: (_currentMode != .logConstructor) ? Padding(
-          padding: const .only(bottom: 60),
-          child: FloatingActionButton(
-            onPressed: _startWorkout,
-            child: Text("Start"),
-          )
-        ) : null,
       ),
     );
   }
@@ -120,10 +108,11 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
             ),
             .logViewer => WorkoutLogViewer(
               workout: widget.workout!.asLog,
+              onStartWorkout: _startWorkout,
             ),
             .templateConstructor => WorkoutTemplateConstructor(
-              key: _templateConstructorKey,
               workout: widget.workout?.asTemplate,
+              onStartWorkout: _startWorkout,
               getCurrentWorkoutName: _getCurrentWorkoutName,
             ),
           },

@@ -20,17 +20,19 @@ import './set_constructor.dart';
 class WorkoutTemplateConstructor extends StatefulWidget {
   final WorkoutTemplate? workout;
   final String Function() getCurrentWorkoutName;
+  final void Function(WorkoutTemplate) onStartWorkout;
 
   const WorkoutTemplateConstructor({
     super.key,
     this.workout,
     required this.getCurrentWorkoutName,
+    required this.onStartWorkout,
   });
 
   @override
-  State<WorkoutTemplateConstructor> createState() => WorkoutTemplateConstructorState();
+  State<WorkoutTemplateConstructor> createState() => _WorkoutTemplateConstructorState();
 }
-class WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor> {
+class _WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor> {
   late final List<ExerciseTemplate> _exercises;
 
   final List<ExerciseTemplate> _removedExercises = [];
@@ -49,7 +51,7 @@ class WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor> 
     }
   }
 
-  WorkoutTemplate finish() {
+  WorkoutTemplate _finish() {
     final WorkoutTemplate workout;
     if (widget.workout != null) {
       workout = widget.workout!;
@@ -83,7 +85,7 @@ class WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor> 
       e.orderIndex = i;
     }
 
-    final workout = finish();
+    final workout = _finish();
     _applyChangesToDb(workout);
 
     Boxes.workoutTemplates.put(workout);
@@ -177,6 +179,11 @@ class WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor> 
 
         WorkoutBottomBar(
           children: [
+            ElevatedButton(
+              onPressed: () => widget.onStartWorkout(_finish()),
+              child: Text("Start workout"),
+            ),
+
             const Spacer(),
             IconButton(
               icon: const Icon(Icons.done),
