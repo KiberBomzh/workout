@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import './screen.dart';
 import 'package:workout/data/set.dart';
 import 'package:workout/data/exercise.dart';
+import 'package:workout/utils/text_field_with_buttons.dart';
+import 'package:workout/utils/validators.dart';
 
 
 class SetConstructor extends StatefulWidget {
@@ -22,20 +24,10 @@ class SetConstructor extends StatefulWidget {
 }
 class _SetConstructorState extends State<SetConstructor> {
   late final TextEditingController? _repsController;
-  String? _repsErrorText;
-
   late final TextEditingController? _weightController;
-  String? _weightErrorText;
-
   late final TextEditingController? _distanceController;
-  String? _distanceErrorText;
-
   late final TextEditingController? _durationController;
-  String? _durationErrorText;
-
-
   late final TextEditingController _restController;
-  String? _restErrorText;
 
   Effort? _effort;
 
@@ -85,78 +77,6 @@ class _SetConstructorState extends State<SetConstructor> {
     super.dispose();
   }
 
-  int? _validateReps(String value) {
-    final v = int.tryParse(value);
-    if (v == null) {
-      setState(() => _repsErrorText = "Reps value must be an integer!");
-      return null;
-    }
-    if (v < 1) {
-      setState(() => _repsErrorText = "Reps value must be bigger than 0!");
-      return null;
-    }
-
-    setState(() => _repsErrorText = null);
-    return v;
-  }
-  double? _validateWeight(String value) {
-    final v = double.tryParse(value);
-    if (v == null) {
-      setState(() => _weightErrorText = "Weight value must be a number!");
-      return null;
-    }
-    if (v < 1) {
-      setState(() => _weightErrorText = "Weight value must be bigger than 0!");
-      return null;
-    }
-
-    setState(() => _weightErrorText = null);
-    return v;
-  }
-  double? _validateDistance(String value) {
-    final v = double.tryParse(value);
-    if (v == null) {
-      setState(() => _distanceErrorText = "Distance value must be a number!");
-      return null;
-    }
-    if (v < 1) {
-      setState(() => _distanceErrorText = "Distance value must be bigger than 0!");
-      return null;
-    }
-
-    setState(() => _distanceErrorText = null);
-    return v;
-  }
-  int? _validateDuration(String value) {
-    final v = int.tryParse(value);
-    if (v == null) {
-      setState(() => _durationErrorText = "Duration value must be an integer!");
-      return null;
-    }
-    if (v < 1) {
-      setState(() => _durationErrorText = "Duration value must be bigger than 0!");
-      return null;
-    }
-
-    setState(() => _durationErrorText = null);
-    return v;
-  }
-
-  Duration? _validateRest(String value) {
-    final v = int.tryParse(value);
-    if (v == null) {
-      setState(() => _restErrorText = "Rest value must be an integer!");
-      return null;
-    }
-    if (v < 1) {
-      setState(() => _restErrorText = "Reps value must be bigger than 0!");
-      return null;
-    }
-
-    setState(() => _restErrorText = null);
-    return Duration(seconds: v);
-  }
-
   Color? _getFgForBg(Color? bg) {
     if (bg == null) return null;
 
@@ -183,62 +103,47 @@ class _SetConstructorState extends State<SetConstructor> {
           SizedBox(height: MediaQuery.of(context).padding.top),
 
           if (_repsController != null)
-            TextField(
+            TextFieldWithButtons(
               controller: _repsController,
-              keyboardType: .numberWithOptions(),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Reps...",
-                errorText: _repsErrorText,
-              ),
-              onChanged: _validateReps,
+              label: "Reps",
+              validator: validateInt,
+              parser: int.tryParse,
+              step: 1,
             ),
 
           if (_weightController != null)
-            TextField(
+            TextFieldWithButtons(
               controller: _weightController,
-              keyboardType: .numberWithOptions(),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Weight...",
-                errorText: _weightErrorText,
-              ),
-              onChanged: _validateWeight,
+              label: "Weight",
+              validator: validateDouble,
+              parser: double.tryParse,
+              step: 0.5,
             ),
 
           if (_distanceController != null)
-            TextField(
+            TextFieldWithButtons(
               controller: _distanceController,
-              keyboardType: .numberWithOptions(),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Distance...",
-                errorText: _distanceErrorText,
-              ),
-              onChanged: _validateDistance,
+              label: "Distance",
+              validator: validateDouble,
+              parser: double.tryParse,
+              step: 1.0,
             ),
 
           if (_durationController != null)
-            TextField(
+            TextFieldWithButtons(
               controller: _durationController,
-              keyboardType: .numberWithOptions(),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Duration (in seconds)...",
-                errorText: _durationErrorText,
-              ),
-              onChanged: _validateDuration,
+              label: "Duration",
+              validator: validateInt,
+              parser: int.tryParse,
+              step: 3,
             ),
 
-          TextField(
+          TextFieldWithButtons(
             controller: _restController,
-            keyboardType: .numberWithOptions(),
-            decoration: InputDecoration(
-              border: OutlineInputBorder(),
-              hintText: "Rest (in seconds)...",
-              errorText: _restErrorText,
-            ),
-            onChanged: _validateRest,
+            label: "Rest",
+            validator: validateInt,
+            parser: int.tryParse,
+            step: 15,
           ),
 
           SizedBox(
@@ -294,7 +199,7 @@ class _SetConstructorState extends State<SetConstructor> {
                   onPressed: () {
                     final int? reps;
                     if (_repsController != null) {
-                      final v  = _validateReps(_repsController.text);
+                      final v = int.tryParse(_repsController.text);
                       if (v == null) return;
                       reps = v;
                     } else {
@@ -303,7 +208,7 @@ class _SetConstructorState extends State<SetConstructor> {
 
                     final double? weight;
                     if (_weightController != null) {
-                      final v = _validateWeight(_weightController.text);
+                      final v = double.tryParse(_weightController.text);
                       if (v == null) return;
                       weight = v;
                     } else {
@@ -312,7 +217,7 @@ class _SetConstructorState extends State<SetConstructor> {
 
                     final double? distance;
                     if (_distanceController != null) {
-                      final v = _validateDistance(_distanceController.text);
+                      final v = double.tryParse(_distanceController.text);
                       if (v == null) return;
                       distance = v;
                     } else {
@@ -321,17 +226,18 @@ class _SetConstructorState extends State<SetConstructor> {
 
                     final int? duration;
                     if (_durationController != null) {
-                      final v = _validateDuration(_durationController.text);
+                      final v = int.tryParse(_durationController.text);
                       if (v == null) return;
                       duration = v;
                     } else {
                       duration = null;
                     }
 
-                    final rest = _validateRest(_restController.text);
-                    if (rest == null) {
+                    final r = int.tryParse(_restController.text);
+                    if (r == null) {
                       return;
                     }
+                    final rest = Duration(seconds: r);
 
                     final SetTemplate setTemplate;
                     if (widget.setTemplate == null) {

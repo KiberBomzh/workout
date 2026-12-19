@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import './screen.dart';
 import 'package:workout/data/exercise.dart';
+import 'package:workout/utils/text_field_with_buttons.dart';
+import 'package:workout/utils/validators.dart';
 
 
 class ExerciseTemplateConstructor extends StatefulWidget {
@@ -26,7 +28,6 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
   bool _duration = false;
 
   late final TextEditingController _restController;
-  String? _restErrorText;
 
   @override
   void initState() {
@@ -39,21 +40,6 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
   void dispose() {
     _restController.dispose();
     super.dispose();
-  }
-
-  Duration? _validateRest(String value) {
-    final v = int.tryParse(value);
-    if (v == null) {
-      setState(() => _restErrorText = "Rest value must be an integer!");
-      return null;
-    }
-    if (v < 1) {
-      setState(() => _restErrorText = "Reps value must be bigger than 0!");
-      return null;
-    }
-
-    setState(() => _restErrorText = null);
-    return Duration(seconds: v);
   }
 
   @override
@@ -104,16 +90,12 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
           ),
 
           _buildContainer(
-            title: "Rest",
-            child: TextField(
+            child: TextFieldWithButtons(
               controller: _restController,
-              keyboardType: .numberWithOptions(),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: "Rest (in seconds)...",
-                errorText: _restErrorText,
-              ),
-              onChanged: _validateRest,
+              label: "Rest",
+              validator: validateInt,
+              parser: int.tryParse,
+              step: 15,
             ),
           ),
 
@@ -127,8 +109,9 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
               ),
               ElevatedButton(
                 onPressed: () {
-                  final rest = _validateRest(_restController.text);
-                  if (rest == null) return;
+                  final r = int.tryParse(_restController.text);
+                  if (r == null) return;
+                  final rest = Duration(seconds: r);
 
                   final List<int> measures = [];
                   if (_reps) {
@@ -160,7 +143,7 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
   }
 
   Widget _buildContainer({
-    required String title,
+    String? title,
     required Widget child,
   }) {
     return Container(
@@ -172,12 +155,13 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
       ),
       child: Column(
         children: [
-          Align(
-            alignment: .centerRight,
-            child: Text(title,
-              style: TextStyle(fontWeight: .w300),
+          if (title != null)
+            Align(
+              alignment: .centerRight,
+              child: Text(title,
+                style: TextStyle(fontWeight: .w300),
+              ),
             ),
-          ),
           const SizedBox(height: 5),
           child,
         ]
