@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:workout/objectbox.g.dart';
 import 'package:flutter_ringtone_player_plus/flutter_ringtone_player_plus.dart';
 
 import 'package:workout/data/workout.dart';
@@ -66,7 +67,7 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     _unfinishedExercises.addAll( widget.workout.exercises.map((e) => e.copyWith()) );
     if (_unfinishedExercises.isNotEmpty) {
       _currentExercise = _unfinishedExercises.removeAt(0);
-      _unfinishedSets.addAll(_currentExercise!.sets);
+      _setUnfinishedSets();
       _exerciseStopwatch.start();
     }
 
@@ -169,6 +170,45 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     _nextExercise();
   });
 
+  void _setUnfinishedSets() {
+    final List<Measure> currentMeasures = _currentExercise!.measures.map((i) => Measure.values[i]).toList();
+    final Query? query;
+    if (currentMeasures.isEmpty) {
+      query = null;
+    } else if (currentMeasures.length == 1) {
+      query = Boxes.exerciseLogs
+        .query(ExerciseLog_.measures.equals(currentMeasures[0].index))
+        .order(ExerciseLog_.id, flags: Order.descending).build();
+    } else if (currentMeasures.length == 2) {
+      query = Boxes.exerciseLogs.query(ExerciseLog_.measures
+        .equals(currentMeasures[0].index)
+        .and(ExerciseLog_.measures.equals(currentMeasures[1].index))
+      ).order(ExerciseLog_.id, flags: Order.descending).build();
+    } else if (currentMeasures.length == 3) {
+      query = Boxes.exerciseLogs.query(ExerciseLog_.measures
+        .equals(currentMeasures[0].index)
+        .and(ExerciseLog_.measures.equals(currentMeasures[1].index))
+        .and(ExerciseLog_.measures.equals(currentMeasures[2].index))
+      ).order(ExerciseLog_.id, flags: Order.descending).build();
+    } else { // 4 is max, so it's all measures at once
+      query = Boxes.exerciseLogs.query(ExerciseLog_.measures
+        .equals(currentMeasures[0].index)
+        .and(ExerciseLog_.measures.equals(currentMeasures[1].index))
+        .and(ExerciseLog_.measures.equals(currentMeasures[2].index))
+        .and(ExerciseLog_.measures.equals(currentMeasures[3].index))
+      ).order(ExerciseLog_.id, flags: Order.descending).build();
+    }
+
+    final ExerciseLog? e = query?.findFirst();
+    if (e != null) {
+      _unfinishedSets.addAll(e.sets.map<SetTemplate>((s) => s.asTemplate).toList());
+    } else {
+      _unfinishedSets.addAll(_currentExercise!.sets);
+    }
+
+    query?.close();
+  }
+
   void _onNextExercise() => setState(() {
     _exerciseStopwatch.stop();
     _exerciseStopwatch.reset();
@@ -185,7 +225,7 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     _onNextExercise();
     if (_unfinishedExercises.isNotEmpty) {
       _currentExercise = _unfinishedExercises.removeAt(0);
-      _unfinishedSets.addAll(_currentExercise!.sets);
+      _setUnfinishedSets();
     }
   });
 
