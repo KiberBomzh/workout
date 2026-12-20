@@ -11,6 +11,7 @@ import 'package:workout/data/set.dart';
 import 'package:workout/ui/exercises/screen.dart';
 import 'package:workout/utils/ask_before.dart';
 import 'package:workout/utils/services/store.dart';
+import 'package:workout/utils/time.dart';
 
 import './screen.dart';
 import './bottom_bar.dart';
@@ -313,6 +314,23 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     ),
   );
 
+  Future<void> _showTimerWidget() => showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => TimerWidget(
+      total: _currentRest,
+      start: _restStart!,
+    ),
+  );
+
+  Future<void> _showStopwatchWidget(Stopwatch stopwatch) => showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => StopwatchWidget(
+      stopwatch: stopwatch,
+    ),
+  );
+
 
   @override
   Widget build(BuildContext context) {
@@ -510,14 +528,20 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     return Row(
       spacing: 5,
       children: [
-        _buildTimer("Total", _totalTimeDisplay),
-        _buildTimer("Exercise", _exerciseTimeDisplay),
-        _buildTimer("Rest", _restTimeDisplay),
+        _buildTimer("Total", _totalTimeDisplay,
+          onTap: () => _showStopwatchWidget(_totalStopwatch),
+        ),
+        _buildTimer("Exercise", _exerciseTimeDisplay,
+          onTap: _exerciseStopwatch.isRunning ? () => _showStopwatchWidget(_exerciseStopwatch) : null,
+        ),
+        _buildTimer("Rest", _restTimeDisplay,
+          onTap: _restStart != null ? _showTimerWidget : null,
+        ),
       ],
     );
   }
 
-  Widget _buildTimer(String title, String timeDisplay) {
+  Widget _buildTimer(String title, String timeDisplay, {VoidCallback? onTap}) {
     return Material(
       color: Theme.of(context).colorScheme.surfaceContainerHigh,
       clipBehavior: .antiAlias,
@@ -525,12 +549,14 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
         borderRadius: .circular(8),
       ),
       child: InkWell(
-        onTap: () {},
+        onTap: onTap,
         child: Padding(
           padding: const .all(5),
           child: Column(
             children: [
-              Text(timeDisplay),
+              Text(timeDisplay, style: TextStyle(
+                  fontFeatures: [FontFeature.tabularFigures()],
+              )),
               Text(title, style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
