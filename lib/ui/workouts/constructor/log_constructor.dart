@@ -117,8 +117,11 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
 
   String _getResidueStr(Duration residue) {
     final s = _getElapsedStr(residue);
-    final index = s.indexOf(':');
-    return s.substring(index + 1);
+    int index = s.indexOf(':') + 1;
+    if (!s.startsWith('0')) {
+      index = 0;
+    }
+    return s.substring(index);
   }
 
 
