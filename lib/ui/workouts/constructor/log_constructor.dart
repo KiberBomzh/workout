@@ -395,12 +395,16 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
                   margin: const .only(bottom: 10),
                   width: double.infinity,
                   child: ExerciseWidget(
+                    key: ValueKey(_currentExercise!),
                     exercise: _currentExercise!,
                     color: colorScheme.surfaceContainerHigh,
                     expanded: true,
                     onDelete: _nextExercise,
                     trailing: IconButton(
                       icon: const Icon(Icons.done),
+                      style: IconButton.styleFrom(
+                        foregroundColor: Theme.of(context).colorScheme.primary,
+                      ),
                       onPressed: (_finishedSets.isNotEmpty) ? () => askBefore(
                         context: context,
                         action: _finishExercise,
