@@ -73,31 +73,31 @@ class Calendar extends StatelessWidget {
 
       return AspectRatio(
         aspectRatio: 3 / 4,
-        child: Container(
-          margin: const .all(1.5),
-          decoration: BoxDecoration(
+        child: Padding(
+          padding: const .all(1.5),
+          child: Material(
             color: backgroundColor,
-          ),
-          child: InkWell(
-            onTap: (onTap == null)
-              ? null
-              : () => onTap?.call(date),
-            onLongPress: (onLongTap == null)
-              ? null
-              : () => onLongTap?.call(date),
-            child: Column(
-              mainAxisAlignment: .center,
-              children: [
-                const SizedBox(height: 15),
+            child: InkWell(
+              onTap: (onTap == null)
+                ? null
+                : () => onTap?.call(date),
+              onLongPress: (onLongTap == null)
+                ? null
+                : () => onLongTap?.call(date),
+              child: Column(
+                mainAxisAlignment: .center,
+                children: [
+                  const SizedBox(height: 15),
 
-                Text(date.day.toString(),
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: foregroundColor),
-                ),
-                SizedBox(  
-                  height: 15,
-                  child: dayChild?.call(date, foregroundColor)
-                ),
-              ],
+                  Text(date.day.toString(),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: foregroundColor),
+                  ),
+                  SizedBox(  
+                    height: 15,
+                    child: dayChild?.call(date, foregroundColor)
+                  ),
+                ],
+              ),
             ),
           ),
         ),
