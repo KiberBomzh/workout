@@ -27,11 +27,13 @@ const String _defaultRestDisplayTime = '00:00';
 class WorkoutLogConstructor extends StatefulWidget {
   final WorkoutTemplate workout;
   final String Function() getCurrentWorkoutName;
+  final VoidCallback? onFinish;
 
   const WorkoutLogConstructor({
     super.key,
     required this.workout,
     required this.getCurrentWorkoutName,
+    this.onFinish,
   });
 
   @override
@@ -136,6 +138,7 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     workout.exercises.addAll(_finishedExercises);
     Boxes.workoutLogs.put(workout);
     if (mounted) Navigator.pop(context);
+    widget.onFinish?.call();
   }
 
   void _addNewExercise() => Navigator.push(context,

@@ -31,7 +31,6 @@ class _WorkoutsPageState extends State<WorkoutsPage> {
 
           DayWorkouts(
             date: _currentDate,
-            onNeedResetDate: _resetDate,
           ),
 
           const WorkoutTemplates(),

@@ -159,3 +159,20 @@ class WorkoutTemplate implements AbstractWorkout {
     Boxes.workoutTemplates.remove(id);
   }
 }
+
+@Entity()
+class PlannedWorkout {
+  @Id()
+  int id;
+
+  @Index()
+  @Property(type: .date)
+  DateTime date;
+
+  final ToOne<WorkoutTemplate> template = ToOne<WorkoutTemplate>();
+
+  PlannedWorkout({
+    this.id = 0,
+    required this.date,
+  });
+}

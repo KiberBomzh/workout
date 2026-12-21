@@ -87,47 +87,6 @@ final _entities = <obx_int.ModelEntity>[
     ],
   ),
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(2, 5452294320373934680),
-    name: 'WorkoutLog',
-    lastPropertyId: const obx_int.IdUid(5, 7712093571561865510),
-    flags: 0,
-    properties: <obx_int.ModelProperty>[
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 4754961366992576393),
-        name: 'id',
-        type: 6,
-        flags: 1,
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(2, 2693014762525320366),
-        name: 'date',
-        type: 10,
-        flags: 8,
-        indexId: const obx_int.IdUid(1, 7757358085564397628),
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 8325401877408534132),
-        name: 'durationInSeconds',
-        type: 6,
-        flags: 0,
-      ),
-      obx_int.ModelProperty(
-        id: const obx_int.IdUid(5, 7712093571561865510),
-        name: 'name',
-        type: 9,
-        flags: 0,
-      ),
-    ],
-    relations: <obx_int.ModelRelation>[],
-    backlinks: <obx_int.ModelBacklink>[
-      obx_int.ModelBacklink(
-        name: 'exercises',
-        srcEntity: 'ExerciseLog',
-        srcField: 'workoutLog',
-      ),
-    ],
-  ),
-  obx_int.ModelEntity(
     id: const obx_int.IdUid(3, 1597478632616853569),
     name: 'ExerciseLog',
     lastPropertyId: const obx_int.IdUid(9, 5062142691819951222),
@@ -366,19 +325,92 @@ final _entities = <obx_int.ModelEntity>[
     backlinks: <obx_int.ModelBacklink>[],
   ),
   obx_int.ModelEntity(
-    id: const obx_int.IdUid(7, 5892703935024996916),
-    name: 'WorkoutTemplate',
-    lastPropertyId: const obx_int.IdUid(3, 57226913281708695),
+    id: const obx_int.IdUid(8, 2555661320465654533),
+    name: 'PlannedWorkout',
+    lastPropertyId: const obx_int.IdUid(3, 1943234419552305988),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(1, 8717550054450412764),
+        id: const obx_int.IdUid(1, 7254720100639056848),
         name: 'id',
         type: 6,
         flags: 1,
       ),
       obx_int.ModelProperty(
-        id: const obx_int.IdUid(3, 57226913281708695),
+        id: const obx_int.IdUid(2, 8951597569364506726),
+        name: 'date',
+        type: 10,
+        flags: 8,
+        indexId: const obx_int.IdUid(12, 9146637256334171389),
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(3, 1943234419552305988),
+        name: 'templateId',
+        type: 11,
+        flags: 520,
+        indexId: const obx_int.IdUid(13, 7800522454408530619),
+        relationField: 'template',
+        relationTarget: 'WorkoutTemplate',
+      ),
+    ],
+    relations: <obx_int.ModelRelation>[],
+    backlinks: <obx_int.ModelBacklink>[],
+  ),
+  obx_int.ModelEntity(
+    id: const obx_int.IdUid(9, 2363123612841915537),
+    name: 'WorkoutLog',
+    lastPropertyId: const obx_int.IdUid(4, 5687985150388311400),
+    flags: 0,
+    properties: <obx_int.ModelProperty>[
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(1, 8428498353072469167),
+        name: 'id',
+        type: 6,
+        flags: 1,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(2, 7287136066700096797),
+        name: 'name',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(3, 4983210211948186179),
+        name: 'date',
+        type: 10,
+        flags: 8,
+        indexId: const obx_int.IdUid(14, 5614453253506014005),
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(4, 5687985150388311400),
+        name: 'durationInSeconds',
+        type: 6,
+        flags: 0,
+      ),
+    ],
+    relations: <obx_int.ModelRelation>[],
+    backlinks: <obx_int.ModelBacklink>[
+      obx_int.ModelBacklink(
+        name: 'exercises',
+        srcEntity: 'ExerciseLog',
+        srcField: 'workoutLog',
+      ),
+    ],
+  ),
+  obx_int.ModelEntity(
+    id: const obx_int.IdUid(10, 8257128521363529856),
+    name: 'WorkoutTemplate',
+    lastPropertyId: const obx_int.IdUid(2, 8704754418371210388),
+    flags: 0,
+    properties: <obx_int.ModelProperty>[
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(1, 999381964105755509),
+        name: 'id',
+        type: 6,
+        flags: 1,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(2, 8704754418371210388),
         name: 'name',
         type: 9,
         flags: 0,
@@ -438,11 +470,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
     // Typically, this is done with `dart run build_runner build`.
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
-    lastEntityId: const obx_int.IdUid(7, 5892703935024996916),
-    lastIndexId: const obx_int.IdUid(11, 2610405991847263228),
+    lastEntityId: const obx_int.IdUid(10, 8257128521363529856),
+    lastIndexId: const obx_int.IdUid(14, 5614453253506014005),
     lastRelationId: const obx_int.IdUid(0, 0),
     lastSequenceId: const obx_int.IdUid(0, 0),
-    retiredEntityUids: const [],
+    retiredEntityUids: const [5452294320373934680, 5892703935024996916],
     retiredIndexUids: const [
       654862332713141986,
       6862535964695045317,
@@ -461,6 +493,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
       5345379091279142113,
       253874669455138477,
       5739950150948282684,
+      4754961366992576393,
+      2693014762525320366,
+      8325401877408534132,
+      7712093571561865510,
+      8717550054450412764,
+      57226913281708695,
     ],
     retiredRelationUids: const [],
     modelVersion: 5,
@@ -577,71 +615,8 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object;
       },
     ),
-    WorkoutLog: obx_int.EntityDefinition<WorkoutLog>(
-      model: _entities[1],
-      toOneRelations: (WorkoutLog object) => [],
-      toManyRelations: (WorkoutLog object) => {
-        obx_int.RelInfo<ExerciseLog>.toOneBacklink(
-          2,
-          object.id,
-          (ExerciseLog srcObject) => srcObject.workoutLog,
-        ): object.exercises,
-      },
-      getId: (WorkoutLog object) => object.id,
-      setId: (WorkoutLog object, int id) {
-        object.id = id;
-      },
-      objectToFB: (WorkoutLog object, fb.Builder fbb) {
-        final nameOffset = fbb.writeString(object.name);
-        fbb.startTable(6);
-        fbb.addInt64(0, object.id);
-        fbb.addInt64(1, object.date.millisecondsSinceEpoch);
-        fbb.addInt64(2, object.durationInSeconds);
-        fbb.addOffset(4, nameOffset);
-        fbb.finish(fbb.endTable());
-        return object.id;
-      },
-      objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
-        final rootOffset = buffer.derefObject(0);
-        final idParam = const fb.Int64Reader().vTableGet(
-          buffer,
-          rootOffset,
-          4,
-          0,
-        );
-        final nameParam = const fb.StringReader(
-          asciiOptimization: true,
-        ).vTableGet(buffer, rootOffset, 12, '');
-        final dateParam = DateTime.fromMillisecondsSinceEpoch(
-          const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0),
-        );
-        final durationInSecondsParam = const fb.Int64Reader().vTableGet(
-          buffer,
-          rootOffset,
-          8,
-          0,
-        );
-        final object = WorkoutLog(
-          id: idParam,
-          name: nameParam,
-          date: dateParam,
-          durationInSeconds: durationInSecondsParam,
-        );
-        obx_int.InternalToManyAccess.setRelInfo<WorkoutLog>(
-          object.exercises,
-          store,
-          obx_int.RelInfo<ExerciseLog>.toOneBacklink(
-            2,
-            object.id,
-            (ExerciseLog srcObject) => srcObject.workoutLog,
-          ),
-        );
-        return object;
-      },
-    ),
     ExerciseLog: obx_int.EntityDefinition<ExerciseLog>(
-      model: _entities[2],
+      model: _entities[1],
       toOneRelations: (ExerciseLog object) => [
         object.workoutLog,
         object.exerciseRelation,
@@ -726,7 +701,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
     ),
     SetLog: obx_int.EntityDefinition<SetLog>(
-      model: _entities[3],
+      model: _entities[2],
       toOneRelations: (SetLog object) => [object.exerciseLog],
       toManyRelations: (SetLog object) => {},
       getId: (SetLog object) => object.id,
@@ -804,7 +779,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
     ),
     ExerciseTemplate: obx_int.EntityDefinition<ExerciseTemplate>(
-      model: _entities[4],
+      model: _entities[3],
       toOneRelations: (ExerciseTemplate object) => [
         object.workoutTemplate,
         object.exerciseRelation,
@@ -889,7 +864,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
     ),
     SetTemplate: obx_int.EntityDefinition<SetTemplate>(
-      model: _entities[5],
+      model: _entities[4],
       toOneRelations: (SetTemplate object) => [object.exerciseTemplate],
       toManyRelations: (SetTemplate object) => {},
       getId: (SetTemplate object) => object.id,
@@ -966,25 +941,66 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object;
       },
     ),
-    WorkoutTemplate: obx_int.EntityDefinition<WorkoutTemplate>(
-      model: _entities[6],
-      toOneRelations: (WorkoutTemplate object) => [],
-      toManyRelations: (WorkoutTemplate object) => {
-        obx_int.RelInfo<ExerciseTemplate>.toOneBacklink(
-          2,
-          object.id,
-          (ExerciseTemplate srcObject) => srcObject.workoutTemplate,
-        ): object.exercises,
-      },
-      getId: (WorkoutTemplate object) => object.id,
-      setId: (WorkoutTemplate object, int id) {
+    PlannedWorkout: obx_int.EntityDefinition<PlannedWorkout>(
+      model: _entities[5],
+      toOneRelations: (PlannedWorkout object) => [object.template],
+      toManyRelations: (PlannedWorkout object) => {},
+      getId: (PlannedWorkout object) => object.id,
+      setId: (PlannedWorkout object, int id) {
         object.id = id;
       },
-      objectToFB: (WorkoutTemplate object, fb.Builder fbb) {
-        final nameOffset = fbb.writeString(object.name);
+      objectToFB: (PlannedWorkout object, fb.Builder fbb) {
         fbb.startTable(4);
         fbb.addInt64(0, object.id);
-        fbb.addOffset(2, nameOffset);
+        fbb.addInt64(1, object.date.millisecondsSinceEpoch);
+        fbb.addInt64(2, object.template.targetId);
+        fbb.finish(fbb.endTable());
+        return object.id;
+      },
+      objectFromFB: (obx.Store store, ByteData fbData) {
+        final buffer = fb.BufferContext(fbData);
+        final rootOffset = buffer.derefObject(0);
+        final idParam = const fb.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          4,
+          0,
+        );
+        final dateParam = DateTime.fromMillisecondsSinceEpoch(
+          const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0),
+        );
+        final object = PlannedWorkout(id: idParam, date: dateParam);
+        object.template.targetId = const fb.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          8,
+          0,
+        );
+        object.template.attach(store);
+        return object;
+      },
+    ),
+    WorkoutLog: obx_int.EntityDefinition<WorkoutLog>(
+      model: _entities[6],
+      toOneRelations: (WorkoutLog object) => [],
+      toManyRelations: (WorkoutLog object) => {
+        obx_int.RelInfo<ExerciseLog>.toOneBacklink(
+          2,
+          object.id,
+          (ExerciseLog srcObject) => srcObject.workoutLog,
+        ): object.exercises,
+      },
+      getId: (WorkoutLog object) => object.id,
+      setId: (WorkoutLog object, int id) {
+        object.id = id;
+      },
+      objectToFB: (WorkoutLog object, fb.Builder fbb) {
+        final nameOffset = fbb.writeString(object.name);
+        fbb.startTable(5);
+        fbb.addInt64(0, object.id);
+        fbb.addOffset(1, nameOffset);
+        fbb.addInt64(2, object.date.millisecondsSinceEpoch);
+        fbb.addInt64(3, object.durationInSeconds);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -999,7 +1015,68 @@ obx_int.ModelDefinition getObjectBoxModel() {
         );
         final nameParam = const fb.StringReader(
           asciiOptimization: true,
-        ).vTableGet(buffer, rootOffset, 8, '');
+        ).vTableGet(buffer, rootOffset, 6, '');
+        final dateParam = DateTime.fromMillisecondsSinceEpoch(
+          const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0),
+        );
+        final durationInSecondsParam = const fb.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          10,
+          0,
+        );
+        final object = WorkoutLog(
+          id: idParam,
+          name: nameParam,
+          date: dateParam,
+          durationInSeconds: durationInSecondsParam,
+        );
+        obx_int.InternalToManyAccess.setRelInfo<WorkoutLog>(
+          object.exercises,
+          store,
+          obx_int.RelInfo<ExerciseLog>.toOneBacklink(
+            2,
+            object.id,
+            (ExerciseLog srcObject) => srcObject.workoutLog,
+          ),
+        );
+        return object;
+      },
+    ),
+    WorkoutTemplate: obx_int.EntityDefinition<WorkoutTemplate>(
+      model: _entities[7],
+      toOneRelations: (WorkoutTemplate object) => [],
+      toManyRelations: (WorkoutTemplate object) => {
+        obx_int.RelInfo<ExerciseTemplate>.toOneBacklink(
+          2,
+          object.id,
+          (ExerciseTemplate srcObject) => srcObject.workoutTemplate,
+        ): object.exercises,
+      },
+      getId: (WorkoutTemplate object) => object.id,
+      setId: (WorkoutTemplate object, int id) {
+        object.id = id;
+      },
+      objectToFB: (WorkoutTemplate object, fb.Builder fbb) {
+        final nameOffset = fbb.writeString(object.name);
+        fbb.startTable(3);
+        fbb.addInt64(0, object.id);
+        fbb.addOffset(1, nameOffset);
+        fbb.finish(fbb.endTable());
+        return object.id;
+      },
+      objectFromFB: (obx.Store store, ByteData fbData) {
+        final buffer = fb.BufferContext(fbData);
+        final rootOffset = buffer.derefObject(0);
+        final idParam = const fb.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          4,
+          0,
+        );
+        final nameParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGet(buffer, rootOffset, 6, '');
         final object = WorkoutTemplate(id: idParam, name: nameParam);
         obx_int.InternalToManyAccess.setRelInfo<WorkoutTemplate>(
           object.exercises,
@@ -1067,64 +1144,36 @@ class Exercise_ {
       );
 }
 
-/// [WorkoutLog] entity fields to define ObjectBox queries.
-class WorkoutLog_ {
-  /// See [WorkoutLog.id].
-  static final id = obx.QueryIntegerProperty<WorkoutLog>(
-    _entities[1].properties[0],
-  );
-
-  /// See [WorkoutLog.date].
-  static final date = obx.QueryDateProperty<WorkoutLog>(
-    _entities[1].properties[1],
-  );
-
-  /// See [WorkoutLog.durationInSeconds].
-  static final durationInSeconds = obx.QueryIntegerProperty<WorkoutLog>(
-    _entities[1].properties[2],
-  );
-
-  /// See [WorkoutLog.name].
-  static final name = obx.QueryStringProperty<WorkoutLog>(
-    _entities[1].properties[3],
-  );
-
-  /// see [WorkoutLog.exercises]
-  static final exercises = obx.QueryBacklinkToMany<ExerciseLog, WorkoutLog>(
-    ExerciseLog_.workoutLog,
-  );
-}
-
 /// [ExerciseLog] entity fields to define ObjectBox queries.
 class ExerciseLog_ {
   /// See [ExerciseLog.id].
   static final id = obx.QueryIntegerProperty<ExerciseLog>(
-    _entities[2].properties[0],
+    _entities[1].properties[0],
   );
 
   /// See [ExerciseLog.workoutLog].
   static final workoutLog = obx.QueryRelationToOne<ExerciseLog, WorkoutLog>(
-    _entities[2].properties[1],
+    _entities[1].properties[1],
   );
 
   /// See [ExerciseLog.measures].
   static final measures = obx.QueryIntegerVectorProperty<ExerciseLog>(
-    _entities[2].properties[2],
+    _entities[1].properties[2],
   );
 
   /// See [ExerciseLog.exerciseRelation].
   static final exerciseRelation = obx.QueryRelationToOne<ExerciseLog, Exercise>(
-    _entities[2].properties[3],
+    _entities[1].properties[3],
   );
 
   /// See [ExerciseLog.dbRest].
   static final dbRest = obx.QueryIntegerProperty<ExerciseLog>(
-    _entities[2].properties[4],
+    _entities[1].properties[4],
   );
 
   /// See [ExerciseLog.durationInSeconds].
   static final durationInSeconds = obx.QueryIntegerProperty<ExerciseLog>(
-    _entities[2].properties[5],
+    _entities[1].properties[5],
   );
 
   /// see [ExerciseLog.sets]
@@ -1137,42 +1186,42 @@ class ExerciseLog_ {
 class SetLog_ {
   /// See [SetLog.id].
   static final id = obx.QueryIntegerProperty<SetLog>(
-    _entities[3].properties[0],
+    _entities[2].properties[0],
   );
 
   /// See [SetLog.exerciseLog].
   static final exerciseLog = obx.QueryRelationToOne<SetLog, ExerciseLog>(
-    _entities[3].properties[1],
+    _entities[2].properties[1],
   );
 
   /// See [SetLog.reps].
   static final reps = obx.QueryIntegerProperty<SetLog>(
-    _entities[3].properties[2],
+    _entities[2].properties[2],
   );
 
   /// See [SetLog.dbEffort].
   static final dbEffort = obx.QueryIntegerProperty<SetLog>(
-    _entities[3].properties[3],
+    _entities[2].properties[3],
   );
 
   /// See [SetLog.weight].
   static final weight = obx.QueryDoubleProperty<SetLog>(
-    _entities[3].properties[4],
+    _entities[2].properties[4],
   );
 
   /// See [SetLog.duration].
   static final duration = obx.QueryIntegerProperty<SetLog>(
-    _entities[3].properties[5],
+    _entities[2].properties[5],
   );
 
   /// See [SetLog.distance].
   static final distance = obx.QueryDoubleProperty<SetLog>(
-    _entities[3].properties[6],
+    _entities[2].properties[6],
   );
 
   /// See [SetLog.dbRest].
   static final dbRest = obx.QueryIntegerProperty<SetLog>(
-    _entities[3].properties[7],
+    _entities[2].properties[7],
   );
 }
 
@@ -1180,34 +1229,34 @@ class SetLog_ {
 class ExerciseTemplate_ {
   /// See [ExerciseTemplate.id].
   static final id = obx.QueryIntegerProperty<ExerciseTemplate>(
-    _entities[4].properties[0],
+    _entities[3].properties[0],
   );
 
   /// See [ExerciseTemplate.workoutTemplate].
   static final workoutTemplate =
       obx.QueryRelationToOne<ExerciseTemplate, WorkoutTemplate>(
-        _entities[4].properties[1],
+        _entities[3].properties[1],
       );
 
   /// See [ExerciseTemplate.measures].
   static final measures = obx.QueryIntegerVectorProperty<ExerciseTemplate>(
-    _entities[4].properties[2],
+    _entities[3].properties[2],
   );
 
   /// See [ExerciseTemplate.dbRest].
   static final dbRest = obx.QueryIntegerProperty<ExerciseTemplate>(
-    _entities[4].properties[3],
+    _entities[3].properties[3],
   );
 
   /// See [ExerciseTemplate.exerciseRelation].
   static final exerciseRelation =
       obx.QueryRelationToOne<ExerciseTemplate, Exercise>(
-        _entities[4].properties[4],
+        _entities[3].properties[4],
       );
 
   /// See [ExerciseTemplate.orderIndex].
   static final orderIndex = obx.QueryIntegerProperty<ExerciseTemplate>(
-    _entities[4].properties[5],
+    _entities[3].properties[5],
   );
 
   /// see [ExerciseTemplate.sets]
@@ -1220,43 +1269,90 @@ class ExerciseTemplate_ {
 class SetTemplate_ {
   /// See [SetTemplate.id].
   static final id = obx.QueryIntegerProperty<SetTemplate>(
-    _entities[5].properties[0],
+    _entities[4].properties[0],
   );
 
   /// See [SetTemplate.exerciseTemplate].
   static final exerciseTemplate =
       obx.QueryRelationToOne<SetTemplate, ExerciseTemplate>(
-        _entities[5].properties[1],
+        _entities[4].properties[1],
       );
 
   /// See [SetTemplate.reps].
   static final reps = obx.QueryIntegerProperty<SetTemplate>(
-    _entities[5].properties[2],
+    _entities[4].properties[2],
   );
 
   /// See [SetTemplate.weight].
   static final weight = obx.QueryDoubleProperty<SetTemplate>(
-    _entities[5].properties[3],
+    _entities[4].properties[3],
   );
 
   /// See [SetTemplate.duration].
   static final duration = obx.QueryIntegerProperty<SetTemplate>(
-    _entities[5].properties[4],
+    _entities[4].properties[4],
   );
 
   /// See [SetTemplate.distance].
   static final distance = obx.QueryDoubleProperty<SetTemplate>(
-    _entities[5].properties[5],
+    _entities[4].properties[5],
   );
 
   /// See [SetTemplate.dbEffort].
   static final dbEffort = obx.QueryIntegerProperty<SetTemplate>(
-    _entities[5].properties[6],
+    _entities[4].properties[6],
   );
 
   /// See [SetTemplate.dbRest].
   static final dbRest = obx.QueryIntegerProperty<SetTemplate>(
-    _entities[5].properties[7],
+    _entities[4].properties[7],
+  );
+}
+
+/// [PlannedWorkout] entity fields to define ObjectBox queries.
+class PlannedWorkout_ {
+  /// See [PlannedWorkout.id].
+  static final id = obx.QueryIntegerProperty<PlannedWorkout>(
+    _entities[5].properties[0],
+  );
+
+  /// See [PlannedWorkout.date].
+  static final date = obx.QueryDateProperty<PlannedWorkout>(
+    _entities[5].properties[1],
+  );
+
+  /// See [PlannedWorkout.template].
+  static final template =
+      obx.QueryRelationToOne<PlannedWorkout, WorkoutTemplate>(
+        _entities[5].properties[2],
+      );
+}
+
+/// [WorkoutLog] entity fields to define ObjectBox queries.
+class WorkoutLog_ {
+  /// See [WorkoutLog.id].
+  static final id = obx.QueryIntegerProperty<WorkoutLog>(
+    _entities[6].properties[0],
+  );
+
+  /// See [WorkoutLog.name].
+  static final name = obx.QueryStringProperty<WorkoutLog>(
+    _entities[6].properties[1],
+  );
+
+  /// See [WorkoutLog.date].
+  static final date = obx.QueryDateProperty<WorkoutLog>(
+    _entities[6].properties[2],
+  );
+
+  /// See [WorkoutLog.durationInSeconds].
+  static final durationInSeconds = obx.QueryIntegerProperty<WorkoutLog>(
+    _entities[6].properties[3],
+  );
+
+  /// see [WorkoutLog.exercises]
+  static final exercises = obx.QueryBacklinkToMany<ExerciseLog, WorkoutLog>(
+    ExerciseLog_.workoutLog,
   );
 }
 
@@ -1264,12 +1360,12 @@ class SetTemplate_ {
 class WorkoutTemplate_ {
   /// See [WorkoutTemplate.id].
   static final id = obx.QueryIntegerProperty<WorkoutTemplate>(
-    _entities[6].properties[0],
+    _entities[7].properties[0],
   );
 
   /// See [WorkoutTemplate.name].
   static final name = obx.QueryStringProperty<WorkoutTemplate>(
-    _entities[6].properties[1],
+    _entities[7].properties[1],
   );
 
   /// see [WorkoutTemplate.exercises]

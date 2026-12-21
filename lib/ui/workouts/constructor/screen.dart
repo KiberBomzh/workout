@@ -20,11 +20,13 @@ enum WorkoutConstructorMode {
 class WorkoutConstructorScreen extends StatefulWidget {
   final AbstractWorkout? workout;
   final WorkoutConstructorMode mode;
+  final void Function(WorkoutConstructorMode)? onFinish;
 
   const WorkoutConstructorScreen({
     super.key,
     this.workout,
     required this.mode,
+    this.onFinish,
   });
 
 
@@ -62,6 +64,8 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
       _canPop = false;
     });
   }
+
+  void _onFinish() => widget.onFinish?.call(_currentMode);
 
   @override
   Widget build(BuildContext context) {
@@ -105,6 +109,7 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
             .logConstructor => WorkoutLogConstructor(
               workout: _workout ?? WorkoutTemplate(),
               getCurrentWorkoutName: _getCurrentWorkoutName,
+              onFinish: _onFinish,
             ),
             .logViewer => WorkoutLogViewer(
               workout: widget.workout!.asLog,
@@ -114,6 +119,7 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
               workout: widget.workout?.asTemplate,
               onStartWorkout: _startWorkout,
               getCurrentWorkoutName: _getCurrentWorkoutName,
+              onFinish: _onFinish,
             ),
           },
         ),

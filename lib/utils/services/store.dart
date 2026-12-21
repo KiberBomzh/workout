@@ -31,6 +31,7 @@ Future<void> initStore() async {
 
 class Boxes {
   static late final Box<Exercise> exercises;
+  static late final Box<PlannedWorkout> plannedWorkouts;
 
   static late final Box<WorkoutLog> workoutLogs;
   static late final Box<ExerciseLog> exerciseLogs;
@@ -42,6 +43,7 @@ class Boxes {
 
   static void init(Store store) {
     exercises = store.box();
+    plannedWorkouts = store.box();
 
     workoutLogs = store.box();
     exerciseLogs = store.box();

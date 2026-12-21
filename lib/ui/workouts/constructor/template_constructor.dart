@@ -21,12 +21,14 @@ class WorkoutTemplateConstructor extends StatefulWidget {
   final WorkoutTemplate? workout;
   final String Function() getCurrentWorkoutName;
   final void Function(WorkoutTemplate) onStartWorkout;
+  final VoidCallback? onFinish;
 
   const WorkoutTemplateConstructor({
     super.key,
     this.workout,
     required this.getCurrentWorkoutName,
     required this.onStartWorkout,
+    this.onFinish,
   });
 
   @override
@@ -90,6 +92,7 @@ class _WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor>
 
     Boxes.workoutTemplates.put(workout);
     Navigator.pop(context);
+    widget.onFinish?.call();
   }
 
   void _addNewExercise() => Navigator.push(context,

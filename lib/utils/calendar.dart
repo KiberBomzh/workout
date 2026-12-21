@@ -7,6 +7,7 @@ class Calendar extends StatelessWidget {
   final int year;
 
   final Function(DateTime)? onTap;
+  final Function(DateTime)? onLongTap;
   final Widget Function(DateTime, Color)? dayChild;
 
   const Calendar({
@@ -15,6 +16,7 @@ class Calendar extends StatelessWidget {
     required this.month,
     required this.year,
     this.onTap,
+    this.onLongTap,
     this.dayChild,
   });
 
@@ -80,6 +82,9 @@ class Calendar extends StatelessWidget {
             onTap: (onTap == null)
               ? null
               : () => onTap?.call(date),
+            onLongPress: (onLongTap == null)
+              ? null
+              : () => onLongTap?.call(date),
             child: Column(
               mainAxisAlignment: .center,
               children: [

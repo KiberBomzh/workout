@@ -46,37 +46,6 @@
       "relations": []
     },
     {
-      "id": "2:5452294320373934680",
-      "lastPropertyId": "5:7712093571561865510",
-      "name": "WorkoutLog",
-      "properties": [
-        {
-          "id": "1:4754961366992576393",
-          "name": "id",
-          "type": 6,
-          "flags": 1
-        },
-        {
-          "id": "2:2693014762525320366",
-          "name": "date",
-          "indexId": "1:7757358085564397628",
-          "type": 10,
-          "flags": 8
-        },
-        {
-          "id": "3:8325401877408534132",
-          "name": "durationInSeconds",
-          "type": 6
-        },
-        {
-          "id": "5:7712093571561865510",
-          "name": "name",
-          "type": 9
-        }
-      ],
-      "relations": []
-    },
-    {
       "id": "3:1597478632616853569",
       "lastPropertyId": "9:5062142691819951222",
       "name": "ExerciseLog",
@@ -271,18 +240,78 @@
       "relations": []
     },
     {
-      "id": "7:5892703935024996916",
-      "lastPropertyId": "3:57226913281708695",
-      "name": "WorkoutTemplate",
+      "id": "8:2555661320465654533",
+      "lastPropertyId": "3:1943234419552305988",
+      "name": "PlannedWorkout",
       "properties": [
         {
-          "id": "1:8717550054450412764",
+          "id": "1:7254720100639056848",
           "name": "id",
           "type": 6,
           "flags": 1
         },
         {
-          "id": "3:57226913281708695",
+          "id": "2:8951597569364506726",
+          "name": "date",
+          "indexId": "12:9146637256334171389",
+          "type": 10,
+          "flags": 8
+        },
+        {
+          "id": "3:1943234419552305988",
+          "name": "templateId",
+          "indexId": "13:7800522454408530619",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "WorkoutTemplate"
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "9:2363123612841915537",
+      "lastPropertyId": "4:5687985150388311400",
+      "name": "WorkoutLog",
+      "properties": [
+        {
+          "id": "1:8428498353072469167",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7287136066700096797",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "3:4983210211948186179",
+          "name": "date",
+          "indexId": "14:5614453253506014005",
+          "type": 10,
+          "flags": 8
+        },
+        {
+          "id": "4:5687985150388311400",
+          "name": "durationInSeconds",
+          "type": 6
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "10:8257128521363529856",
+      "lastPropertyId": "2:8704754418371210388",
+      "name": "WorkoutTemplate",
+      "properties": [
+        {
+          "id": "1:999381964105755509",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:8704754418371210388",
           "name": "name",
           "type": 9
         }
@@ -290,13 +319,16 @@
       "relations": []
     }
   ],
-  "lastEntityId": "7:5892703935024996916",
-  "lastIndexId": "11:2610405991847263228",
+  "lastEntityId": "10:8257128521363529856",
+  "lastIndexId": "14:5614453253506014005",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
   "modelVersion": 5,
   "modelVersionParserMinimum": 5,
-  "retiredEntityUids": [],
+  "retiredEntityUids": [
+    5452294320373934680,
+    5892703935024996916
+  ],
   "retiredIndexUids": [
     654862332713141986,
     6862535964695045317,
@@ -314,7 +346,13 @@
     5164152302498083711,
     5345379091279142113,
     253874669455138477,
-    5739950150948282684
+    5739950150948282684,
+    4754961366992576393,
+    2693014762525320366,
+    8325401877408534132,
+    7712093571561865510,
+    8717550054450412764,
+    57226913281708695
   ],
   "retiredRelationUids": [],
   "version": 1

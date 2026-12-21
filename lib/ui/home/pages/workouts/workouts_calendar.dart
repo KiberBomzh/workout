@@ -1,11 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:rxdart/rxdart.dart';
 
 import 'package:workout/objectbox.g.dart';
 
 import 'package:workout/data/workout.dart';
 import 'package:workout/utils/services/store.dart';
+import 'package:workout/utils/plan_workout.dart';
 import 'package:workout/utils/calendar.dart';
 
+
+typedef DayEntry = ({List<WorkoutLog> logs, List<PlannedWorkout> planned});
 
 class WorkoutsCalendar extends StatelessWidget {
   final DateTime date;
@@ -28,14 +32,13 @@ class WorkoutsCalendar extends StatelessWidget {
     onDateChanged?.call(newDate);
   }
 
-  Stream<Map<DateTime, List<WorkoutLog>>> _watchWorkoutsPerDay(int year, int month) {
+  Stream<Map<DateTime, DayEntry>> _watchWorkoutsPerDay(int year, int month) {
     final firstDay = DateTime(year, month, 1);
     final lastDay = DateTime(year, month + 1, 0, 23, 59, 59);
-    final queryBuilder = Boxes.workoutLogs.query(
-      WorkoutLog_.date.betweenDate(firstDay, lastDay)
-    );
 
-    return queryBuilder.watch(triggerImmediately: true).map((query) {
+    final logs = Boxes.workoutLogs.query(
+      WorkoutLog_.date.betweenDate(firstDay, lastDay)
+    ).watch(triggerImmediately: true).map((query) {
       final workouts = query.find();
       final Map<DateTime, List<WorkoutLog>> workoutsPerDay = {};
       for (final workout in workouts) {
@@ -53,6 +56,40 @@ class WorkoutsCalendar extends StatelessWidget {
       }
 
       return workoutsPerDay;
+    });
+
+    final planned = Boxes.plannedWorkouts.query(
+      PlannedWorkout_.date.betweenDate(firstDay, lastDay)
+    ).watch(triggerImmediately: true).map((query) {
+      final workouts = query.find();
+      final Map<DateTime, List<PlannedWorkout>> workoutsPerDay = {};
+      for (final workout in workouts) {
+        final day = DateTime(
+          workout.date.year,
+          workout.date.month,
+          workout.date.day,
+        );
+
+        if (workoutsPerDay[day] != null) {
+          workoutsPerDay[day]!.add(workout);
+        } else {
+          workoutsPerDay[day] = [workout];
+        }
+      }
+
+      return workoutsPerDay;
+    });
+
+    return Rx.combineLatest2(logs, planned, (l, p) {
+      final Map<DateTime, DayEntry> result = {};
+      for (final day in {...l.keys, ...p.keys}) {
+        result[day] = (
+          logs: l[day] ?? const [],
+          planned: p[day] ?? const [],
+        );
+      }
+
+      return result;
     });
   }
 
@@ -115,7 +152,7 @@ class WorkoutsCalendar extends StatelessWidget {
           ),
           const SizedBox(height: 5),
 
-          StreamBuilder<Map<DateTime, List<WorkoutLog>>>(
+          StreamBuilder<Map<DateTime, DayEntry>>(
             key: ValueKey('${date.year}-${date.month}'),
             stream: _watchWorkoutsPerDay(date.year, date.month),
             builder: (context, snapshot) {
@@ -126,17 +163,27 @@ class WorkoutsCalendar extends StatelessWidget {
                 month: date.month,
                 year: date.year,
                 onTap: onDateChanged,
+                onLongTap: (date) => planWorkout(
+                  context: context,
+                  date: date,
+                ),
                 dayChild: (date, foregroundColor) {
-                  if (data[date] == null) {
+                  final entry = data[date];
+                  if (entry == null || (entry.logs.isEmpty && entry.planned.isEmpty)) {
                     return const SizedBox();
                   }
-                  final workouts = data[date]!;
+                  final logs = entry.logs;
+                  final planned = entry.planned;
+                  final count = logs.length + planned.length;
+
+                  final plannedColor = foregroundColor.withAlpha(120);
+                  final color = logs.length > planned.length ? foregroundColor : plannedColor;
                   final icon = Icon(Icons.fitness_center_outlined,
-                    color: foregroundColor,
+                    color: color,
                     size: 15,
                   );
 
-                  if (workouts.length == 1) {
+                  if (count == 1) {
                     return Center(
                       child: icon,
                     );
@@ -145,8 +192,8 @@ class WorkoutsCalendar extends StatelessWidget {
                       mainAxisAlignment: .center,
                       spacing: 5,
                       children: [
-                        Text(workouts.length.toString(),
-                          style: TextStyle(color: foregroundColor, fontSize: 12),
+                        Text(count.toString(),
+                          style: TextStyle(color: color, fontSize: 12),
                         ),
                         icon,
                       ],
