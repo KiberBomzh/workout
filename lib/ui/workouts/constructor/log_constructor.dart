@@ -178,28 +178,38 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
   });
 
   void _setUnfinishedSets() {
+    if (_currentExercise!.sets.isNotEmpty) {
+      _unfinishedSets.addAll(_currentExercise!.sets);
+      return;
+    }
+
+    if (_currentExercise!.exercise == null) return;
     final List<Measure> currentMeasures = _currentExercise!.measures.map((i) => Measure.values[i]).toList();
     final Query? query;
     if (currentMeasures.isEmpty) {
       query = null;
     } else if (currentMeasures.length == 1) {
-      query = Boxes.exerciseLogs
-        .query(ExerciseLog_.measures.equals(currentMeasures[0].index))
-        .order(ExerciseLog_.id, flags: Order.descending).build();
+      query = Boxes.exerciseLogs.query(ExerciseLog_.exerciseRelation
+        .equals(_currentExercise!.exercise!.id)
+        .and(ExerciseLog_.measures.equals(currentMeasures[0].index))
+      ).order(ExerciseLog_.id, flags: Order.descending).build();
     } else if (currentMeasures.length == 2) {
-      query = Boxes.exerciseLogs.query(ExerciseLog_.measures
-        .equals(currentMeasures[0].index)
+      query = Boxes.exerciseLogs.query(ExerciseLog_.exerciseRelation
+        .equals(_currentExercise!.exercise!.id)
+        .and(ExerciseLog_.measures.equals(currentMeasures[0].index))
         .and(ExerciseLog_.measures.equals(currentMeasures[1].index))
       ).order(ExerciseLog_.id, flags: Order.descending).build();
     } else if (currentMeasures.length == 3) {
-      query = Boxes.exerciseLogs.query(ExerciseLog_.measures
-        .equals(currentMeasures[0].index)
+      query = Boxes.exerciseLogs.query(ExerciseLog_.exerciseRelation
+        .equals(_currentExercise!.exercise!.id)
+        .and(ExerciseLog_.measures.equals(currentMeasures[0].index))
         .and(ExerciseLog_.measures.equals(currentMeasures[1].index))
         .and(ExerciseLog_.measures.equals(currentMeasures[2].index))
       ).order(ExerciseLog_.id, flags: Order.descending).build();
     } else { // 4 is max, so it's all measures at once
-      query = Boxes.exerciseLogs.query(ExerciseLog_.measures
-        .equals(currentMeasures[0].index)
+      query = Boxes.exerciseLogs.query(ExerciseLog_.exerciseRelation
+        .equals(_currentExercise!.exercise!.id)
+        .and(ExerciseLog_.measures.equals(currentMeasures[0].index))
         .and(ExerciseLog_.measures.equals(currentMeasures[1].index))
         .and(ExerciseLog_.measures.equals(currentMeasures[2].index))
         .and(ExerciseLog_.measures.equals(currentMeasures[3].index))
@@ -209,8 +219,6 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     final ExerciseLog? e = query?.findFirst();
     if (e != null) {
       _unfinishedSets.addAll(e.sets.map<SetTemplate>((s) => s.asTemplate).toList());
-    } else {
-      _unfinishedSets.addAll(_currentExercise!.sets);
     }
 
     query?.close();
