@@ -167,7 +167,7 @@ class WorkoutsCalendar extends StatelessWidget {
                   context: context,
                   date: date,
                 ),
-                dayChild: (date, foregroundColor) {
+                dayChild: (date) {
                   final entry = data[date];
                   if (entry == null || (entry.logs.isEmpty && entry.planned.isEmpty)) {
                     return const SizedBox();
@@ -176,6 +176,7 @@ class WorkoutsCalendar extends StatelessWidget {
                   final planned = entry.planned;
                   final count = logs.length + planned.length;
 
+                  final foregroundColor = Theme.of(context).colorScheme.onSurface;
                   final plannedColor = foregroundColor.withAlpha(120);
                   final color = logs.length > planned.length ? foregroundColor : plannedColor;
                   final icon = Icon(Icons.fitness_center_outlined,

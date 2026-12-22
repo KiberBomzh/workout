@@ -8,7 +8,7 @@ class Calendar extends StatelessWidget {
 
   final Function(DateTime)? onTap;
   final Function(DateTime)? onLongTap;
-  final Widget Function(DateTime, Color)? dayChild;
+  final Widget Function(DateTime)? dayChild;
 
   const Calendar({
     super.key,
@@ -58,48 +58,57 @@ class Calendar extends StatelessWidget {
     Widget buildDay(DateTime date) {
       final colorScheme = Theme.of(context).colorScheme;
 
-      final Color backgroundColor;
-      final Color foregroundColor;
+      Color borderColor = colorScheme.surfaceContainer;
+      if (date == DateTime(year, month, day)) {
+        borderColor = colorScheme.primary;
+      }
+
+      final side = BorderSide(
+        width: 3,
+        color: borderColor,
+      );
+      final child = InkWell(
+        onTap: (onTap == null)
+          ? null
+          : () => onTap?.call(date),
+        onLongPress: (onLongTap == null)
+          ? null
+          : () => onLongTap?.call(date),
+        child: Column(
+          mainAxisAlignment: .center,
+          children: [
+            const SizedBox(height: 15),
+
+            Text(date.day.toString(),
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            SizedBox(  
+              height: 15,
+              child: dayChild?.call(date),
+            ),
+          ],
+        ),
+      );
+
       if (date.month != month) {
-        backgroundColor = colorScheme.surfaceContainerLow;
-        foregroundColor = colorScheme.onSurface;
-      } else if (date == DateTime(year, month, day)) {
-        backgroundColor = colorScheme.primary;
-        foregroundColor = colorScheme.onPrimary;
-      } else {
-        backgroundColor = colorScheme.surfaceContainerHigh;
-        foregroundColor = colorScheme.onSurface;
+        return AspectRatio(
+          aspectRatio: 3 / 4,
+          child: Material(
+            shape: RoundedRectangleBorder(
+              side: side,
+            ),
+            child: child,
+          ),
+        );
       }
 
       return AspectRatio(
         aspectRatio: 3 / 4,
-        child: Padding(
-          padding: const .all(1.5),
-          child: Material(
-            color: backgroundColor,
-            child: InkWell(
-              onTap: (onTap == null)
-                ? null
-                : () => onTap?.call(date),
-              onLongPress: (onLongTap == null)
-                ? null
-                : () => onLongTap?.call(date),
-              child: Column(
-                mainAxisAlignment: .center,
-                children: [
-                  const SizedBox(height: 15),
-
-                  Text(date.day.toString(),
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: foregroundColor),
-                  ),
-                  SizedBox(  
-                    height: 15,
-                    child: dayChild?.call(date, foregroundColor)
-                  ),
-                ],
-              ),
-            ),
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border.fromBorderSide(side),
           ),
+          child: child,
         ),
       );
     }
@@ -117,57 +126,74 @@ class Calendar extends StatelessWidget {
     final daysTotal = daysBefore + daysInMonth + daysAfter;
     final weeks = daysTotal ~/ DateTime.daysPerWeek;
 
-    return Table(
-      // border: .all(),
-      children: List.generate(weeks + 1, (weekIndex) {
-        final List<Widget> children;
-        if (weekIndex == 0) {
-          children = List.generate(DateTime.daysPerWeek, (index) {
-            final dayIndex = index + 1;
-            final dayText = dayToString(dayIndex);
 
-            return Center(
-              child: Text(dayText),
-            );
-          });
-        } else if (weekIndex == 1) {
-          children = [
-            ...List.generate(daysBefore, (index) {
-              final day = daysInPrevMonth - (daysBefore - (index + 1));
-              return buildDay(monthBefore.copyWith(day: day));
-            }),
+    return Material(
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      child: Table(
+        border: .all(
+          width: 1,
+          color: Theme.of(context).colorScheme.surfaceContainer,
+        ),
+        children: List.generate(weeks + 1, (weekIndex) {
+          final List<Widget> children;
+          if (weekIndex == 0) {
+            children = List.generate(DateTime.daysPerWeek, (index) {
+              final dayIndex = index + 1;
+              final dayText = dayToString(dayIndex);
 
-            ...List.generate(DateTime.daysPerWeek - daysBefore, (index) {
-              final day = index + 1;
+              return DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainer,
+                ),
+                child: Center(
+                  child: Text(dayText,
+                    style: TextStyle(
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              );
+            });
+
+          } else if (weekIndex == 1) {
+            children = [
+              ...List.generate(daysBefore, (index) {
+                final day = daysInPrevMonth - (daysBefore - (index + 1));
+                return buildDay(monthBefore.copyWith(day: day));
+              }),
+
+              ...List.generate(DateTime.daysPerWeek - daysBefore, (index) {
+                final day = index + 1;
+                // ignore: unnecessary_this
+                return buildDay(DateTime(this.year, this.month, day));
+              }),
+            ];
+
+          } else if (weekIndex == weeks) {
+            children = [
+              ...List.generate(DateTime.daysPerWeek - daysAfter, (index) {
+                final day = daysInMonth - ( (DateTime.daysPerWeek - daysAfter) - (index + 1) );
+                // ignore: unnecessary_this
+                return buildDay(DateTime(this.year, this.month, day));
+              }),
+
+              ...List.generate(daysAfter, (index) {
+                final day = index + 1;
+                return buildDay(monthAfter.copyWith(day: day));
+              }),
+            ];
+
+          } else {
+            children = List.generate(DateTime.daysPerWeek, (dayIndex) {
+              final day = (dayIndex + 1) + (DateTime.daysPerWeek * (weekIndex - 1)) - daysBefore;
               // ignore: unnecessary_this
               return buildDay(DateTime(this.year, this.month, day));
-            }),
-          ];
+            });
+          }
 
-        } else if (weekIndex == weeks) {
-          children = [
-            ...List.generate(DateTime.daysPerWeek - daysAfter, (index) {
-              final day = daysInMonth - ( (DateTime.daysPerWeek - daysAfter) - (index + 1) );
-              // ignore: unnecessary_this
-              return buildDay(DateTime(this.year, this.month, day));
-            }),
-
-            ...List.generate(daysAfter, (index) {
-              final day = index + 1;
-              return buildDay(monthAfter.copyWith(day: day));
-            }),
-          ];
-
-        } else {
-          children = List.generate(DateTime.daysPerWeek, (dayIndex) {
-            final day = (dayIndex + 1) + (DateTime.daysPerWeek * (weekIndex - 1)) - daysBefore;
-            // ignore: unnecessary_this
-            return buildDay(DateTime(this.year, this.month, day));
-          });
-        }
-
-        return TableRow(children: children);
-      }),
+          return TableRow(children: children);
+        }),
+      ),
     );
   }
 }
