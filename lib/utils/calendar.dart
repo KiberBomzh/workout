@@ -57,58 +57,47 @@ class Calendar extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget buildDay(DateTime date) {
       final colorScheme = Theme.of(context).colorScheme;
+      final radius = BorderRadius.circular(15);
 
-      Color borderColor = colorScheme.surfaceContainer;
-      if (date == DateTime(year, month, day)) {
-        borderColor = colorScheme.primary;
-      }
-
-      final side = BorderSide(
-        width: 3,
-        color: borderColor,
-      );
-      final child = InkWell(
-        onTap: (onTap == null)
-          ? null
-          : () => onTap?.call(date),
-        onLongPress: (onLongTap == null)
-          ? null
-          : () => onLongTap?.call(date),
-        child: Column(
-          mainAxisAlignment: .center,
-          children: [
-            const SizedBox(height: 15),
-
-            Text(date.day.toString(),
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-            SizedBox(  
-              height: 15,
-              child: dayChild?.call(date),
-            ),
-          ],
-        ),
-      );
-
-      if (date.month != month) {
-        return AspectRatio(
+      return Padding(
+        padding: const .all(2.5),
+        child: AspectRatio(
           aspectRatio: 3 / 4,
-          child: Material(
-            shape: RoundedRectangleBorder(
-              side: side,
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              border: (date == DateTime(year, month, day))
+                ? Border.fromBorderSide(BorderSide(
+                  width: 1.5,
+                  color: colorScheme.primary,
+                ))
+                : null,
+              color: (date.month != month)
+                ? colorScheme.surfaceContainerLow
+                : colorScheme.surfaceContainerHigh,
             ),
-            child: child,
-          ),
-        );
-      }
+            child: InkWell(
+              borderRadius: radius,
+              onTap: (onTap == null)
+                ? null
+                : () => onTap?.call(date),
+              onLongPress: (onLongTap == null)
+                ? null
+                : () => onLongTap?.call(date),
+              child: Column(
+                mainAxisAlignment: .center,
+                children: [
+                  const SizedBox(height: 15),
 
-      return AspectRatio(
-        aspectRatio: 3 / 4,
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border.fromBorderSide(side),
+                  Text(date.day.toString()),
+                  SizedBox(  
+                    height: 15,
+                    child: dayChild?.call(date),
+                  ),
+                ],
+              ),
+            ),
           ),
-          child: child,
         ),
       );
     }
@@ -128,12 +117,8 @@ class Calendar extends StatelessWidget {
 
 
     return Material(
-      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      type: .transparency,
       child: Table(
-        border: .all(
-          width: 1,
-          color: Theme.of(context).colorScheme.surfaceContainer,
-        ),
         children: List.generate(weeks + 1, (weekIndex) {
           final List<Widget> children;
           if (weekIndex == 0) {
@@ -141,15 +126,10 @@ class Calendar extends StatelessWidget {
               final dayIndex = index + 1;
               final dayText = dayToString(dayIndex);
 
-              return DecoratedBox(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surfaceContainer,
-                ),
-                child: Center(
-                  child: Text(dayText,
-                    style: TextStyle(
-                      fontFeatures: [FontFeature.tabularFigures()],
-                    ),
+              return Center(
+                child: Text(dayText,
+                  style: TextStyle(
+                    fontFeatures: [FontFeature.tabularFigures()],
                   ),
                 ),
               );
