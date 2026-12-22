@@ -20,6 +20,7 @@ import './set_constructor.dart';
 class WorkoutTemplateConstructor extends StatefulWidget {
   final WorkoutTemplate? workout;
   final String Function() getCurrentWorkoutName;
+  final Color Function() getCurrentWorkoutColor;
   final void Function(WorkoutTemplate) onStartWorkout;
   final VoidCallback? onFinish;
 
@@ -27,6 +28,7 @@ class WorkoutTemplateConstructor extends StatefulWidget {
     super.key,
     this.workout,
     required this.getCurrentWorkoutName,
+    required this.getCurrentWorkoutColor,
     required this.onStartWorkout,
     this.onFinish,
   });
@@ -63,6 +65,7 @@ class _WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor>
     workout.exercises.clear();
     workout.exercises.addAll(_exercises);
     workout.name = widget.getCurrentWorkoutName();
+    workout.color = widget.getCurrentWorkoutColor();
     return workout;
   }
 

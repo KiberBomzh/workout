@@ -176,7 +176,17 @@ class WorkoutsCalendar extends StatelessWidget {
                   final planned = entry.planned;
                   final count = logs.length + planned.length;
 
-                  final foregroundColor = Theme.of(context).colorScheme.onSurface;
+                  final Color foregroundColor;
+                  if (count == 1) {
+                    if (logs.isNotEmpty) {
+                      foregroundColor = logs.first.color;
+                    } else {
+                      foregroundColor = planned.first.template.target!.color;
+                    }
+                  } else {
+                    foregroundColor = Theme.of(context).colorScheme.onSurface;
+                  }
+
                   final plannedColor = foregroundColor.withAlpha(120);
                   final color = logs.length > planned.length ? foregroundColor : plannedColor;
                   final icon = Icon(Icons.fitness_center_outlined,

@@ -359,7 +359,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(9, 2363123612841915537),
     name: 'WorkoutLog',
-    lastPropertyId: const obx_int.IdUid(4, 5687985150388311400),
+    lastPropertyId: const obx_int.IdUid(5, 8043063836990790566),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -387,6 +387,12 @@ final _entities = <obx_int.ModelEntity>[
         type: 6,
         flags: 0,
       ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(5, 8043063836990790566),
+        name: 'colorAsInt',
+        type: 6,
+        flags: 0,
+      ),
     ],
     relations: <obx_int.ModelRelation>[],
     backlinks: <obx_int.ModelBacklink>[
@@ -400,7 +406,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(10, 8257128521363529856),
     name: 'WorkoutTemplate',
-    lastPropertyId: const obx_int.IdUid(2, 8704754418371210388),
+    lastPropertyId: const obx_int.IdUid(3, 5615967039501198519),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -413,6 +419,12 @@ final _entities = <obx_int.ModelEntity>[
         id: const obx_int.IdUid(2, 8704754418371210388),
         name: 'name',
         type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(3, 5615967039501198519),
+        name: 'dbColor',
+        type: 6,
         flags: 0,
       ),
     ],
@@ -996,11 +1008,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
       objectToFB: (WorkoutLog object, fb.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
-        fbb.startTable(5);
+        fbb.startTable(6);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, nameOffset);
         fbb.addInt64(2, object.date.millisecondsSinceEpoch);
         fbb.addInt64(3, object.durationInSeconds);
+        fbb.addInt64(4, object.colorAsInt);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1016,6 +1029,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final nameParam = const fb.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 6, '');
+        final colorAsIntParam = const fb.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          12,
+          0,
+        );
         final dateParam = DateTime.fromMillisecondsSinceEpoch(
           const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0),
         );
@@ -1028,6 +1047,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final object = WorkoutLog(
           id: idParam,
           name: nameParam,
+          colorAsInt: colorAsIntParam,
           date: dateParam,
           durationInSeconds: durationInSecondsParam,
         );
@@ -1059,9 +1079,10 @@ obx_int.ModelDefinition getObjectBoxModel() {
       },
       objectToFB: (WorkoutTemplate object, fb.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
-        fbb.startTable(3);
+        fbb.startTable(4);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, nameOffset);
+        fbb.addInt64(2, object.dbColor);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1077,7 +1098,10 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final nameParam = const fb.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 6, '');
-        final object = WorkoutTemplate(id: idParam, name: nameParam);
+        final object = WorkoutTemplate(
+          id: idParam,
+          name: nameParam,
+        )..dbColor = const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0);
         obx_int.InternalToManyAccess.setRelInfo<WorkoutTemplate>(
           object.exercises,
           store,
@@ -1350,6 +1374,11 @@ class WorkoutLog_ {
     _entities[6].properties[3],
   );
 
+  /// See [WorkoutLog.colorAsInt].
+  static final colorAsInt = obx.QueryIntegerProperty<WorkoutLog>(
+    _entities[6].properties[4],
+  );
+
   /// see [WorkoutLog.exercises]
   static final exercises = obx.QueryBacklinkToMany<ExerciseLog, WorkoutLog>(
     ExerciseLog_.workoutLog,
@@ -1366,6 +1395,11 @@ class WorkoutTemplate_ {
   /// See [WorkoutTemplate.name].
   static final name = obx.QueryStringProperty<WorkoutTemplate>(
     _entities[7].properties[1],
+  );
+
+  /// See [WorkoutTemplate.dbColor].
+  static final dbColor = obx.QueryIntegerProperty<WorkoutTemplate>(
+    _entities[7].properties[2],
   );
 
   /// see [WorkoutTemplate.exercises]

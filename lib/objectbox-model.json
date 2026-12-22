@@ -270,7 +270,7 @@
     },
     {
       "id": "9:2363123612841915537",
-      "lastPropertyId": "4:5687985150388311400",
+      "lastPropertyId": "5:8043063836990790566",
       "name": "WorkoutLog",
       "properties": [
         {
@@ -295,13 +295,18 @@
           "id": "4:5687985150388311400",
           "name": "durationInSeconds",
           "type": 6
+        },
+        {
+          "id": "5:8043063836990790566",
+          "name": "colorAsInt",
+          "type": 6
         }
       ],
       "relations": []
     },
     {
       "id": "10:8257128521363529856",
-      "lastPropertyId": "2:8704754418371210388",
+      "lastPropertyId": "3:5615967039501198519",
       "name": "WorkoutTemplate",
       "properties": [
         {
@@ -314,6 +319,11 @@
           "id": "2:8704754418371210388",
           "name": "name",
           "type": 9
+        },
+        {
+          "id": "3:5615967039501198519",
+          "name": "dbColor",
+          "type": 6
         }
       ],
       "relations": []

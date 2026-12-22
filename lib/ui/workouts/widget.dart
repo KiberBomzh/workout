@@ -149,6 +149,15 @@ class WorkoutItem extends StatelessWidget {
             padding: const .all(5),
             child: Row(
               children: [
+                Container(
+                  width: 15,
+                  height: 15,
+                  decoration: BoxDecoration(
+                    color: workout.color,
+                    shape: .circle,
+                  ),
+                ),
+                const SizedBox(width: 5),
                 Text(workout.name),
 
                 const Spacer(),

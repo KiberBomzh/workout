@@ -1,4 +1,5 @@
 import 'package:objectbox/objectbox.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:workout/utils/services/store.dart';
 
 import './exercise.dart';
@@ -10,6 +11,7 @@ abstract class AbstractWorkout {
   List<AbstractExercise> get exercises;
   String get durationStr;
   DateTime? get date;
+  Color get color;
 
   WorkoutLog get asLog;
   WorkoutTemplate get asTemplate;
@@ -21,6 +23,7 @@ abstract class AbstractWorkout {
 }
 
 const defaultWorkoutName = "Workout";
+const defaultWorkoutColor = 0xFF9E9E9E;
 
 @Entity()
 class WorkoutLog implements AbstractWorkout {
@@ -30,6 +33,12 @@ class WorkoutLog implements AbstractWorkout {
 
   @override
   final String name;
+
+  final int colorAsInt;
+  
+  @Transient()
+  @override
+  Color get color => Color(colorAsInt);
 
   @Index()
   @Property(type: .date)
@@ -45,6 +54,7 @@ class WorkoutLog implements AbstractWorkout {
   WorkoutLog({
     this.id = 0,
     this.name = defaultWorkoutName,
+    this.colorAsInt = defaultWorkoutColor,
     required this.date,
     required this.durationInSeconds,
   });
@@ -108,6 +118,13 @@ class WorkoutTemplate implements AbstractWorkout {
   @override
   String name;
 
+  @Transient()
+  @override
+  Color color;
+
+  int get dbColor => color.toARGB32();
+  set dbColor(int value) => color = Color(value);
+
   @Backlink('workoutTemplate')
   @override
   final ToMany<ExerciseTemplate> exercises = ToMany<ExerciseTemplate>();
@@ -123,6 +140,7 @@ class WorkoutTemplate implements AbstractWorkout {
   WorkoutTemplate({
     this.id = 0,
     this.name = defaultWorkoutName,
+    this.color = const Color(defaultWorkoutColor),
   });
 
   static WorkoutTemplate fromLog(WorkoutLog log) {

@@ -3,6 +3,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'package:workout/data/workout.dart';
 import 'package:workout/utils/ask_before.dart';
+import 'package:workout/utils/color_picker.dart';
 
 import './log_constructor.dart';
 import './log_viewer.dart';
@@ -37,8 +38,10 @@ class WorkoutConstructorScreen extends StatefulWidget {
 class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
   late bool _canPop = widget.mode == .logViewer;
   late WorkoutConstructorMode _currentMode = widget.mode;
+  bool get _canModify => _currentMode != .logViewer;
 
   late final TextEditingController _workoutNameController;
+  late Color _workoutColor = widget.workout?.color ?? Color(defaultWorkoutColor);
   WorkoutTemplate? _workout;
 
   @override
@@ -56,6 +59,7 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
   }
 
   String _getCurrentWorkoutName() => _workoutNameController.text;
+  Color _getCurrentWorkoutColor() => _workoutColor;
 
   void _startWorkout(WorkoutTemplate workout) {
     setState(() {
@@ -88,11 +92,30 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
         appBar: AppBar(
           title: TextField(
             controller: _workoutNameController,
-            enabled: _currentMode != .logViewer,
+            enabled: _canModify,
             decoration: InputDecoration(
               border: InputBorder.none,
             ),
           ),
+          actions: [
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: _workoutColor,
+                disabledBackgroundColor: _workoutColor,
+                shape: CircleBorder(),
+              ),
+              onPressed: _canModify ? () async {
+                final result = await ColorPickerDialog.show(
+                  context: context,
+                  initialColor: _workoutColor,
+                );
+                if (result == null) return;
+
+                setState(() => _workoutColor = result);
+              } : null,
+              child: const SizedBox(),
+            ),
+          ],
         ),
         body: SafeArea(
           child: _buildBody(),
@@ -109,6 +132,7 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
             .logConstructor => WorkoutLogConstructor(
               workout: _workout ?? WorkoutTemplate(),
               getCurrentWorkoutName: _getCurrentWorkoutName,
+              getCurrentWorkoutColor: _getCurrentWorkoutColor,
               onFinish: _onFinish,
             ),
             .logViewer => WorkoutLogViewer(
@@ -119,6 +143,7 @@ class _WorkoutConstructorScreenState extends State<WorkoutConstructorScreen> {
               workout: widget.workout?.asTemplate,
               onStartWorkout: _startWorkout,
               getCurrentWorkoutName: _getCurrentWorkoutName,
+              getCurrentWorkoutColor: _getCurrentWorkoutColor,
               onFinish: _onFinish,
             ),
           },

@@ -27,12 +27,14 @@ const String _defaultRestDisplayTime = '00:00';
 class WorkoutLogConstructor extends StatefulWidget {
   final WorkoutTemplate workout;
   final String Function() getCurrentWorkoutName;
+  final Color Function() getCurrentWorkoutColor;
   final VoidCallback? onFinish;
 
   const WorkoutLogConstructor({
     super.key,
     required this.workout,
     required this.getCurrentWorkoutName,
+    required this.getCurrentWorkoutColor,
     this.onFinish,
   });
 
@@ -130,10 +132,12 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
   Future<void> _finish() async {
     final duration = _totalStopwatch.elapsed;
     final name = widget.getCurrentWorkoutName();
+    final color = widget.getCurrentWorkoutColor();
     final workout = WorkoutLog(
       date: DateTime.now().subtract(duration), 
       durationInSeconds: duration.inSeconds,
       name: name,
+      colorAsInt: color.toARGB32(),
     );
     workout.exercises.addAll(_finishedExercises);
     Boxes.workoutLogs.put(workout);
