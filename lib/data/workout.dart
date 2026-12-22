@@ -137,6 +137,9 @@ class WorkoutTemplate implements AbstractWorkout {
   @override
   DateTime? get date => null;
 
+  @Backlink('template')
+  final ToMany<PlannedWorkout> planned = ToMany<PlannedWorkout>();
+
   WorkoutTemplate({
     this.id = 0,
     this.name = defaultWorkoutName,
@@ -172,6 +175,10 @@ class WorkoutTemplate implements AbstractWorkout {
   void removeFromDb() {
     for (final e in exercises) {
       e.removeFromDb();
+    }
+    for (final p in planned) {
+      if (p.id == 0) continue;
+      Boxes.plannedWorkouts.remove(p.id);
     }
     if (id == 0) return;
     Boxes.workoutTemplates.remove(id);

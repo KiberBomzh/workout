@@ -435,6 +435,11 @@ final _entities = <obx_int.ModelEntity>[
         srcEntity: 'ExerciseTemplate',
         srcField: 'workoutTemplate',
       ),
+      obx_int.ModelBacklink(
+        name: 'planned',
+        srcEntity: 'PlannedWorkout',
+        srcField: 'template',
+      ),
     ],
   ),
 ];
@@ -1072,6 +1077,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
           object.id,
           (ExerciseTemplate srcObject) => srcObject.workoutTemplate,
         ): object.exercises,
+        obx_int.RelInfo<PlannedWorkout>.toOneBacklink(
+          3,
+          object.id,
+          (PlannedWorkout srcObject) => srcObject.template,
+        ): object.planned,
       },
       getId: (WorkoutTemplate object) => object.id,
       setId: (WorkoutTemplate object, int id) {
@@ -1109,6 +1119,15 @@ obx_int.ModelDefinition getObjectBoxModel() {
             2,
             object.id,
             (ExerciseTemplate srcObject) => srcObject.workoutTemplate,
+          ),
+        );
+        obx_int.InternalToManyAccess.setRelInfo<WorkoutTemplate>(
+          object.planned,
+          store,
+          obx_int.RelInfo<PlannedWorkout>.toOneBacklink(
+            3,
+            object.id,
+            (PlannedWorkout srcObject) => srcObject.template,
           ),
         );
         return object;
@@ -1406,5 +1425,11 @@ class WorkoutTemplate_ {
   static final exercises =
       obx.QueryBacklinkToMany<ExerciseTemplate, WorkoutTemplate>(
         ExerciseTemplate_.workoutTemplate,
+      );
+
+  /// see [WorkoutTemplate.planned]
+  static final planned =
+      obx.QueryBacklinkToMany<PlannedWorkout, WorkoutTemplate>(
+        PlannedWorkout_.template,
       );
 }
