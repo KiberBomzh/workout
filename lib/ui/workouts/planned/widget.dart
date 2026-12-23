@@ -62,6 +62,15 @@ class PlannedWorkouts extends StatelessWidget {
                   padding: const .all(10),
                   child: Row(
                     children: [
+                      Container(
+                        width: 15,
+                        height: 15,
+                        decoration: BoxDecoration(
+                          color: p.template.target!.color,
+                          shape: .circle,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
                       Text(p.template.target?.name ?? ''),
                       const Spacer(),
 
