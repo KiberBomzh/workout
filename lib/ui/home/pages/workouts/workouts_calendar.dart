@@ -34,10 +34,14 @@ class WorkoutsCalendar extends StatelessWidget {
 
   Stream<Map<DateTime, DayEntry>> _watchWorkoutsPerDay(int year, int month) {
     final firstDay = DateTime(year, month, 1);
-    final lastDay = DateTime(year, month + 1, 0, 23, 59, 59);
+    final lastDay = DateTime(year, month + 1);
+    final daysBefore = firstDay.weekday - 1;
+    final daysAfter = DateTime.daysPerWeek - lastDay.weekday;
+    final start = DateTime(firstDay.year, firstDay.month, firstDay.day - daysBefore);
+    final end = DateTime(lastDay.year, lastDay.month, lastDay.day + daysAfter, 0, 23, 59, 59);
 
     final logs = Boxes.workoutLogs.query(
-      WorkoutLog_.date.betweenDate(firstDay, lastDay)
+      WorkoutLog_.date.betweenDate(start, end)
     ).watch(triggerImmediately: true).map((query) {
       final workouts = query.find();
       final Map<DateTime, List<WorkoutLog>> workoutsPerDay = {};
@@ -59,7 +63,7 @@ class WorkoutsCalendar extends StatelessWidget {
     });
 
     final planned = Boxes.plannedWorkouts.query(
-      PlannedWorkout_.date.betweenDate(firstDay, lastDay)
+      PlannedWorkout_.date.betweenDate(start, end)
     ).watch(triggerImmediately: true).map((query) {
       final workouts = query.find();
       final Map<DateTime, List<PlannedWorkout>> workoutsPerDay = {};
