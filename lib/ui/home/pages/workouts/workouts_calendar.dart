@@ -171,7 +171,7 @@ class WorkoutsCalendar extends StatelessWidget {
                   context: context,
                   date: date,
                 ),
-                dayChild: (date) {
+                dayChild: (date, dayBackground) {
                   final entry = data[date];
                   if (entry == null || (entry.logs.isEmpty && entry.planned.isEmpty)) {
                     return const SizedBox();
@@ -180,40 +180,43 @@ class WorkoutsCalendar extends StatelessWidget {
                   final planned = entry.planned;
                   final count = logs.length + planned.length;
 
-                  final Color foregroundColor;
+                  final Color workoutColor;
                   if (count == 1) {
                     if (logs.isNotEmpty) {
-                      foregroundColor = logs.first.color;
+                      workoutColor = logs.first.color;
                     } else {
-                      foregroundColor = planned.first.template.target!.color;
+                      workoutColor = planned.first.template.target!.color;
                     }
                   } else {
-                    foregroundColor = Theme.of(context).colorScheme.onSurface;
+                    workoutColor = Theme.of(context).colorScheme.onSurface;
                   }
 
-                  final plannedColor = foregroundColor.withAlpha(120);
-                  final color = logs.length > planned.length ? foregroundColor : plannedColor;
+                  final Color foreground;
+                  final Color background;
+                  if (logs.length > planned.length) {
+                    background = workoutColor;
+                    foreground = dayBackground;
+                  } else {
+                    background = Colors.transparent;
+                    foreground = workoutColor;
+                  }
                   final icon = Icon(Icons.fitness_center_outlined,
-                    color: color,
-                    size: 15,
+                    color: foreground,
+                    size: 12,
+                  );
+                  final text = Text(count.toString(),
+                    style: TextStyle(color: foreground, fontSize: 10, fontWeight: .bold),
                   );
 
-                  if (count == 1) {
-                    return Center(
-                      child: icon,
-                    );
-                  } else {
-                    return Row(
-                      mainAxisAlignment: .center,
-                      spacing: 5,
-                      children: [
-                        Text(count.toString(),
-                          style: TextStyle(color: color, fontSize: 12),
-                        ),
-                        icon,
-                      ],
-                    );
-                  }
+                  return DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: background,
+                      shape: .circle,
+                    ),
+                    child: Center(
+                      child: (count == 1) ? icon : text,
+                    ),
+                  );
                 },
               );
             },

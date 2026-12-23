@@ -8,7 +8,7 @@ class Calendar extends StatelessWidget {
 
   final Function(DateTime)? onTap;
   final Function(DateTime)? onLongTap;
-  final Widget Function(DateTime)? dayChild;
+  final Widget Function(DateTime, Color)? dayChild;
 
   const Calendar({
     super.key,
@@ -58,6 +58,9 @@ class Calendar extends StatelessWidget {
     Widget buildDay(DateTime date) {
       final colorScheme = Theme.of(context).colorScheme;
       final radius = BorderRadius.circular(15);
+      final background = (date.month != month)
+        ? colorScheme.surfaceContainerLow
+        : colorScheme.surfaceContainerHigh;
 
       return Padding(
         padding: const .all(2.5),
@@ -72,9 +75,7 @@ class Calendar extends StatelessWidget {
                   color: colorScheme.primary,
                 ))
                 : null,
-              color: (date.month != month)
-                ? colorScheme.surfaceContainerLow
-                : colorScheme.surfaceContainerHigh,
+              color: background,
             ),
             child: InkWell(
               borderRadius: radius,
@@ -92,7 +93,7 @@ class Calendar extends StatelessWidget {
                   Text(date.day.toString()),
                   SizedBox(  
                     height: 15,
-                    child: dayChild?.call(date),
+                    child: dayChild?.call(date, background),
                   ),
                 ],
               ),
