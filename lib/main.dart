@@ -20,13 +20,22 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final accent = Colors.blue;
+
     return MaterialApp(
       title: 'Workout',
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
+          brightness: .light,
+          seedColor: accent,
+        ),
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
           brightness: .dark,
-          seedColor: Colors.blue,
+          seedColor: accent,
         ),
       ),
       home: Home(),
