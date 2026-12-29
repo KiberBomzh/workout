@@ -1,8 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import 'package:workout/ui/home/screen.dart';
 import 'package:workout/utils/services/store.dart';
+import 'package:workout/utils/services/settings.dart';
 
 
 Future<void> main() async {
@@ -11,8 +13,16 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
   ]);
   await initStore();
+  final appearanceSettings = await AppearanceSettingsProvider.create();
 
-  runApp(const MainApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => appearanceSettings),
+      ],
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {
@@ -20,22 +30,23 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = Colors.blue;
+    final appearance = context.watch<AppearanceSettingsProvider>();
 
     return MaterialApp(
       title: 'Workout',
+      themeMode: appearance.theme,
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
           brightness: .light,
-          seedColor: accent,
+          seedColor: appearance.accent,
         ),
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
           brightness: .dark,
-          seedColor: accent,
+          seedColor: appearance.accent,
         ),
       ),
       home: Home(),

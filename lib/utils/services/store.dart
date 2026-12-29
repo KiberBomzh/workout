@@ -6,6 +6,7 @@ import 'package:workout/objectbox.g.dart';
 import 'package:workout/data/set.dart';
 import 'package:workout/data/exercise.dart';
 import 'package:workout/data/workout.dart';
+import 'package:workout/data/settings.dart';
 
 
 late final Store _store;
@@ -41,6 +42,9 @@ class Boxes {
   static late final Box<ExerciseTemplate> exerciseTemplates;
   static late final Box<SetTemplate> setTemplates;
 
+  static late final Box<AppearanceSettings> appearanceSettings;
+
+
   static void init(Store store) {
     exercises = store.box();
     plannedWorkouts = store.box();
@@ -52,5 +56,7 @@ class Boxes {
     workoutTemplates = store.box();
     exerciseTemplates = store.box();
     setTemplates = store.box();
+
+    appearanceSettings = store.box();
   }
 }

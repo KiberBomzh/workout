@@ -1,0 +1,27 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:objectbox/objectbox.dart';
+
+
+@Entity()
+class AppearanceSettings {
+  @Id()
+  int id;
+
+
+  @Transient()
+  ThemeMode theme;
+  int get dbTheme => theme.index;
+  set dbTheme(int index) => theme = ThemeMode.values[index];
+
+  @Transient()
+  Color accent;
+  int get dbAccent => accent.toARGB32();
+  set dbAccent(int value) => accent = Color(value);
+
+
+  AppearanceSettings({
+    this.id = 0,
+    this.theme = ThemeMode.system,
+    this.accent = Colors.blue,
+  });
+}

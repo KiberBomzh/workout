@@ -1,0 +1,52 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:workout/data/settings.dart';
+import 'package:workout/utils/services/store.dart';
+
+
+class AppearanceSettingsProvider extends ChangeNotifier {
+  late AppearanceSettings _settings;
+
+  ThemeMode get theme => _settings.theme;
+  set theme(ThemeMode value) {
+    _settings.theme = value;
+    _onChange();
+  }
+
+  Color get accent => _settings.accent;
+  set accent(Color value) {
+    _settings.accent = value;
+    _onChange();
+  }
+
+
+  AppearanceSettingsProvider._create();
+  static Future<AppearanceSettingsProvider> create() async {
+    final p = AppearanceSettingsProvider._create();
+    await p._loadSettings();
+    return p;
+  }
+
+  Future<void> _loadSettings() async {
+    await _loadFromDb();
+    notifyListeners();
+  }
+  Future<void> _onChange() async {
+    await _saveToDb();
+    notifyListeners();
+  }
+
+  Future<void> _loadFromDb() async {
+    final s = await Boxes.appearanceSettings.getAsync(1);
+    if (s == null) {
+      _settings = AppearanceSettings();
+      await _saveToDb();
+      _settings = (await Boxes.appearanceSettings.getAsync(1))!;
+    } else {
+      _settings = s;
+    }
+  }
+  Future<void> _saveToDb() async {
+    await Boxes.appearanceSettings.putAsync(_settings);
+  }
+}

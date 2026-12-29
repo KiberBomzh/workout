@@ -15,6 +15,7 @@ import 'package:objectbox_flutter_libs/objectbox_flutter_libs.dart';
 
 import 'data/exercise.dart';
 import 'data/set.dart';
+import 'data/settings.dart';
 import 'data/workout.dart';
 
 export 'package:objectbox/objectbox.dart'; // so that callers only have to import this file
@@ -441,6 +442,34 @@ final _entities = <obx_int.ModelEntity>[
       ),
     ],
   ),
+  obx_int.ModelEntity(
+    id: const obx_int.IdUid(12, 5954874547455485193),
+    name: 'AppearanceSettings',
+    lastPropertyId: const obx_int.IdUid(3, 6835632172978616133),
+    flags: 0,
+    properties: <obx_int.ModelProperty>[
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(1, 6257600117368344471),
+        name: 'id',
+        type: 6,
+        flags: 1,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(2, 1594498837663953821),
+        name: 'dbTheme',
+        type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(3, 6835632172978616133),
+        name: 'dbAccent',
+        type: 6,
+        flags: 0,
+      ),
+    ],
+    relations: <obx_int.ModelRelation>[],
+    backlinks: <obx_int.ModelBacklink>[],
+  ),
 ];
 
 /// Shortcut for [obx.Store.new] that passes [getObjectBoxModel] and for Flutter
@@ -482,11 +511,15 @@ obx_int.ModelDefinition getObjectBoxModel() {
     // Typically, this is done with `dart run build_runner build`.
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
-    lastEntityId: const obx_int.IdUid(10, 8257128521363529856),
+    lastEntityId: const obx_int.IdUid(12, 5954874547455485193),
     lastIndexId: const obx_int.IdUid(14, 5614453253506014005),
     lastRelationId: const obx_int.IdUid(0, 0),
     lastSequenceId: const obx_int.IdUid(0, 0),
-    retiredEntityUids: const [5452294320373934680, 5892703935024996916],
+    retiredEntityUids: const [
+      5452294320373934680,
+      5892703935024996916,
+      3622233384198648170,
+    ],
     retiredIndexUids: const [
       654862332713141986,
       6862535964695045317,
@@ -511,6 +544,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
       7712093571561865510,
       8717550054450412764,
       57226913281708695,
+      6691508538322534914,
+      9049694413991079062,
+      7075156680016013458,
     ],
     retiredRelationUids: const [],
     modelVersion: 5,
@@ -1116,6 +1152,48 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object;
       },
     ),
+    AppearanceSettings: obx_int.EntityDefinition<AppearanceSettings>(
+      model: _entities[8],
+      toOneRelations: (AppearanceSettings object) => [],
+      toManyRelations: (AppearanceSettings object) => {},
+      getId: (AppearanceSettings object) => object.id,
+      setId: (AppearanceSettings object, int id) {
+        object.id = id;
+      },
+      objectToFB: (AppearanceSettings object, obx_int.Builder fbb) {
+        fbb.startTable(4);
+        fbb.addInt64(0, object.id);
+        fbb.addInt64(1, object.dbTheme);
+        fbb.addInt64(2, object.dbAccent);
+        fbb.finish(fbb.endTable());
+        return object.id;
+      },
+      objectFromFB: (obx.Store store, ByteData fbData) {
+        final buffer = obx_int.BufferContext(fbData);
+        final rootOffset = buffer.derefObject(0);
+        final idParam = const obx_int.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          4,
+          0,
+        );
+        final object = AppearanceSettings(id: idParam)
+          ..dbTheme = const obx_int.Int64Reader().vTableGet(
+            buffer,
+            rootOffset,
+            6,
+            0,
+          )
+          ..dbAccent = const obx_int.Int64Reader().vTableGet(
+            buffer,
+            rootOffset,
+            8,
+            0,
+          );
+
+        return object;
+      },
+    ),
   };
 
   return obx_int.ModelDefinition(model, bindings);
@@ -1415,4 +1493,22 @@ class WorkoutTemplate_ {
       obx.QueryBacklinkToMany<PlannedWorkout, WorkoutTemplate>(
         PlannedWorkout_.template,
       );
+}
+
+/// [AppearanceSettings] entity fields to define ObjectBox queries.
+class AppearanceSettings_ {
+  /// See [AppearanceSettings.id].
+  static final id = obx.QueryIntegerProperty<AppearanceSettings>(
+    _entities[8].properties[0],
+  );
+
+  /// See [AppearanceSettings.dbTheme].
+  static final dbTheme = obx.QueryIntegerProperty<AppearanceSettings>(
+    _entities[8].properties[1],
+  );
+
+  /// See [AppearanceSettings.dbAccent].
+  static final dbAccent = obx.QueryIntegerProperty<AppearanceSettings>(
+    _entities[8].properties[2],
+  );
 }

@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import 'package:workout/utils/color_picker.dart';
+import 'package:workout/utils/services/settings.dart';
 import './database.dart';
 
 
@@ -26,7 +29,16 @@ class SettingsPage extends StatelessWidget {
 
               Expanded(
                 child: ListView(
+                  padding: const .symmetric(horizontal: 5),
                   children: [
+                    const AppearanceSettings(),
+
+                    Container(
+                      margin: const .only(top: 20),
+                      padding: const .all(15),
+                      width: double.infinity,
+                      child: Text("Other", style: Theme.of(context).textTheme.titleMedium),
+                    ),
                     ListTile(
                       title: Text("Database"),
                       shape: RoundedRectangleBorder(
@@ -46,6 +58,86 @@ class SettingsPage extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class AppearanceSettings extends StatelessWidget {
+  const AppearanceSettings({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<AppearanceSettingsProvider>();
+
+    return Column(
+      children: [
+        Container(
+          margin: const .only(top: 20),
+          padding: const .all(15),
+          width: double.infinity,
+          child: Text("Appearance", style: Theme.of(context).textTheme.titleMedium),
+        ),
+
+        Column(
+          spacing: 10,
+          children: [
+            ListTile(
+              title: Text("Theme"),
+              subtitle: SegmentedButton<ThemeMode>(
+                selected: { settings.theme },
+                onSelectionChanged: (newSelection) {
+                  settings.theme = newSelection.first;
+                },
+                segments: [
+                  ButtonSegment(
+                    label: Text("Light"),
+                    value: ThemeMode.light,
+                  ),
+                  ButtonSegment(
+                    label: Text("System"),
+                    value: ThemeMode.system,
+                  ),
+                  ButtonSegment(
+                    label: Text("Dark"),
+                    value: ThemeMode.dark,
+                  ),
+                ],
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+            ),
+
+            ListTile(
+              title: Text("Accent"),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              trailing: Ink(
+                width: 30,
+                height: 30,
+                decoration: BoxDecoration(
+                  shape: .circle,
+                  color: settings.accent,
+                ),
+              ),
+              onTap: () async {
+                final result = await ColorPickerDialog.show(
+                  context: context,
+                  initialColor: settings.accent,
+                );
+                if (result == null) return;
+
+                settings.accent = result;
+              },
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
