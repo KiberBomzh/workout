@@ -8,7 +8,6 @@
 
 import 'dart:typed_data';
 
-import 'package:flat_buffers/flat_buffers.dart' as fb;
 import 'package:objectbox/internal.dart'
     as obx_int; // generated code can access "internal" functionality
 import 'package:objectbox/objectbox.dart' as obx;
@@ -450,11 +449,8 @@ final _entities = <obx_int.ModelEntity>[
 ///
 /// Note: for desktop apps it is recommended to specify a unique [directory].
 ///
-/// See [obx.Store.new] for an explanation of all parameters.
-///
-/// For Flutter apps, also calls `loadObjectBoxLibraryAndroidCompat()` from
-/// the ObjectBox Flutter library to fix loading the native ObjectBox library
-/// on Android 6 and older.
+/// Use [obx.Store.new] directly to use all its options. See its
+/// documentation for an explanation of all parameters.
 Future<obx.Store> openStore({
   String? directory,
   int? maxDBSizeInKB,
@@ -464,7 +460,6 @@ Future<obx.Store> openStore({
   bool queriesCaseSensitiveDefault = true,
   String? macosApplicationGroup,
 }) async {
-  await loadObjectBoxLibraryAndroidCompat();
   return obx.Store(
     getObjectBoxModel(),
     directory: directory ?? (await defaultStoreDirectory()).path,
@@ -548,7 +543,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (Exercise object, int id) {
         object.id = id;
       },
-      objectToFB: (Exercise object, fb.Builder fbb) {
+      objectToFB: (Exercise object, obx_int.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
         final descriptionOffset = fbb.writeString(object.description);
         final primaryMusclesOffset = fbb.writeListInt64(object.primaryMuscles);
@@ -566,26 +561,25 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final idParam = const fb.Int64Reader().vTableGet(
+        final idParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           4,
           0,
         );
-        final nameParam = const fb.StringReader(
-          asciiOptimization: true,
-        ).vTableGet(buffer, rootOffset, 6, '');
-        final descriptionParam = const fb.StringReader(
+        final nameParam = const obx_int.StringReader(asciiOptimization: true)
+            .vTableGet(buffer, rootOffset, 6, '');
+        final descriptionParam = const obx_int.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 8, '');
-        final primaryMusclesParam = const fb.ListReader<int>(
-          fb.Int64Reader(),
+        final primaryMusclesParam = const obx_int.ListReader<int>(
+          obx_int.Int64Reader(),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 14, []);
-        final secondaryMusclesParam = const fb.ListReader<int>(
-          fb.Int64Reader(),
+        final secondaryMusclesParam = const obx_int.ListReader<int>(
+          obx_int.Int64Reader(),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 16, []);
         final object = Exercise(
@@ -595,7 +589,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
           primaryMuscles: primaryMusclesParam,
           secondaryMuscles: secondaryMusclesParam,
         );
-        object.parent.targetId = const fb.Int64Reader().vTableGet(
+        object.parent.targetId = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           10,
@@ -649,7 +643,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (ExerciseLog object, int id) {
         object.id = id;
       },
-      objectToFB: (ExerciseLog object, fb.Builder fbb) {
+      objectToFB: (ExerciseLog object, obx_int.Builder fbb) {
         final measuresOffset = fbb.writeListInt64(object.measures);
         fbb.startTable(10);
         fbb.addInt64(0, object.id);
@@ -662,19 +656,19 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final idParam = const fb.Int64Reader().vTableGet(
+        final idParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           4,
           0,
         );
-        final measuresParam = const fb.ListReader<int>(
-          fb.Int64Reader(),
+        final measuresParam = const obx_int.ListReader<int>(
+          obx_int.Int64Reader(),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 12, []);
-        final durationInSecondsParam = const fb.Int64Reader().vTableGet(
+        final durationInSecondsParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           20,
@@ -686,24 +680,20 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 measures: measuresParam,
                 durationInSeconds: durationInSecondsParam,
               )
-              ..dbRest = const fb.Int64Reader().vTableGetNullable(
+              ..dbRest = const obx_int.Int64Reader().vTableGetNullable(
                 buffer,
                 rootOffset,
                 18,
               );
-        object.workoutLog.targetId = const fb.Int64Reader().vTableGet(
+        object.workoutLog.targetId = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           6,
           0,
         );
         object.workoutLog.attach(store);
-        object.exerciseRelation.targetId = const fb.Int64Reader().vTableGet(
-          buffer,
-          rootOffset,
-          14,
-          0,
-        );
+        object.exerciseRelation.targetId = const obx_int.Int64Reader()
+            .vTableGet(buffer, rootOffset, 14, 0);
         object.exerciseRelation.attach(store);
         obx_int.InternalToManyAccess.setRelInfo<ExerciseLog>(
           object.sets,
@@ -725,7 +715,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (SetLog object, int id) {
         object.id = id;
       },
-      objectToFB: (SetLog object, fb.Builder fbb) {
+      objectToFB: (SetLog object, obx_int.Builder fbb) {
         fbb.startTable(10);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.exerciseLog.targetId);
@@ -739,30 +729,30 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final idParam = const fb.Int64Reader().vTableGet(
+        final idParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           4,
           0,
         );
-        final repsParam = const fb.Int64Reader().vTableGetNullable(
+        final repsParam = const obx_int.Int64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           8,
         );
-        final weightParam = const fb.Float64Reader().vTableGetNullable(
+        final weightParam = const obx_int.Float64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           12,
         );
-        final durationParam = const fb.Int64Reader().vTableGetNullable(
+        final durationParam = const obx_int.Int64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           14,
         );
-        final distanceParam = const fb.Float64Reader().vTableGetNullable(
+        final distanceParam = const obx_int.Float64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           16,
@@ -775,17 +765,17 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 duration: durationParam,
                 distance: distanceParam,
               )
-              ..dbEffort = const fb.Int64Reader().vTableGetNullable(
+              ..dbEffort = const obx_int.Int64Reader().vTableGetNullable(
                 buffer,
                 rootOffset,
                 10,
               )
-              ..dbRest = const fb.Int64Reader().vTableGetNullable(
+              ..dbRest = const obx_int.Int64Reader().vTableGetNullable(
                 buffer,
                 rootOffset,
                 20,
               );
-        object.exerciseLog.targetId = const fb.Int64Reader().vTableGet(
+        object.exerciseLog.targetId = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           6,
@@ -812,7 +802,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (ExerciseTemplate object, int id) {
         object.id = id;
       },
-      objectToFB: (ExerciseTemplate object, fb.Builder fbb) {
+      objectToFB: (ExerciseTemplate object, obx_int.Builder fbb) {
         final measuresOffset = fbb.writeListInt64(object.measures);
         fbb.startTable(11);
         fbb.addInt64(0, object.id);
@@ -825,19 +815,19 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final idParam = const fb.Int64Reader().vTableGet(
+        final idParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           4,
           0,
         );
-        final measuresParam = const fb.ListReader<int>(
-          fb.Int64Reader(),
+        final measuresParam = const obx_int.ListReader<int>(
+          obx_int.Int64Reader(),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 10, []);
-        final orderIndexParam = const fb.Int64Reader().vTableGet(
+        final orderIndexParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           22,
@@ -849,24 +839,20 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 measures: measuresParam,
                 orderIndex: orderIndexParam,
               )
-              ..dbRest = const fb.Int64Reader().vTableGetNullable(
+              ..dbRest = const obx_int.Int64Reader().vTableGetNullable(
                 buffer,
                 rootOffset,
                 14,
               );
-        object.workoutTemplate.targetId = const fb.Int64Reader().vTableGet(
+        object.workoutTemplate.targetId = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           6,
           0,
         );
         object.workoutTemplate.attach(store);
-        object.exerciseRelation.targetId = const fb.Int64Reader().vTableGet(
-          buffer,
-          rootOffset,
-          16,
-          0,
-        );
+        object.exerciseRelation.targetId = const obx_int.Int64Reader()
+            .vTableGet(buffer, rootOffset, 16, 0);
         object.exerciseRelation.attach(store);
         obx_int.InternalToManyAccess.setRelInfo<ExerciseTemplate>(
           object.sets,
@@ -888,7 +874,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (SetTemplate object, int id) {
         object.id = id;
       },
-      objectToFB: (SetTemplate object, fb.Builder fbb) {
+      objectToFB: (SetTemplate object, obx_int.Builder fbb) {
         fbb.startTable(10);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.exerciseTemplate.targetId);
@@ -902,30 +888,30 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final idParam = const fb.Int64Reader().vTableGet(
+        final idParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           4,
           0,
         );
-        final repsParam = const fb.Int64Reader().vTableGetNullable(
+        final repsParam = const obx_int.Int64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           8,
         );
-        final weightParam = const fb.Float64Reader().vTableGetNullable(
+        final weightParam = const obx_int.Float64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           10,
         );
-        final durationParam = const fb.Int64Reader().vTableGetNullable(
+        final durationParam = const obx_int.Int64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           12,
         );
-        final distanceParam = const fb.Float64Reader().vTableGetNullable(
+        final distanceParam = const obx_int.Float64Reader().vTableGetNullable(
           buffer,
           rootOffset,
           14,
@@ -938,22 +924,18 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 duration: durationParam,
                 distance: distanceParam,
               )
-              ..dbEffort = const fb.Int64Reader().vTableGetNullable(
+              ..dbEffort = const obx_int.Int64Reader().vTableGetNullable(
                 buffer,
                 rootOffset,
                 16,
               )
-              ..dbRest = const fb.Int64Reader().vTableGetNullable(
+              ..dbRest = const obx_int.Int64Reader().vTableGetNullable(
                 buffer,
                 rootOffset,
                 20,
               );
-        object.exerciseTemplate.targetId = const fb.Int64Reader().vTableGet(
-          buffer,
-          rootOffset,
-          6,
-          0,
-        );
+        object.exerciseTemplate.targetId = const obx_int.Int64Reader()
+            .vTableGet(buffer, rootOffset, 6, 0);
         object.exerciseTemplate.attach(store);
         return object;
       },
@@ -966,7 +948,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (PlannedWorkout object, int id) {
         object.id = id;
       },
-      objectToFB: (PlannedWorkout object, fb.Builder fbb) {
+      objectToFB: (PlannedWorkout object, obx_int.Builder fbb) {
         fbb.startTable(4);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.date.millisecondsSinceEpoch);
@@ -975,19 +957,19 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final idParam = const fb.Int64Reader().vTableGet(
+        final idParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           4,
           0,
         );
         final dateParam = DateTime.fromMillisecondsSinceEpoch(
-          const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0),
+          const obx_int.Int64Reader().vTableGet(buffer, rootOffset, 6, 0),
         );
         final object = PlannedWorkout(id: idParam, date: dateParam);
-        object.template.targetId = const fb.Int64Reader().vTableGet(
+        object.template.targetId = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           8,
@@ -1011,7 +993,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (WorkoutLog object, int id) {
         object.id = id;
       },
-      objectToFB: (WorkoutLog object, fb.Builder fbb) {
+      objectToFB: (WorkoutLog object, obx_int.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
         fbb.startTable(6);
         fbb.addInt64(0, object.id);
@@ -1023,27 +1005,26 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final idParam = const fb.Int64Reader().vTableGet(
+        final idParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           4,
           0,
         );
-        final nameParam = const fb.StringReader(
-          asciiOptimization: true,
-        ).vTableGet(buffer, rootOffset, 6, '');
-        final colorAsIntParam = const fb.Int64Reader().vTableGet(
+        final nameParam = const obx_int.StringReader(asciiOptimization: true)
+            .vTableGet(buffer, rootOffset, 6, '');
+        final colorAsIntParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           12,
           0,
         );
         final dateParam = DateTime.fromMillisecondsSinceEpoch(
-          const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0),
+          const obx_int.Int64Reader().vTableGet(buffer, rootOffset, 8, 0),
         );
-        final durationInSecondsParam = const fb.Int64Reader().vTableGet(
+        final durationInSecondsParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           10,
@@ -1087,7 +1068,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
       setId: (WorkoutTemplate object, int id) {
         object.id = id;
       },
-      objectToFB: (WorkoutTemplate object, fb.Builder fbb) {
+      objectToFB: (WorkoutTemplate object, obx_int.Builder fbb) {
         final nameOffset = fbb.writeString(object.name);
         fbb.startTable(4);
         fbb.addInt64(0, object.id);
@@ -1097,21 +1078,23 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object.id;
       },
       objectFromFB: (obx.Store store, ByteData fbData) {
-        final buffer = fb.BufferContext(fbData);
+        final buffer = obx_int.BufferContext(fbData);
         final rootOffset = buffer.derefObject(0);
-        final idParam = const fb.Int64Reader().vTableGet(
+        final idParam = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
           4,
           0,
         );
-        final nameParam = const fb.StringReader(
-          asciiOptimization: true,
-        ).vTableGet(buffer, rootOffset, 6, '');
-        final object = WorkoutTemplate(
-          id: idParam,
-          name: nameParam,
-        )..dbColor = const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0);
+        final nameParam = const obx_int.StringReader(asciiOptimization: true)
+            .vTableGet(buffer, rootOffset, 6, '');
+        final object = WorkoutTemplate(id: idParam, name: nameParam)
+          ..dbColor = const obx_int.Int64Reader().vTableGet(
+            buffer,
+            rootOffset,
+            8,
+            0,
+          );
         obx_int.InternalToManyAccess.setRelInfo<WorkoutTemplate>(
           object.exercises,
           store,
