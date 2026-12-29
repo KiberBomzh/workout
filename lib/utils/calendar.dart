@@ -64,28 +64,28 @@ class Calendar extends StatelessWidget {
 
       return Padding(
         padding: const .all(2.5),
-        child: AspectRatio(
-          aspectRatio: 3 / 4,
-          child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              border: (date == DateTime(year, month, day))
-                ? Border.fromBorderSide(BorderSide(
-                  width: 1.5,
-                  color: colorScheme.primary,
-                ))
-                : null,
-              color: background,
-            ),
-            child: InkWell(
-              borderRadius: radius,
-              onTap: (onTap == null)
-                ? null
-                : () => onTap?.call(date),
-              onLongPress: (onLongTap == null)
-                ? null
-                : () => onLongTap?.call(date),
-              child: Column(
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.fromBorderSide(BorderSide(
+              width: 1.5,
+              color: (date == DateTime(year, month, day))
+                ? colorScheme.primary
+                : colorScheme.surfaceContainer,
+            )),
+            color: background,
+          ),
+          child: InkWell(
+            borderRadius: radius,
+            onTap: (onTap == null)
+              ? null
+              : () => onTap?.call(date),
+            onLongPress: (onLongTap == null)
+              ? null
+              : () => onLongTap?.call(date),
+            child: Padding(
+              padding: const .all(5),
+              child:Column(
                 mainAxisAlignment: .center,
                 children: [
                   const SizedBox(height: 15),
