@@ -83,7 +83,7 @@ class _ColorPickerDialogState extends State<ColorPickerDialog> {
             child: InkWell(
               customBorder: CircleBorder(),
               onTap: () => setState(() => _currentColor = color),
-              child: (_currentColor == color)
+              child: (_currentColor?.toARGB32() == color.toARGB32())
                 ? const Icon(Icons.done)
                 : null,
             ),
