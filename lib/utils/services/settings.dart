@@ -19,6 +19,12 @@ class AppearanceSettingsProvider extends ChangeNotifier {
     _onChange();
   }
 
+  double get calendarDayRadius => _settings.calendarDayRadius;
+  set calendarDayRadius(double value) {
+    _settings.calendarDayRadius = value;
+    _onChange();
+  }
+
 
   AppearanceSettingsProvider._create();
   static Future<AppearanceSettingsProvider> create() async {

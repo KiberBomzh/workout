@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import 'package:workout/utils/services/settings.dart';
 
 
 class Calendar extends StatelessWidget {
@@ -55,54 +58,6 @@ class Calendar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget buildDay(DateTime date) {
-      final colorScheme = Theme.of(context).colorScheme;
-      final radius = BorderRadius.circular(15);
-      final background = (date.month != month)
-        ? colorScheme.surfaceContainerLow
-        : colorScheme.surfaceContainerHigh;
-
-      return Padding(
-        padding: const .all(2.5),
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            border: Border.fromBorderSide(BorderSide(
-              width: 1.5,
-              color: (date == DateTime(year, month, day))
-                ? colorScheme.primary
-                : colorScheme.surfaceContainer,
-            )),
-            color: background,
-          ),
-          child: InkWell(
-            borderRadius: radius,
-            onTap: (onTap == null)
-              ? null
-              : () => onTap?.call(date),
-            onLongPress: (onLongTap == null)
-              ? null
-              : () => onLongTap?.call(date),
-            child: Padding(
-              padding: const .all(5),
-              child:Column(
-                mainAxisAlignment: .center,
-                children: [
-                  const SizedBox(height: 15),
-
-                  Text(date.day.toString()),
-                  SizedBox(  
-                    height: 15,
-                    child: dayChild?.call(date, background),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
     final daysInMonth = _getDaysInMonth(year, month);
     final firstDay = DateTime(year, month, 1);
     final lastDay = DateTime(year, month, daysInMonth);
@@ -115,6 +70,8 @@ class Calendar extends StatelessWidget {
 
     final daysTotal = daysBefore + daysInMonth + daysAfter;
     final weeks = daysTotal ~/ DateTime.daysPerWeek;
+
+    final currentDate = DateTime(year, month, day);
 
 
     return Material(
@@ -140,13 +97,25 @@ class Calendar extends StatelessWidget {
             children = [
               ...List.generate(daysBefore, (index) {
                 final day = daysInPrevMonth - (daysBefore - (index + 1));
-                return buildDay(monthBefore.copyWith(day: day));
+                return CalendarDay(
+                  date: monthBefore.copyWith(day: day),
+                  currentDate: currentDate,
+                  onTap: onTap,
+                  onLongTap: onLongTap,
+                  child: dayChild,
+                );
               }),
 
               ...List.generate(DateTime.daysPerWeek - daysBefore, (index) {
                 final day = index + 1;
-                // ignore: unnecessary_this
-                return buildDay(DateTime(this.year, this.month, day));
+                return CalendarDay(
+                  // ignore: unnecessary_this
+                  date: DateTime(this.year, this.month, day),
+                  currentDate: currentDate,
+                  onTap: onTap,
+                  onLongTap: onLongTap,
+                  child: dayChild,
+                );
               }),
             ];
 
@@ -154,26 +123,111 @@ class Calendar extends StatelessWidget {
             children = [
               ...List.generate(DateTime.daysPerWeek - daysAfter, (index) {
                 final day = daysInMonth - ( (DateTime.daysPerWeek - daysAfter) - (index + 1) );
-                // ignore: unnecessary_this
-                return buildDay(DateTime(this.year, this.month, day));
+                return CalendarDay(
+                  // ignore: unnecessary_this
+                  date: DateTime(this.year, this.month, day),
+                  currentDate: currentDate,
+                  onTap: onTap,
+                  onLongTap: onLongTap,
+                  child: dayChild,
+                );
               }),
 
               ...List.generate(daysAfter, (index) {
                 final day = index + 1;
-                return buildDay(monthAfter.copyWith(day: day));
+                return CalendarDay(
+                  date: monthAfter.copyWith(day: day),
+                  currentDate: currentDate,
+                  onTap: onTap,
+                  onLongTap: onLongTap,
+                  child: dayChild,
+                );
               }),
             ];
 
           } else {
             children = List.generate(DateTime.daysPerWeek, (dayIndex) {
               final day = (dayIndex + 1) + (DateTime.daysPerWeek * (weekIndex - 1)) - daysBefore;
-              // ignore: unnecessary_this
-              return buildDay(DateTime(this.year, this.month, day));
+              return CalendarDay(
+                // ignore: unnecessary_this
+                date: DateTime(this.year, this.month, day),
+                currentDate: currentDate,
+                onTap: onTap,
+                onLongTap: onLongTap,
+                child: dayChild,
+              );
             });
           }
 
           return TableRow(children: children);
         }),
+      ),
+    );
+  }
+}
+
+class CalendarDay extends StatelessWidget {
+  final DateTime date;
+  final DateTime currentDate;
+  final Function(DateTime)? onTap;
+  final Function(DateTime)? onLongTap;
+  final Widget Function(DateTime, Color)? child;
+
+  const CalendarDay({
+    super.key,
+    required this.date,
+    required this.currentDate,
+    this.onTap,
+    this.onLongTap,
+    this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<AppearanceSettingsProvider>();
+    final colorScheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(settings.calendarDayRadius);
+    final background = (date.month != currentDate.month)
+      ? colorScheme.surfaceContainerLow
+      : colorScheme.surfaceContainerHigh;
+
+    return Padding(
+      padding: const .all(2.5),
+      child: Ink(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          border: Border.fromBorderSide(BorderSide(
+            width: 1.5,
+            color: (date == currentDate)
+              ? colorScheme.primary
+              : colorScheme.surfaceContainer,
+          )),
+          color: background,
+        ),
+        child: InkWell(
+          borderRadius: radius,
+          onTap: (onTap == null)
+            ? null
+            : () => onTap?.call(date),
+          onLongPress: (onLongTap == null)
+            ? null
+            : () => onLongTap?.call(date),
+          child: Padding(
+            padding: const .all(5),
+            child:Column(
+              mainAxisAlignment: .center,
+              children: [
+                const SizedBox(height: 15),
+
+                Text(date.day.toString()),
+                SizedBox(  
+                  height: 15,
+                  child: child?.call(date, background),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -330,7 +330,7 @@
     },
     {
       "id": "12:5954874547455485193",
-      "lastPropertyId": "3:6835632172978616133",
+      "lastPropertyId": "4:4910857756208964569",
       "name": "AppearanceSettings",
       "properties": [
         {
@@ -348,6 +348,11 @@
           "id": "3:6835632172978616133",
           "name": "dbAccent",
           "type": 6
+        },
+        {
+          "id": "4:4910857756208964569",
+          "name": "calendarDayRadius",
+          "type": 8
         }
       ],
       "relations": []

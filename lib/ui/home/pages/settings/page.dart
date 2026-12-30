@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:workout/utils/color_picker.dart';
+import 'package:workout/utils/number_dialog.dart';
 import 'package:workout/utils/services/settings.dart';
 import './database.dart';
 
@@ -133,6 +134,29 @@ class AppearanceSettings extends StatelessWidget {
                 if (result == null) return;
 
                 settings.accent = result;
+              },
+            ),
+
+            ListTile(
+              title: Text("Day radius"),
+              subtitle: Text("Border radius for calendar day"),
+              trailing: Text(settings.calendarDayRadius.toString()),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () async {
+                final result = await NumberDialog.show(
+                  context: context,
+                  title: "Day radius",
+                  initialNumber: settings.calendarDayRadius,
+                  validator: (val) => doubleValidator(val, 0, 100),
+                  parser: double.tryParse,
+                );
+                if (result == null) return;
+                if (result is! double) return;
+
+                settings.calendarDayRadius = result;
               },
             ),
           ],

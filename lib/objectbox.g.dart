@@ -445,7 +445,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(12, 5954874547455485193),
     name: 'AppearanceSettings',
-    lastPropertyId: const obx_int.IdUid(3, 6835632172978616133),
+    lastPropertyId: const obx_int.IdUid(4, 4910857756208964569),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -464,6 +464,12 @@ final _entities = <obx_int.ModelEntity>[
         id: const obx_int.IdUid(3, 6835632172978616133),
         name: 'dbAccent',
         type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(4, 4910857756208964569),
+        name: 'calendarDayRadius',
+        type: 8,
         flags: 0,
       ),
     ],
@@ -1161,10 +1167,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (AppearanceSettings object, obx_int.Builder fbb) {
-        fbb.startTable(4);
+        fbb.startTable(5);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.dbTheme);
         fbb.addInt64(2, object.dbAccent);
+        fbb.addFloat64(3, object.calendarDayRadius);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1177,19 +1184,29 @@ obx_int.ModelDefinition getObjectBoxModel() {
           4,
           0,
         );
-        final object = AppearanceSettings(id: idParam)
-          ..dbTheme = const obx_int.Int64Reader().vTableGet(
-            buffer,
-            rootOffset,
-            6,
-            0,
-          )
-          ..dbAccent = const obx_int.Int64Reader().vTableGet(
-            buffer,
-            rootOffset,
-            8,
-            0,
-          );
+        final calendarDayRadiusParam = const obx_int.Float64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          10,
+          0,
+        );
+        final object =
+            AppearanceSettings(
+                id: idParam,
+                calendarDayRadius: calendarDayRadiusParam,
+              )
+              ..dbTheme = const obx_int.Int64Reader().vTableGet(
+                buffer,
+                rootOffset,
+                6,
+                0,
+              )
+              ..dbAccent = const obx_int.Int64Reader().vTableGet(
+                buffer,
+                rootOffset,
+                8,
+                0,
+              );
 
         return object;
       },
@@ -1510,5 +1527,10 @@ class AppearanceSettings_ {
   /// See [AppearanceSettings.dbAccent].
   static final dbAccent = obx.QueryIntegerProperty<AppearanceSettings>(
     _entities[8].properties[2],
+  );
+
+  /// See [AppearanceSettings.calendarDayRadius].
+  static final calendarDayRadius = obx.QueryDoubleProperty<AppearanceSettings>(
+    _entities[8].properties[3],
   );
 }

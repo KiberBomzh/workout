@@ -18,10 +18,13 @@ class AppearanceSettings {
   int get dbAccent => accent.toARGB32();
   set dbAccent(int value) => accent = Color(value);
 
+  double calendarDayRadius;
+
 
   AppearanceSettings({
     this.id = 0,
     this.theme = ThemeMode.system,
     this.accent = Colors.blue,
+    this.calendarDayRadius = 15,
   });
 }
