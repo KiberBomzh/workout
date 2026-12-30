@@ -445,7 +445,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(12, 5954874547455485193),
     name: 'AppearanceSettings',
-    lastPropertyId: const obx_int.IdUid(4, 4910857756208964569),
+    lastPropertyId: const obx_int.IdUid(5, 6405074378655449787),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -469,6 +469,12 @@ final _entities = <obx_int.ModelEntity>[
       obx_int.ModelProperty(
         id: const obx_int.IdUid(4, 4910857756208964569),
         name: 'calendarDayRadius',
+        type: 8,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(5, 6405074378655449787),
+        name: 'exerciseTreeLineWidth',
         type: 8,
         flags: 0,
       ),
@@ -1167,11 +1173,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (AppearanceSettings object, obx_int.Builder fbb) {
-        fbb.startTable(5);
+        fbb.startTable(6);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.dbTheme);
         fbb.addInt64(2, object.dbAccent);
         fbb.addFloat64(3, object.calendarDayRadius);
+        fbb.addFloat64(4, object.exerciseTreeLineWidth);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1190,10 +1197,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
           10,
           0,
         );
+        final exerciseTreeLineWidthParam = const obx_int.Float64Reader()
+            .vTableGet(buffer, rootOffset, 12, 0);
         final object =
             AppearanceSettings(
                 id: idParam,
                 calendarDayRadius: calendarDayRadiusParam,
+                exerciseTreeLineWidth: exerciseTreeLineWidthParam,
               )
               ..dbTheme = const obx_int.Int64Reader().vTableGet(
                 buffer,
@@ -1533,4 +1543,8 @@ class AppearanceSettings_ {
   static final calendarDayRadius = obx.QueryDoubleProperty<AppearanceSettings>(
     _entities[8].properties[3],
   );
+
+  /// See [AppearanceSettings.exerciseTreeLineWidth].
+  static final exerciseTreeLineWidth =
+      obx.QueryDoubleProperty<AppearanceSettings>(_entities[8].properties[4]);
 }

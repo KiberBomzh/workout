@@ -159,6 +159,29 @@ class AppearanceSettings extends StatelessWidget {
                 settings.calendarDayRadius = result;
               },
             ),
+
+            ListTile(
+              title: Text("Line width"),
+              subtitle: Text("Line width for exercise tree"),
+              trailing: Text(settings.exerciseTreeLineWidth.toString()),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () async {
+                final result = await NumberDialog.show(
+                  context: context,
+                  title: "Line width",
+                  initialNumber: settings.exerciseTreeLineWidth,
+                  validator: (val) => doubleValidator(val, 0, 5),
+                  parser: double.tryParse,
+                );
+                if (result == null) return;
+                if (result is! double) return;
+
+                settings.exerciseTreeLineWidth = result;
+              },
+            ),
           ],
         ),
       ],

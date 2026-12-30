@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:workout/objectbox.g.dart';
+import 'package:provider/provider.dart';
 
 import './constructor/screen.dart';
 import 'package:workout/data/exercise.dart';
 import 'package:workout/utils/services/store.dart';
+import 'package:workout/utils/services/settings.dart';
 import 'package:workout/utils/ask_before.dart';
 
 
@@ -82,9 +84,12 @@ class ExerciseItem extends StatefulWidget {
 }
 class _ExerciseItemState extends State<ExerciseItem> {
   late bool _expanded = widget.expanded;
+  late AppearanceSettingsProvider _appearanceSettings;
 
   @override
   Widget build(BuildContext context) {
+    _appearanceSettings = context.watch();
+
     return DragTarget<Exercise>(
       onWillAcceptWithDetails: (details) {
         final exercise = details.data;
@@ -254,7 +259,8 @@ class _ExerciseItemState extends State<ExerciseItem> {
           CustomPaint(
             painter: TreePainter(
               color: Theme.of(context).colorScheme.outline,
-              isLast: (i == (children.length - 1))
+              isLast: (i == (children.length - 1)),
+              lineWidth: _appearanceSettings.exerciseTreeLineWidth,
             ),
             child: Padding(
               key: ValueKey(children[i].id),

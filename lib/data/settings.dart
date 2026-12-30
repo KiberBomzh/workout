@@ -20,11 +20,14 @@ class AppearanceSettings {
 
   double calendarDayRadius;
 
+  double exerciseTreeLineWidth;
+
 
   AppearanceSettings({
     this.id = 0,
     this.theme = ThemeMode.system,
     this.accent = Colors.blue,
     this.calendarDayRadius = 15,
+    this.exerciseTreeLineWidth = 1,
   });
 }

@@ -25,6 +25,12 @@ class AppearanceSettingsProvider extends ChangeNotifier {
     _onChange();
   }
 
+  double get exerciseTreeLineWidth => _settings.exerciseTreeLineWidth;
+  set exerciseTreeLineWidth(double value) {
+    _settings.exerciseTreeLineWidth = value;
+    _onChange();
+  }
+
 
   AppearanceSettingsProvider._create();
   static Future<AppearanceSettingsProvider> create() async {

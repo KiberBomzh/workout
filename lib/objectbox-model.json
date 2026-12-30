@@ -330,7 +330,7 @@
     },
     {
       "id": "12:5954874547455485193",
-      "lastPropertyId": "4:4910857756208964569",
+      "lastPropertyId": "5:6405074378655449787",
       "name": "AppearanceSettings",
       "properties": [
         {
@@ -352,6 +352,11 @@
         {
           "id": "4:4910857756208964569",
           "name": "calendarDayRadius",
+          "type": 8
+        },
+        {
+          "id": "5:6405074378655449787",
+          "name": "exerciseTreeLineWidth",
           "type": 8
         }
       ],
