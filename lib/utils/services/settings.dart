@@ -62,3 +62,34 @@ class AppearanceSettingsProvider extends ChangeNotifier {
     await Boxes.appearanceSettings.putAsync(_settings);
   }
 }
+
+class BehaviorSettingsProvider extends ChangeNotifier {
+  late BehaviorSettings _settings ;
+
+  BehaviorSettingsProvider() {
+    _loadSettings();
+  }
+
+  void _loadSettings() {
+    _loadFromDb();
+    notifyListeners();
+  }
+  void _onChange() {
+    _saveToDb();
+    notifyListeners();
+  }
+
+  void _loadFromDb() {
+    final s = Boxes.behaviorSettings.get(1);
+    if (s == null) {
+      _settings = BehaviorSettings();
+      _saveToDb();
+      _settings = Boxes.behaviorSettings.get(1)!;
+    } else {
+      _settings = s;
+    }
+  }
+  void _saveToDb() {
+    Boxes.behaviorSettings.putAsync(_settings);
+  }
+}

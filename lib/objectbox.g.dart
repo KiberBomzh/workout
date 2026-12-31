@@ -482,6 +482,22 @@ final _entities = <obx_int.ModelEntity>[
     relations: <obx_int.ModelRelation>[],
     backlinks: <obx_int.ModelBacklink>[],
   ),
+  obx_int.ModelEntity(
+    id: const obx_int.IdUid(13, 6705071799078244348),
+    name: 'BehaviorSettings',
+    lastPropertyId: const obx_int.IdUid(1, 3815396001020995211),
+    flags: 0,
+    properties: <obx_int.ModelProperty>[
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(1, 3815396001020995211),
+        name: 'id',
+        type: 6,
+        flags: 1,
+      ),
+    ],
+    relations: <obx_int.ModelRelation>[],
+    backlinks: <obx_int.ModelBacklink>[],
+  ),
 ];
 
 /// Shortcut for [obx.Store.new] that passes [getObjectBoxModel] and for Flutter
@@ -523,7 +539,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
     // Typically, this is done with `dart run build_runner build`.
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
-    lastEntityId: const obx_int.IdUid(12, 5954874547455485193),
+    lastEntityId: const obx_int.IdUid(13, 6705071799078244348),
     lastIndexId: const obx_int.IdUid(14, 5614453253506014005),
     lastRelationId: const obx_int.IdUid(0, 0),
     lastSequenceId: const obx_int.IdUid(0, 0),
@@ -1221,6 +1237,34 @@ obx_int.ModelDefinition getObjectBoxModel() {
         return object;
       },
     ),
+    BehaviorSettings: obx_int.EntityDefinition<BehaviorSettings>(
+      model: _entities[9],
+      toOneRelations: (BehaviorSettings object) => [],
+      toManyRelations: (BehaviorSettings object) => {},
+      getId: (BehaviorSettings object) => object.id,
+      setId: (BehaviorSettings object, int id) {
+        object.id = id;
+      },
+      objectToFB: (BehaviorSettings object, obx_int.Builder fbb) {
+        fbb.startTable(2);
+        fbb.addInt64(0, object.id);
+        fbb.finish(fbb.endTable());
+        return object.id;
+      },
+      objectFromFB: (obx.Store store, ByteData fbData) {
+        final buffer = obx_int.BufferContext(fbData);
+        final rootOffset = buffer.derefObject(0);
+        final idParam = const obx_int.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          4,
+          0,
+        );
+        final object = BehaviorSettings(id: idParam);
+
+        return object;
+      },
+    ),
   };
 
   return obx_int.ModelDefinition(model, bindings);
@@ -1547,4 +1591,12 @@ class AppearanceSettings_ {
   /// See [AppearanceSettings.exerciseTreeLineWidth].
   static final exerciseTreeLineWidth =
       obx.QueryDoubleProperty<AppearanceSettings>(_entities[8].properties[4]);
+}
+
+/// [BehaviorSettings] entity fields to define ObjectBox queries.
+class BehaviorSettings_ {
+  /// See [BehaviorSettings.id].
+  static final id = obx.QueryIntegerProperty<BehaviorSettings>(
+    _entities[9].properties[0],
+  );
 }

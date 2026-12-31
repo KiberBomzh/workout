@@ -361,9 +361,23 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "13:6705071799078244348",
+      "lastPropertyId": "1:3815396001020995211",
+      "name": "BehaviorSettings",
+      "properties": [
+        {
+          "id": "1:3815396001020995211",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "12:5954874547455485193",
+  "lastEntityId": "13:6705071799078244348",
   "lastIndexId": "14:5614453253506014005",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",

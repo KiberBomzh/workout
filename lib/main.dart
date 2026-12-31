@@ -14,11 +14,13 @@ Future<void> main() async {
   ]);
   await initStore();
   final appearanceSettings = await AppearanceSettingsProvider.create();
+  final behaviorSettings = BehaviorSettingsProvider();
 
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => appearanceSettings),
+        ChangeNotifierProvider(create: (_) => behaviorSettings),
       ],
       child: const MainApp(),
     ),

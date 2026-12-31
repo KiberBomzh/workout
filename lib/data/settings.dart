@@ -31,3 +31,14 @@ class AppearanceSettings {
     this.exerciseTreeLineWidth = 1,
   });
 }
+
+@Entity()
+class BehaviorSettings {
+  @Id()
+  int id;
+
+
+  BehaviorSettings({
+    this.id = 0,
+  });
+}

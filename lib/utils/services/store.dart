@@ -43,6 +43,7 @@ class Boxes {
   static late final Box<SetTemplate> setTemplates;
 
   static late final Box<AppearanceSettings> appearanceSettings;
+  static late final Box<BehaviorSettings> behaviorSettings;
 
 
   static void init(Store store) {
@@ -58,5 +59,6 @@ class Boxes {
     setTemplates = store.box();
 
     appearanceSettings = store.box();
+    behaviorSettings = store.box();
   }
 }
