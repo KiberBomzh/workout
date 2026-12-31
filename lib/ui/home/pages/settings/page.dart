@@ -33,6 +33,7 @@ class SettingsPage extends StatelessWidget {
                   padding: const .symmetric(horizontal: 5),
                   children: [
                     const AppearanceSettings(),
+                    const BehaviorSettings(),
 
                     Container(
                       margin: const .only(top: 20),
@@ -181,6 +182,47 @@ class AppearanceSettings extends StatelessWidget {
 
                 settings.exerciseTreeLineWidth = result;
               },
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class BehaviorSettings extends StatelessWidget {
+  const BehaviorSettings({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<BehaviorSettingsProvider>();
+
+    return Column(
+      children: [
+        Container(
+          margin: const .only(top: 20),
+          padding: const .all(15),
+          width: double.infinity,
+          child: Text("Behavior", style: Theme.of(context).textTheme.titleMedium),
+        ),
+
+        Column(
+          spacing: 10,
+          children: [
+            ListTile(
+              title: Text("Show old sets as unfinished"),
+              subtitle: Text("Show sets from workouts before as unfinished in current workout"),
+              trailing: Switch(
+                value: settings.showOldSetsAsUnfinished,
+                onChanged: (v) => settings.showOldSetsAsUnfinished = v,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () {},
             ),
           ],
         ),

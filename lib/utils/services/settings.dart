@@ -66,6 +66,13 @@ class AppearanceSettingsProvider extends ChangeNotifier {
 class BehaviorSettingsProvider extends ChangeNotifier {
   late BehaviorSettings _settings ;
 
+  bool get showOldSetsAsUnfinished => _settings.showOldSetsAsUnfinished;
+  set showOldSetsAsUnfinished(bool value) {
+    _settings.showOldSetsAsUnfinished = value;
+    _onChange();
+  }
+
+
   BehaviorSettingsProvider() {
     _loadSettings();
   }
@@ -90,6 +97,6 @@ class BehaviorSettingsProvider extends ChangeNotifier {
     }
   }
   void _saveToDb() {
-    Boxes.behaviorSettings.putAsync(_settings);
+    Boxes.behaviorSettings.put(_settings);
   }
 }

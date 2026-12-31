@@ -485,7 +485,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(13, 6705071799078244348),
     name: 'BehaviorSettings',
-    lastPropertyId: const obx_int.IdUid(1, 3815396001020995211),
+    lastPropertyId: const obx_int.IdUid(2, 5679254873636173352),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -493,6 +493,12 @@ final _entities = <obx_int.ModelEntity>[
         name: 'id',
         type: 6,
         flags: 1,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(2, 5679254873636173352),
+        name: 'showOldSetsAsUnfinished',
+        type: 1,
+        flags: 0,
       ),
     ],
     relations: <obx_int.ModelRelation>[],
@@ -1246,8 +1252,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (BehaviorSettings object, obx_int.Builder fbb) {
-        fbb.startTable(2);
+        fbb.startTable(3);
         fbb.addInt64(0, object.id);
+        fbb.addBool(1, object.showOldSetsAsUnfinished);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1260,7 +1267,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
           4,
           0,
         );
-        final object = BehaviorSettings(id: idParam);
+        final showOldSetsAsUnfinishedParam = const obx_int.BoolReader()
+            .vTableGet(buffer, rootOffset, 6, false);
+        final object = BehaviorSettings(
+          id: idParam,
+          showOldSetsAsUnfinished: showOldSetsAsUnfinishedParam,
+        );
 
         return object;
       },
@@ -1599,4 +1611,8 @@ class BehaviorSettings_ {
   static final id = obx.QueryIntegerProperty<BehaviorSettings>(
     _entities[9].properties[0],
   );
+
+  /// See [BehaviorSettings.showOldSetsAsUnfinished].
+  static final showOldSetsAsUnfinished =
+      obx.QueryBooleanProperty<BehaviorSettings>(_entities[9].properties[1]);
 }

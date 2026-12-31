@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:workout/objectbox.g.dart';
 import 'package:flutter_ringtone_player_plus/flutter_ringtone_player_plus.dart';
+import 'package:provider/provider.dart';
 
 import 'package:workout/data/workout.dart';
 import 'package:workout/data/exercise.dart';
@@ -11,6 +12,7 @@ import 'package:workout/data/set.dart';
 import 'package:workout/ui/exercises/screen.dart';
 import 'package:workout/utils/ask_before.dart';
 import 'package:workout/utils/services/store.dart';
+import 'package:workout/utils/services/settings.dart';
 import 'package:workout/utils/time.dart';
 
 import './screen.dart';
@@ -186,6 +188,9 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
       _unfinishedSets.addAll(_currentExercise!.sets);
       return;
     }
+
+    final settings = context.read<BehaviorSettingsProvider>();
+    if (!settings.showOldSetsAsUnfinished) return;
 
     if (_currentExercise!.exercise == null) return;
     final List<Measure> currentMeasures = _currentExercise!.measures.map((i) => Measure.values[i]).toList();

@@ -37,8 +37,11 @@ class BehaviorSettings {
   @Id()
   int id;
 
+  bool showOldSetsAsUnfinished;
+
 
   BehaviorSettings({
     this.id = 0,
+    this.showOldSetsAsUnfinished = true,
   });
 }

@@ -364,7 +364,7 @@
     },
     {
       "id": "13:6705071799078244348",
-      "lastPropertyId": "1:3815396001020995211",
+      "lastPropertyId": "2:5679254873636173352",
       "name": "BehaviorSettings",
       "properties": [
         {
@@ -372,6 +372,11 @@
           "name": "id",
           "type": 6,
           "flags": 1
+        },
+        {
+          "id": "2:5679254873636173352",
+          "name": "showOldSetsAsUnfinished",
+          "type": 1
         }
       ],
       "relations": []
