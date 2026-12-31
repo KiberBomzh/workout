@@ -115,6 +115,7 @@ class AppearanceSettings extends StatelessWidget {
 
             ListTile(
               title: Text("Accent"),
+              subtitle: Text("Accent color for the app"),
               shape: RoundedRectangleBorder(
                 borderRadius: .circular(8),
               ),
