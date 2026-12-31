@@ -228,7 +228,7 @@ class BehaviorSettings extends StatelessWidget {
 
             ListTile(
               title: Text("Default rest"),
-              subtitle: Text("Default rest after finished set"),
+              subtitle: Text("Default rest after finished set, in seconds"),
               trailing: Text(settings.defaultRest.inSeconds.toString()),
               shape: RoundedRectangleBorder(
                 borderRadius: .circular(8),
@@ -246,6 +246,29 @@ class BehaviorSettings extends StatelessWidget {
                 if (result is! int) return;
 
                 settings.defaultRest = Duration(seconds: result);
+              },
+            ),
+
+            ListTile(
+              title: Text("Button's tick"),
+              subtitle: Text("Tick for + and - buttons, in milliseconds"),
+              trailing: Text(settings.textFieldButtonTickDuration.inMilliseconds.toString()),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () async {
+                final result = await NumberDialog.show(
+                  context: context,
+                  title: "Button's tick",
+                  initialNumber: settings.textFieldButtonTickDuration.inMilliseconds,
+                  validator: (val) => intValidator(val, 0, null),
+                  parser: int.tryParse,
+                );
+                if (result == null) return;
+                if (result is! int) return;
+
+                settings.textFieldButtonTickDuration = Duration(milliseconds: result);
               },
             ),
           ],

@@ -364,7 +364,7 @@
     },
     {
       "id": "13:6705071799078244348",
-      "lastPropertyId": "3:1996331903348436593",
+      "lastPropertyId": "4:6706748152698402787",
       "name": "BehaviorSettings",
       "properties": [
         {
@@ -381,6 +381,11 @@
         {
           "id": "3:1996331903348436593",
           "name": "dbDefaultRest",
+          "type": 6
+        },
+        {
+          "id": "4:6706748152698402787",
+          "name": "dbTextFieldButtonTickDuration",
           "type": 6
         }
       ],

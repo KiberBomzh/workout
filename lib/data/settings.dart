@@ -44,10 +44,16 @@ class BehaviorSettings {
   int get dbDefaultRest => defaultRest.inSeconds;
   set dbDefaultRest(int seconds) => defaultRest = Duration(seconds: seconds);
 
+  @Transient()
+  Duration textFieldButtonTickDuration;
+  int get dbTextFieldButtonTickDuration => textFieldButtonTickDuration.inMilliseconds;
+  set dbTextFieldButtonTickDuration(int milliseconds) => textFieldButtonTickDuration = Duration(milliseconds: milliseconds);
+
 
   BehaviorSettings({
     this.id = 0,
     this.showOldSetsAsUnfinished = true,
     this.defaultRest = const Duration(minutes: 2),
+    this.textFieldButtonTickDuration = const Duration(milliseconds: 150),
   });
 }

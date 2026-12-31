@@ -78,6 +78,12 @@ class BehaviorSettingsProvider extends ChangeNotifier {
     _onChange();
   }
 
+  Duration get textFieldButtonTickDuration => _settings.textFieldButtonTickDuration;
+  set textFieldButtonTickDuration(Duration value) {
+    _settings.textFieldButtonTickDuration = value;
+    _onChange();
+  }
+
 
   BehaviorSettingsProvider() {
     _loadSettings();

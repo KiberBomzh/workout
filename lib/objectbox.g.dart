@@ -485,7 +485,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(13, 6705071799078244348),
     name: 'BehaviorSettings',
-    lastPropertyId: const obx_int.IdUid(3, 1996331903348436593),
+    lastPropertyId: const obx_int.IdUid(4, 6706748152698402787),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -503,6 +503,12 @@ final _entities = <obx_int.ModelEntity>[
       obx_int.ModelProperty(
         id: const obx_int.IdUid(3, 1996331903348436593),
         name: 'dbDefaultRest',
+        type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(4, 6706748152698402787),
+        name: 'dbTextFieldButtonTickDuration',
         type: 6,
         flags: 0,
       ),
@@ -1258,10 +1264,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (BehaviorSettings object, obx_int.Builder fbb) {
-        fbb.startTable(4);
+        fbb.startTable(5);
         fbb.addInt64(0, object.id);
         fbb.addBool(1, object.showOldSetsAsUnfinished);
         fbb.addInt64(2, object.dbDefaultRest);
+        fbb.addInt64(3, object.dbTextFieldButtonTickDuration);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1286,7 +1293,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
                 rootOffset,
                 8,
                 0,
-              );
+              )
+              ..dbTextFieldButtonTickDuration = const obx_int.Int64Reader()
+                  .vTableGet(buffer, rootOffset, 10, 0);
 
         return object;
       },
@@ -1634,4 +1643,8 @@ class BehaviorSettings_ {
   static final dbDefaultRest = obx.QueryIntegerProperty<BehaviorSettings>(
     _entities[9].properties[2],
   );
+
+  /// See [BehaviorSettings.dbTextFieldButtonTickDuration].
+  static final dbTextFieldButtonTickDuration =
+      obx.QueryIntegerProperty<BehaviorSettings>(_entities[9].properties[3]);
 }

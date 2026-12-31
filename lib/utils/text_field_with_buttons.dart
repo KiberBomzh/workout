@@ -1,6 +1,10 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:provider/provider.dart';
+
+import 'package:workout/utils/services/settings.dart';
+
 
 class TextFieldWithButtons extends StatefulWidget {
   final TextEditingController controller;
@@ -22,6 +26,8 @@ class TextFieldWithButtons extends StatefulWidget {
   State<TextFieldWithButtons> createState() => _TextFieldWithButtonsState();
 }
 class _TextFieldWithButtonsState extends State<TextFieldWithButtons> {
+  late BehaviorSettingsProvider _behaviorSettings;
+
   String? _errorText;
   Timer? _timer;
 
@@ -67,6 +73,8 @@ class _TextFieldWithButtonsState extends State<TextFieldWithButtons> {
 
   @override
   Widget build(BuildContext context) {
+    _behaviorSettings = context.watch();
+
     return Material(
       color: Theme.of(context).colorScheme.surfaceContainer,
       borderRadius: .circular(6),
@@ -108,7 +116,7 @@ class _TextFieldWithButtonsState extends State<TextFieldWithButtons> {
   }) => InkWell(
     onTap: onTap,
     onLongPress: () =>
-      _timer = Timer.periodic(Duration(milliseconds: 150), (_) => onTap()),
+      _timer = Timer.periodic(_behaviorSettings.textFieldButtonTickDuration, (_) => onTap()),
     onLongPressUp: () => _timer?.cancel(),
     borderRadius: .circular(50),
     child: SizedBox.square(
