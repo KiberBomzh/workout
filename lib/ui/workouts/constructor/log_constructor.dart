@@ -15,7 +15,6 @@ import 'package:workout/utils/services/store.dart';
 import 'package:workout/utils/services/settings.dart';
 import 'package:workout/utils/time.dart';
 
-import './screen.dart';
 import './bottom_bar.dart';
 import './exercise.dart';
 import './exercise_constructor.dart';
@@ -45,6 +44,8 @@ class WorkoutLogConstructor extends StatefulWidget {
 }
 
 class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
+  late BehaviorSettingsProvider _behaviorSettings;
+
   final List<ExerciseTemplate> _unfinishedExercises = [];
   final List<ExerciseLog> _finishedExercises = [];
   ExerciseTemplate? _currentExercise;
@@ -62,7 +63,7 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
   late final RingtonePlayer _ringtonePlayer;
   Timer? _restTimer;
   DateTime? _restStart;
-  late Duration _currentRest = defaultRest;
+  Duration? _currentRest;
   String _restTimeDisplay = _defaultRestDisplayTime;
 
   bool get _isThereCurrentExercise => _currentExercise != null;
@@ -95,7 +96,7 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
           if (_restStart != null) {
             final now = DateTime.now();
             final difference = now.difference(_restStart!);
-            final residue = _currentRest - difference;
+            final residue = _currentRest! - difference;
             _restTimeDisplay = _getResidueStr(residue);
           }
         }); // update ui for stopwatch
@@ -189,8 +190,7 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
       return;
     }
 
-    final settings = context.read<BehaviorSettingsProvider>();
-    if (!settings.showOldSetsAsUnfinished) return;
+    if (!_behaviorSettings.showOldSetsAsUnfinished) return;
 
     if (_currentExercise!.exercise == null) return;
     final List<Measure> currentMeasures = _currentExercise!.measures.map((i) => Measure.values[i]).toList();
@@ -265,7 +265,7 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     _restTimer?.cancel();
     _restStart = DateTime.now();
     _currentRest = rest;
-    _restTimeDisplay = _getResidueStr(_currentRest);
+    _restTimeDisplay = _getResidueStr(_currentRest!);
     _restTimer = Timer(rest, () {
       _restStart = null;
       _restTimeDisplay = _defaultRestDisplayTime;
@@ -341,7 +341,7 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
     context: context,
     isScrollControlled: true,
     builder: (context) => TimerWidget(
-      total: _currentRest,
+      total: _currentRest!,
       start: _restStart!,
     ),
   );
@@ -357,6 +357,8 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
 
   @override
   Widget build(BuildContext context) {
+    _behaviorSettings = context.watch();
+    _currentRest ??= _behaviorSettings.defaultRest;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Column(

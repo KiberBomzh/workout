@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import './screen.dart';
+import 'package:provider/provider.dart';
+
 import 'package:workout/data/exercise.dart';
 import 'package:workout/utils/text_field_with_buttons.dart';
 import 'package:workout/utils/validators.dart';
+import 'package:workout/utils/services/settings.dart';
 
 
 class ExerciseTemplateConstructor extends StatefulWidget {
@@ -27,23 +29,19 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
   bool _distance = false;
   bool _duration = false;
 
-  late final TextEditingController _restController;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _restController = TextEditingController(text: defaultRest.inSeconds.toString());
-  }
+  TextEditingController? _restController;
 
   @override
   void dispose() {
-    _restController.dispose();
+    _restController?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final settings = context.watch<BehaviorSettingsProvider>();
+    _restController ??= TextEditingController(text: settings.defaultRest.inSeconds.toString());
+
     return Container(
       height: MediaQuery.of(context).size.height * 0.5,
       width: double.infinity,
@@ -91,7 +89,7 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
 
           _buildContainer(
             child: TextFieldWithButtons(
-              controller: _restController,
+              controller: _restController!,
               label: "Rest",
               validator: validateInt,
               parser: int.tryParse,
@@ -109,7 +107,7 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
               ),
               ElevatedButton(
                 onPressed: () {
-                  final r = int.tryParse(_restController.text);
+                  final r = int.tryParse(_restController!.text);
                   if (r == null) return;
                   final rest = Duration(seconds: r);
 

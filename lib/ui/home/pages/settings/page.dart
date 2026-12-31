@@ -225,6 +225,29 @@ class BehaviorSettings extends StatelessWidget {
               tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
               onTap: () {},
             ),
+
+            ListTile(
+              title: Text("Default rest"),
+              subtitle: Text("Default rest after finished set"),
+              trailing: Text(settings.defaultRest.inSeconds.toString()),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () async {
+                final result = await NumberDialog.show(
+                  context: context,
+                  title: "Default rest",
+                  initialNumber: settings.defaultRest.inSeconds,
+                  validator: (val) => intValidator(val, 0, null),
+                  parser: int.tryParse,
+                );
+                if (result == null) return;
+                if (result is! int) return;
+
+                settings.defaultRest = Duration(seconds: result);
+              },
+            ),
           ],
         ),
       ],

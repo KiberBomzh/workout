@@ -485,7 +485,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(13, 6705071799078244348),
     name: 'BehaviorSettings',
-    lastPropertyId: const obx_int.IdUid(2, 5679254873636173352),
+    lastPropertyId: const obx_int.IdUid(3, 1996331903348436593),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -498,6 +498,12 @@ final _entities = <obx_int.ModelEntity>[
         id: const obx_int.IdUid(2, 5679254873636173352),
         name: 'showOldSetsAsUnfinished',
         type: 1,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(3, 1996331903348436593),
+        name: 'dbDefaultRest',
+        type: 6,
         flags: 0,
       ),
     ],
@@ -1252,9 +1258,10 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (BehaviorSettings object, obx_int.Builder fbb) {
-        fbb.startTable(3);
+        fbb.startTable(4);
         fbb.addInt64(0, object.id);
         fbb.addBool(1, object.showOldSetsAsUnfinished);
+        fbb.addInt64(2, object.dbDefaultRest);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1269,10 +1276,17 @@ obx_int.ModelDefinition getObjectBoxModel() {
         );
         final showOldSetsAsUnfinishedParam = const obx_int.BoolReader()
             .vTableGet(buffer, rootOffset, 6, false);
-        final object = BehaviorSettings(
-          id: idParam,
-          showOldSetsAsUnfinished: showOldSetsAsUnfinishedParam,
-        );
+        final object =
+            BehaviorSettings(
+                id: idParam,
+                showOldSetsAsUnfinished: showOldSetsAsUnfinishedParam,
+              )
+              ..dbDefaultRest = const obx_int.Int64Reader().vTableGet(
+                buffer,
+                rootOffset,
+                8,
+                0,
+              );
 
         return object;
       },
@@ -1615,4 +1629,9 @@ class BehaviorSettings_ {
   /// See [BehaviorSettings.showOldSetsAsUnfinished].
   static final showOldSetsAsUnfinished =
       obx.QueryBooleanProperty<BehaviorSettings>(_entities[9].properties[1]);
+
+  /// See [BehaviorSettings.dbDefaultRest].
+  static final dbDefaultRest = obx.QueryIntegerProperty<BehaviorSettings>(
+    _entities[9].properties[2],
+  );
 }

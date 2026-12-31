@@ -10,8 +10,6 @@ import './log_viewer.dart';
 import './template_constructor.dart';
 
 
-const Duration defaultRest = Duration(minutes: 2);
-
 enum WorkoutConstructorMode {
   logConstructor,
   logViewer,

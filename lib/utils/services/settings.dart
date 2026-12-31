@@ -72,6 +72,12 @@ class BehaviorSettingsProvider extends ChangeNotifier {
     _onChange();
   }
 
+  Duration get defaultRest => _settings.defaultRest;
+  set defaultRest(Duration value) {
+    _settings.defaultRest = value;
+    _onChange();
+  }
+
 
   BehaviorSettingsProvider() {
     _loadSettings();

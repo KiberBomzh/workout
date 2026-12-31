@@ -65,6 +65,7 @@ class _NumberDialogState extends State<NumberDialog> {
           ? (value) => setState(() => _error = widget.validator!.call(value))
           : null,
         onSubmitted: (value) {
+          if (_error != null) return;
           Navigator.pop(context, widget.parser?.call(_controller.text));
         },
       ),
@@ -74,7 +75,9 @@ class _NumberDialogState extends State<NumberDialog> {
           child: Text("Cancel"),
         ),
         ElevatedButton(
-          onPressed: () => Navigator.pop(context, widget.parser?.call(_controller.text)),
+          onPressed: (_error == null)
+            ? () => Navigator.pop(context, widget.parser?.call(_controller.text))
+            : null,
           child: Text("Done"),
         ),
       ],
@@ -82,11 +85,19 @@ class _NumberDialogState extends State<NumberDialog> {
   }
 }
 
-String? doubleValidator(String value, double min, double max) {
+String? doubleValidator(String value, double? min, double?max) {
   final v = double.tryParse(value);
   if (v == null) return "Value must be a number!";
 
-  if (v < min) return "Value must be greater than $min!";
-  if (v > max) return "Value must be smaller than $max!";
+  if (min != null && v < min) return "Value must be greater than $min!";
+  if (max != null && v > max) return "Value must be smaller than $max!";
+  return null;
+}
+String? intValidator(String value, int? min, int? max) {
+  final v = int.tryParse(value);
+  if (v == null) return "Value must be an integer!";
+
+  if (min != null && v < min) return "Value must be greater than $min!";
+  if (max != null && v > max) return "Value must be smaller than $max!";
   return null;
 }

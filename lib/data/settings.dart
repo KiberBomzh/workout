@@ -39,9 +39,15 @@ class BehaviorSettings {
 
   bool showOldSetsAsUnfinished;
 
+  @Transient()
+  Duration defaultRest;
+  int get dbDefaultRest => defaultRest.inSeconds;
+  set dbDefaultRest(int seconds) => defaultRest = Duration(seconds: seconds);
+
 
   BehaviorSettings({
     this.id = 0,
     this.showOldSetsAsUnfinished = true,
+    this.defaultRest = const Duration(minutes: 2),
   });
 }

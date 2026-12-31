@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import './screen.dart';
+import 'package:provider/provider.dart';
+
 import 'package:workout/data/set.dart';
 import 'package:workout/data/exercise.dart';
 import 'package:workout/utils/text_field_with_buttons.dart';
 import 'package:workout/utils/validators.dart';
+import 'package:workout/utils/services/settings.dart';
 
 
 class SetConstructor extends StatefulWidget {
@@ -27,7 +29,7 @@ class _SetConstructorState extends State<SetConstructor> {
   late final TextEditingController? _weightController;
   late final TextEditingController? _distanceController;
   late final TextEditingController? _durationController;
-  late final TextEditingController _restController;
+  TextEditingController? _restController;
 
   Effort? _effort;
 
@@ -58,11 +60,6 @@ class _SetConstructorState extends State<SetConstructor> {
       _durationController = null;
     }
 
-    _restController = TextEditingController(text:
-      widget.setTemplate?.rest?.inSeconds.toString() ??
-      widget.exerciseRest?.inSeconds.toString() ??
-      defaultRest.inSeconds.toString()
-    );
     _effort = widget.setTemplate?.effort;
   }
 
@@ -73,7 +70,7 @@ class _SetConstructorState extends State<SetConstructor> {
     _distanceController?.dispose();
     _durationController?.dispose();
 
-    _restController.dispose();
+    _restController?.dispose();
     super.dispose();
   }
 
@@ -85,6 +82,13 @@ class _SetConstructorState extends State<SetConstructor> {
 
   @override
   Widget build(BuildContext context) {
+    final settings = context.watch<BehaviorSettingsProvider>();
+    _restController ??= TextEditingController(text:
+      widget.setTemplate?.rest?.inSeconds.toString() ??
+      widget.exerciseRest?.inSeconds.toString() ??
+      settings.defaultRest.inSeconds.toString()
+    );
+
     return Container(
       width: double.infinity,
       height: MediaQuery.of(context).size.height * 0.7,
@@ -139,7 +143,7 @@ class _SetConstructorState extends State<SetConstructor> {
             ),
 
           TextFieldWithButtons(
-            controller: _restController,
+            controller: _restController!,
             label: "Rest",
             validator: validateInt,
             parser: int.tryParse,
@@ -233,7 +237,7 @@ class _SetConstructorState extends State<SetConstructor> {
                       duration = null;
                     }
 
-                    final r = int.tryParse(_restController.text);
+                    final r = int.tryParse(_restController!.text);
                     if (r == null) {
                       return;
                     }
