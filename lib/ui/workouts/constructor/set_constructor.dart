@@ -112,7 +112,7 @@ class _SetConstructorState extends State<SetConstructor> {
               label: "Reps",
               validator: (v) => validateInt(v, min: 1),
               parser: int.tryParse,
-              step: 1,
+              step: settings.repsStep,
             ),
 
           if (_weightController != null)
@@ -121,7 +121,7 @@ class _SetConstructorState extends State<SetConstructor> {
               label: "Weight",
               validator: (v) => validateDouble(v, min: 0.001),
               parser: double.tryParse,
-              step: 0.5,
+              step: settings.weightStep,
             ),
 
           if (_distanceController != null)
@@ -130,7 +130,7 @@ class _SetConstructorState extends State<SetConstructor> {
               label: "Distance",
               validator: (v) => validateDouble(v, min: 0.001),
               parser: double.tryParse,
-              step: 1.0,
+              step: settings.distanceStep,
             ),
 
           if (_durationController != null)
@@ -139,7 +139,7 @@ class _SetConstructorState extends State<SetConstructor> {
               label: "Duration",
               validator: (v) => validateInt(v, min: 1),
               parser: int.tryParse,
-              step: 3,
+              step: settings.durationStep,
             ),
 
           TextFieldWithButtons(
@@ -147,7 +147,7 @@ class _SetConstructorState extends State<SetConstructor> {
             label: "Rest",
             validator: (v) => validateInt(v, min: 1),
             parser: int.tryParse,
-            step: 15,
+            step: settings.restStep,
           ),
 
           SizedBox(

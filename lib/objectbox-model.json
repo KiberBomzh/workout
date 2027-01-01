@@ -369,7 +369,7 @@
     },
     {
       "id": "13:6705071799078244348",
-      "lastPropertyId": "5:6522953114502956177",
+      "lastPropertyId": "10:304790074295182583",
       "name": "BehaviorSettings",
       "properties": [
         {
@@ -397,6 +397,31 @@
           "id": "5:6522953114502956177",
           "name": "openTimerAfterFinishedSet",
           "type": 1
+        },
+        {
+          "id": "6:9162452165012762821",
+          "name": "restStep",
+          "type": 6
+        },
+        {
+          "id": "7:8984345822847897352",
+          "name": "repsStep",
+          "type": 6
+        },
+        {
+          "id": "8:2775856670492906507",
+          "name": "weightStep",
+          "type": 8
+        },
+        {
+          "id": "9:6644386604395310395",
+          "name": "durationStep",
+          "type": 6
+        },
+        {
+          "id": "10:304790074295182583",
+          "name": "distanceStep",
+          "type": 8
         }
       ],
       "relations": []

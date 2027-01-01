@@ -90,6 +90,36 @@ class BehaviorSettingsProvider extends ChangeNotifier {
     _onChange();
   }
 
+  int get restStep => _settings.restStep;
+  set restStep(int value) {
+    _settings.restStep = value;
+    _onChange();
+  }
+
+  int get repsStep => _settings.repsStep;
+  set repsStep(int value) {
+    _settings.repsStep = value;
+    _onChange();
+  }
+
+  double get weightStep => _settings.weightStep;
+  set weightStep(double value) {
+    _settings.weightStep = value;
+    _onChange();
+  }
+
+  int get durationStep => _settings.durationStep;
+  set durationStep(int value) {
+    _settings.durationStep = value;
+    _onChange();
+  }
+
+  double get distanceStep => _settings.distanceStep;
+  set distanceStep(double value) {
+    _settings.distanceStep = value;
+    _onChange();
+  }
+
 
   BehaviorSettingsProvider() {
     _loadSettings();

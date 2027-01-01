@@ -71,7 +71,7 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
               label: "Rest",
               validator: (v) => validateInt(v, min: 1),
               parser: int.tryParse,
-              step: 15,
+              step: settings.restStep,
             ),
           ),
 

@@ -491,7 +491,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(13, 6705071799078244348),
     name: 'BehaviorSettings',
-    lastPropertyId: const obx_int.IdUid(5, 6522953114502956177),
+    lastPropertyId: const obx_int.IdUid(10, 304790074295182583),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -522,6 +522,36 @@ final _entities = <obx_int.ModelEntity>[
         id: const obx_int.IdUid(5, 6522953114502956177),
         name: 'openTimerAfterFinishedSet',
         type: 1,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(6, 9162452165012762821),
+        name: 'restStep',
+        type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(7, 8984345822847897352),
+        name: 'repsStep',
+        type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(8, 2775856670492906507),
+        name: 'weightStep',
+        type: 8,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(9, 6644386604395310395),
+        name: 'durationStep',
+        type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(10, 304790074295182583),
+        name: 'distanceStep',
+        type: 8,
         flags: 0,
       ),
     ],
@@ -1283,12 +1313,17 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (BehaviorSettings object, obx_int.Builder fbb) {
-        fbb.startTable(6);
+        fbb.startTable(11);
         fbb.addInt64(0, object.id);
         fbb.addBool(1, object.showOldSetsAsUnfinished);
         fbb.addInt64(2, object.dbDefaultRest);
         fbb.addInt64(3, object.dbTextFieldButtonTickDuration);
         fbb.addBool(4, object.openTimerAfterFinishedSet);
+        fbb.addInt64(5, object.restStep);
+        fbb.addInt64(6, object.repsStep);
+        fbb.addFloat64(7, object.weightStep);
+        fbb.addInt64(8, object.durationStep);
+        fbb.addFloat64(9, object.distanceStep);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1305,11 +1340,46 @@ obx_int.ModelDefinition getObjectBoxModel() {
             .vTableGet(buffer, rootOffset, 6, false);
         final openTimerAfterFinishedSetParam = const obx_int.BoolReader()
             .vTableGet(buffer, rootOffset, 12, false);
+        final restStepParam = const obx_int.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          14,
+          0,
+        );
+        final repsStepParam = const obx_int.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          16,
+          0,
+        );
+        final weightStepParam = const obx_int.Float64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          18,
+          0,
+        );
+        final durationStepParam = const obx_int.Int64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          20,
+          0,
+        );
+        final distanceStepParam = const obx_int.Float64Reader().vTableGet(
+          buffer,
+          rootOffset,
+          22,
+          0,
+        );
         final object =
             BehaviorSettings(
                 id: idParam,
                 showOldSetsAsUnfinished: showOldSetsAsUnfinishedParam,
                 openTimerAfterFinishedSet: openTimerAfterFinishedSetParam,
+                restStep: restStepParam,
+                repsStep: repsStepParam,
+                weightStep: weightStepParam,
+                durationStep: durationStepParam,
+                distanceStep: distanceStepParam,
               )
               ..dbDefaultRest = const obx_int.Int64Reader().vTableGet(
                 buffer,
@@ -1679,4 +1749,29 @@ class BehaviorSettings_ {
   /// See [BehaviorSettings.openTimerAfterFinishedSet].
   static final openTimerAfterFinishedSet =
       obx.QueryBooleanProperty<BehaviorSettings>(_entities[9].properties[4]);
+
+  /// See [BehaviorSettings.restStep].
+  static final restStep = obx.QueryIntegerProperty<BehaviorSettings>(
+    _entities[9].properties[5],
+  );
+
+  /// See [BehaviorSettings.repsStep].
+  static final repsStep = obx.QueryIntegerProperty<BehaviorSettings>(
+    _entities[9].properties[6],
+  );
+
+  /// See [BehaviorSettings.weightStep].
+  static final weightStep = obx.QueryDoubleProperty<BehaviorSettings>(
+    _entities[9].properties[7],
+  );
+
+  /// See [BehaviorSettings.durationStep].
+  static final durationStep = obx.QueryIntegerProperty<BehaviorSettings>(
+    _entities[9].properties[8],
+  );
+
+  /// See [BehaviorSettings.distanceStep].
+  static final distanceStep = obx.QueryDoubleProperty<BehaviorSettings>(
+    _entities[9].properties[9],
+  );
 }

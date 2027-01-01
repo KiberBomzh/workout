@@ -286,6 +286,121 @@ class BehaviorSettings extends StatelessWidget {
               tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
               onTap: () {},
             ),
+
+            ListTile(
+              title: Text("Rest step"),
+              subtitle: Text("Step for buttons + and - in rest field"),
+              trailing: Text(settings.restStep.toString()),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () async {
+                final result = await NumberDialog.show(
+                  context: context,
+                  title: "Rest step",
+                  initialNumber: settings.restStep,
+                  validator: (val) => validateInt(val, min: 1),
+                  parser: int.tryParse,
+                );
+                if (result == null) return;
+                if (result is! int) return;
+
+                settings.restStep = result;
+              },
+            ),
+
+            ListTile(
+              title: Text("Reps step"),
+              subtitle: Text("Step for buttons + and - in reps field"),
+              trailing: Text(settings.repsStep.toString()),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () async {
+                final result = await NumberDialog.show(
+                  context: context,
+                  title: "Reps step",
+                  initialNumber: settings.repsStep,
+                  validator: (val) => validateInt(val, min: 1),
+                  parser: int.tryParse,
+                );
+                if (result == null) return;
+                if (result is! int) return;
+
+                settings.repsStep = result;
+              },
+            ),
+
+            ListTile(
+              title: Text("Weight step"),
+              subtitle: Text("Step for buttons + and - in weight field"),
+              trailing: Text(settings.weightStep.toString()),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () async {
+                final result = await NumberDialog.show(
+                  context: context,
+                  title: "Weight step",
+                  initialNumber: settings.weightStep,
+                  validator: (val) => validateDouble(val, min: 0.001),
+                  parser: double.tryParse,
+                );
+                if (result == null) return;
+                if (result is! double) return;
+
+                settings.weightStep = result;
+              },
+            ),
+
+            ListTile(
+              title: Text("Duration step"),
+              subtitle: Text("Step for buttons + and - in duration field"),
+              trailing: Text(settings.durationStep.toString()),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () async {
+                final result = await NumberDialog.show(
+                  context: context,
+                  title: "Duration step",
+                  initialNumber: settings.durationStep,
+                  validator: (val) => validateInt(val, min: 1),
+                  parser: int.tryParse,
+                );
+                if (result == null) return;
+                if (result is! int) return;
+
+                settings.durationStep = result;
+              },
+            ),
+
+            ListTile(
+              title: Text("Distance step"),
+              subtitle: Text("Step for buttons + and - in distance field"),
+              trailing: Text(settings.distanceStep.toString()),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () async {
+                final result = await NumberDialog.show(
+                  context: context,
+                  title: "Distance step",
+                  initialNumber: settings.distanceStep,
+                  validator: (val) => validateDouble(val, min: 0.001),
+                  parser: double.tryParse,
+                );
+                if (result == null) return;
+                if (result is! double) return;
+
+                settings.distanceStep = result;
+              },
+            ),
           ],
         ),
       ],

@@ -51,6 +51,16 @@ class BehaviorSettings {
 
   bool openTimerAfterFinishedSet;
 
+  int restStep;
+
+  int repsStep;
+
+  double weightStep;
+
+  int durationStep;
+
+  double distanceStep;
+
 
   BehaviorSettings({
     this.id = 0,
@@ -58,5 +68,10 @@ class BehaviorSettings {
     this.defaultRest = const Duration(minutes: 2),
     this.textFieldButtonTickDuration = const Duration(milliseconds: 150),
     this.openTimerAfterFinishedSet = true,
+    this.restStep = 15,
+    this.repsStep = 1,
+    this.weightStep = 0.5,
+    this.durationStep = 3,
+    this.distanceStep = 1.0,
   });
 }
