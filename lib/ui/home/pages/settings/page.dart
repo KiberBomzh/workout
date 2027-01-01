@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'package:workout/utils/color_picker.dart';
 import 'package:workout/utils/number_dialog.dart';
+import 'package:workout/utils/validators.dart';
 import 'package:workout/utils/services/settings.dart';
 import './database.dart';
 
@@ -152,7 +153,7 @@ class AppearanceSettings extends StatelessWidget {
                   context: context,
                   title: "Day radius",
                   initialNumber: settings.calendarDayRadius,
-                  validator: (val) => doubleValidator(val, 0, 100),
+                  validator: (val) => validateDouble(val, min: 0, max: 100),
                   parser: double.tryParse,
                 );
                 if (result == null) return;
@@ -175,7 +176,7 @@ class AppearanceSettings extends StatelessWidget {
                   context: context,
                   title: "Line width",
                   initialNumber: settings.exerciseTreeLineWidth,
-                  validator: (val) => doubleValidator(val, 0, 5),
+                  validator: (val) => validateDouble(val, min: 0, max: 5),
                   parser: double.tryParse,
                 );
                 if (result == null) return;
@@ -239,7 +240,7 @@ class BehaviorSettings extends StatelessWidget {
                   context: context,
                   title: "Default rest",
                   initialNumber: settings.defaultRest.inSeconds,
-                  validator: (val) => intValidator(val, 0, null),
+                  validator: (val) => validateInt(val, min: 0),
                   parser: int.tryParse,
                 );
                 if (result == null) return;
@@ -262,7 +263,7 @@ class BehaviorSettings extends StatelessWidget {
                   context: context,
                   title: "Button's tick",
                   initialNumber: settings.textFieldButtonTickDuration.inMilliseconds,
-                  validator: (val) => intValidator(val, 0, null),
+                  validator: (val) => validateInt(val, min: 0),
                   parser: int.tryParse,
                 );
                 if (result == null) return;

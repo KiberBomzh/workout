@@ -110,7 +110,7 @@ class _SetConstructorState extends State<SetConstructor> {
             TextFieldWithButtons(
               controller: _repsController,
               label: "Reps",
-              validator: validateInt,
+              validator: (v) => validateInt(v, min: 1),
               parser: int.tryParse,
               step: 1,
             ),
@@ -119,7 +119,7 @@ class _SetConstructorState extends State<SetConstructor> {
             TextFieldWithButtons(
               controller: _weightController,
               label: "Weight",
-              validator: validateDouble,
+              validator: (v) => validateDouble(v, min: 0.001),
               parser: double.tryParse,
               step: 0.5,
             ),
@@ -128,7 +128,7 @@ class _SetConstructorState extends State<SetConstructor> {
             TextFieldWithButtons(
               controller: _distanceController,
               label: "Distance",
-              validator: validateDouble,
+              validator: (v) => validateDouble(v, min: 0.001),
               parser: double.tryParse,
               step: 1.0,
             ),
@@ -137,7 +137,7 @@ class _SetConstructorState extends State<SetConstructor> {
             TextFieldWithButtons(
               controller: _durationController,
               label: "Duration",
-              validator: validateInt,
+              validator: (v) => validateInt(v, min: 1),
               parser: int.tryParse,
               step: 3,
             ),
@@ -145,7 +145,7 @@ class _SetConstructorState extends State<SetConstructor> {
           TextFieldWithButtons(
             controller: _restController!,
             label: "Rest",
-            validator: validateInt,
+            validator: (v) => validateInt(v, min: 1),
             parser: int.tryParse,
             step: 15,
           ),

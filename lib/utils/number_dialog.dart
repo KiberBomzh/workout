@@ -84,20 +84,3 @@ class _NumberDialogState extends State<NumberDialog> {
     );
   }
 }
-
-String? doubleValidator(String value, double? min, double?max) {
-  final v = double.tryParse(value);
-  if (v == null) return "Value must be a number!";
-
-  if (min != null && v < min) return "Value must be greater than $min!";
-  if (max != null && v > max) return "Value must be smaller than $max!";
-  return null;
-}
-String? intValidator(String value, int? min, int? max) {
-  final v = int.tryParse(value);
-  if (v == null) return "Value must be an integer!";
-
-  if (min != null && v < min) return "Value must be greater than $min!";
-  if (max != null && v > max) return "Value must be smaller than $max!";
-  return null;
-}

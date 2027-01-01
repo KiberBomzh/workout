@@ -1,22 +1,16 @@
-String? validateInt(String value) {
-  final v = int.tryParse(value);
-  if (v == null) {
-    return "Value must be an integer!";
-  }
-  if (v < 1) {
-    return "Value must be bigger than 0!";
-  }
+String? validateDouble(String value, {double? min, double? max}) {
+  final v = double.tryParse(value);
+  if (v == null) return "Value must be a number!";
 
+  if (min != null && v < min) return "Value must be greater or equal $min!";
+  if (max != null && v > max) return "Value must be smaller or equal $max!";
   return null;
 }
-String? validateDouble(String value) {
-  final v = double.tryParse(value);
-  if (v == null) {
-    return "Value must be a number!";
-  }
-  if (!(v > 0)) {
-    return "Value must be bigger than 0!";
-  }
+String? validateInt(String value, {int? min, int? max}) {
+  final v = int.tryParse(value);
+  if (v == null) return "Value must be an integer!";
 
+  if (min != null && v < min) return "Value must be greater or equal $min!";
+  if (max != null && v > max) return "Value must be smaller or equal $max!";
   return null;
 }

@@ -91,7 +91,7 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
             child: TextFieldWithButtons(
               controller: _restController!,
               label: "Rest",
-              validator: validateInt,
+              validator: (v) => validateInt(v, min: 1),
               parser: int.tryParse,
               step: 15,
             ),
