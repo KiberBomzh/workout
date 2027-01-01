@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:workout/data/exercise.dart';
+import 'package:workout/utils/measures_editor.dart';
 
 
 class ExerciseConstructor extends StatefulWidget {
@@ -25,12 +26,25 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
   late final TextEditingController _nameController;
   late final TextEditingController _descriptionController;
 
-  late final List<int> _primaryMuscles = widget.exercise?.primaryMuscles ?? widget.parent?.primaryMuscles ?? [];
-  late final List<int> _secondaryMuscles = widget.exercise?.secondaryMuscles ?? widget.parent?.secondaryMuscles ?? [];
+  final List<int> _primaryMuscles = [];
+  final List<int> _secondaryMuscles = [];
+  final List<Measure> _measures = [];
 
   @override
   void initState() {
     super.initState();
+
+    _primaryMuscles.addAll(
+      widget.exercise?.primaryMuscles ?? widget.parent?.primaryMuscles ?? []
+    );
+
+    _secondaryMuscles.addAll(
+      widget.exercise?.secondaryMuscles ?? widget.parent?.secondaryMuscles ?? []
+    );
+
+    _measures.addAll(
+      widget.exercise?.measures ?? widget.parent?.measures ?? []
+    );
 
     final name = widget.exercise?.name ?? widget.parent?.name;
     final description = widget.exercise?.description ?? widget.parent?.description;
@@ -101,6 +115,10 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
                   }
                 }),
               ),
+              _inContainer(
+                title: "Measures",
+                child: MeasuresEditor(measures: _measures),
+              ),
             ],
           ),
         ),
@@ -123,6 +141,7 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
                       description: _descriptionController.text,
                       primaryMuscles: _primaryMuscles,
                       secondaryMuscles: _secondaryMuscles,
+                      measures: _measures,
                     );
                     exercise.parent.target = widget.parent;
                   } else {
@@ -131,6 +150,7 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
                     exercise.description = _descriptionController.text;
                     exercise.primaryMuscles = _primaryMuscles;
                     exercise.secondaryMuscles = _secondaryMuscles;
+                    exercise.measures = _measures;
                   }
 
                   widget.onDone?.call(exercise);
@@ -147,37 +167,43 @@ class _ExerciseConstructorState extends State<ExerciseConstructor> {
     required String title,
     required bool Function(Muscle) selected,
     required Function(Muscle, bool) onSelected,
-  }) {
-    return Container(
-      padding: const .all(10),
-      margin: const .all(5),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainer,
-        borderRadius: .circular(8),
-      ),
-      child: Column(
-        crossAxisAlignment: .start,
-        children: [
-          Align(
-            alignment: .centerRight,
-            child: Text(title,
-              style: TextStyle(fontWeight: .w300),
-            ),
+  }) => _inContainer(
+    title: title,
+    child: Wrap(
+      spacing: 5,
+      runSpacing: 5,
+      children: Muscle.values.map((v) {
+        return FilterChip(
+          label: Text(v.to_string()),
+          selected: selected(v),
+          onSelected: (value) => onSelected(v, value),
+        );
+      }).toList(),
+    ),
+  );
+
+  Widget _inContainer({
+    required String title,
+    required Widget child,
+  }) => Container(
+    padding: const .all(10),
+    margin: const .all(5),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      borderRadius: .circular(8),
+    ),
+    child: Column(
+      crossAxisAlignment: .start,
+      children: [
+        Align(
+          alignment: .centerRight,
+          child: Text(title,
+            style: TextStyle(fontWeight: .w300),
           ),
-          const SizedBox(height: 5),
-          Wrap(
-            spacing: 5,
-            runSpacing: 5,
-            children: Muscle.values.map((v) {
-              return FilterChip(
-                label: Text(v.to_string()),
-                selected: selected(v),
-                onSelected: (value) => onSelected(v, value),
-              );
-            }).toList(),
-          ),
-        ],
-      ),
-    );
-  }
+        ),
+        const SizedBox(height: 5),
+        child,
+      ],
+    ),
+  );
 }

@@ -31,12 +31,18 @@ class Exercise {
   List<int> primaryMuscles;
   List<int> secondaryMuscles;
 
+  @Transient()
+  List<Measure> measures;
+  List<int> get dbMeasures => measures.map((m) => m.index).toList();
+  set dbMeasures(List<int> value) => measures = value.map((i) => Measure.values[i]).toList();
+
   Exercise({
     this.id = 0,
     required this.name,
     required this.description,
     required this.primaryMuscles,
     required this.secondaryMuscles,
+    this.measures = const [],
   });
 }
 

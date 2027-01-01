@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'package:workout/data/exercise.dart';
 import 'package:workout/utils/text_field_with_buttons.dart';
+import 'package:workout/utils/measures_editor.dart';
 import 'package:workout/utils/validators.dart';
 import 'package:workout/utils/services/settings.dart';
 
@@ -24,12 +25,14 @@ class ExerciseTemplateConstructor extends StatefulWidget {
   State<ExerciseTemplateConstructor> createState() => _ExerciseTemplateConstructorState();
 }
 class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructor> {
-  bool _reps = false;
-  bool _weight = false;
-  bool _distance = false;
-  bool _duration = false;
-
+  final List<Measure> _measures = [];
   TextEditingController? _restController;
+
+  @override
+  void initState() {
+    super.initState();
+    _measures.addAll(widget.exercise.measures);
+  }
 
   @override
   void dispose() {
@@ -59,32 +62,7 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
         children: [
           _buildContainer(
             title: "Measures",
-            child: Wrap(
-              spacing: 5,
-              runSpacing: 5,
-              children: [
-                FilterChip(
-                  label: Text("Reps"),
-                  selected: _reps,
-                  onSelected: (value) => setState(() => _reps = value),
-                ),
-                FilterChip(
-                  label: Text("Weight"),
-                  selected: _weight,
-                  onSelected: (value) => setState(() => _weight = value),
-                ),
-                FilterChip(
-                  label: Text("Distance"),
-                  selected: _distance,
-                  onSelected: (value) => setState(() => _distance = value),
-                ),
-                FilterChip(
-                  label: Text("Duration"),
-                  selected: _duration,
-                  onSelected: (value) => setState(() => _duration = value),
-                ),
-              ],
-            ),
+            child: MeasuresEditor(measures: _measures),
           ),
 
           _buildContainer(
@@ -111,21 +89,8 @@ class _ExerciseTemplateConstructorState extends State<ExerciseTemplateConstructo
                   if (r == null) return;
                   final rest = Duration(seconds: r);
 
-                  final List<int> measures = [];
-                  if (_reps) {
-                    measures.add(Measure.reps.index);
-                  }
-                  if (_weight) {
-                    measures.add(Measure.weight.index);
-                  }
-                  if (_distance) {
-                    measures.add(Measure.distance.index);
-                  }
-                  if (_duration) {
-                    measures.add(Measure.duration.index);
-                  }
                   final exerciseTemplate = ExerciseTemplate.fromExercise(widget.exercise,
-                    measures: measures,
+                    measures: _measures.map((m) => m.index).toList(),
                     rest: rest,
                   );
 

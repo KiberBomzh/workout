@@ -24,7 +24,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(1, 3830048952953994151),
     name: 'Exercise',
-    lastPropertyId: const obx_int.IdUid(7, 4689760341648608724),
+    lastPropertyId: const obx_int.IdUid(8, 9200359643473056758),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -63,6 +63,12 @@ final _entities = <obx_int.ModelEntity>[
       obx_int.ModelProperty(
         id: const obx_int.IdUid(7, 4689760341648608724),
         name: 'secondaryMuscles',
+        type: 27,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(8, 9200359643473056758),
+        name: 'dbMeasures',
         type: 27,
         flags: 0,
       ),
@@ -638,13 +644,15 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final secondaryMusclesOffset = fbb.writeListInt64(
           object.secondaryMuscles,
         );
-        fbb.startTable(8);
+        final dbMeasuresOffset = fbb.writeListInt64(object.dbMeasures);
+        fbb.startTable(9);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, nameOffset);
         fbb.addOffset(2, descriptionOffset);
         fbb.addInt64(3, object.parent.targetId);
         fbb.addOffset(5, primaryMusclesOffset);
         fbb.addOffset(6, secondaryMusclesOffset);
+        fbb.addOffset(7, dbMeasuresOffset);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -670,13 +678,18 @@ obx_int.ModelDefinition getObjectBoxModel() {
           obx_int.Int64Reader(),
           lazy: false,
         ).vTableGet(buffer, rootOffset, 16, []);
-        final object = Exercise(
-          id: idParam,
-          name: nameParam,
-          description: descriptionParam,
-          primaryMuscles: primaryMusclesParam,
-          secondaryMuscles: secondaryMusclesParam,
-        );
+        final object =
+            Exercise(
+                id: idParam,
+                name: nameParam,
+                description: descriptionParam,
+                primaryMuscles: primaryMusclesParam,
+                secondaryMuscles: secondaryMusclesParam,
+              )
+              ..dbMeasures = const obx_int.ListReader<int>(
+                obx_int.Int64Reader(),
+                lazy: false,
+              ).vTableGet(buffer, rootOffset, 18, []);
         object.parent.targetId = const obx_int.Int64Reader().vTableGet(
           buffer,
           rootOffset,
@@ -1345,6 +1358,11 @@ class Exercise_ {
   /// See [Exercise.secondaryMuscles].
   static final secondaryMuscles = obx.QueryIntegerVectorProperty<Exercise>(
     _entities[0].properties[5],
+  );
+
+  /// See [Exercise.dbMeasures].
+  static final dbMeasures = obx.QueryIntegerVectorProperty<Exercise>(
+    _entities[0].properties[6],
   );
 
   /// see [Exercise.children]

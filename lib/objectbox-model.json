@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:3830048952953994151",
-      "lastPropertyId": "7:4689760341648608724",
+      "lastPropertyId": "8:9200359643473056758",
       "name": "Exercise",
       "properties": [
         {
@@ -40,6 +40,11 @@
         {
           "id": "7:4689760341648608724",
           "name": "secondaryMuscles",
+          "type": 27
+        },
+        {
+          "id": "8:9200359643473056758",
+          "name": "dbMeasures",
           "type": 27
         }
       ],
