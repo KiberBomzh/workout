@@ -276,6 +276,10 @@ class _WorkoutLogConstructorState extends State<WorkoutLogConstructor> {
         ),
       );
     });
+
+    if (_behaviorSettings.openTimerAfterFinishedSet) {
+      _showTimerWidget();
+    }
   });
 
   Future<void> _addNewSet() async {

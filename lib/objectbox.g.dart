@@ -485,7 +485,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(13, 6705071799078244348),
     name: 'BehaviorSettings',
-    lastPropertyId: const obx_int.IdUid(4, 6706748152698402787),
+    lastPropertyId: const obx_int.IdUid(5, 6522953114502956177),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -510,6 +510,12 @@ final _entities = <obx_int.ModelEntity>[
         id: const obx_int.IdUid(4, 6706748152698402787),
         name: 'dbTextFieldButtonTickDuration',
         type: 6,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(5, 6522953114502956177),
+        name: 'openTimerAfterFinishedSet',
+        type: 1,
         flags: 0,
       ),
     ],
@@ -1264,11 +1270,12 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (BehaviorSettings object, obx_int.Builder fbb) {
-        fbb.startTable(5);
+        fbb.startTable(6);
         fbb.addInt64(0, object.id);
         fbb.addBool(1, object.showOldSetsAsUnfinished);
         fbb.addInt64(2, object.dbDefaultRest);
         fbb.addInt64(3, object.dbTextFieldButtonTickDuration);
+        fbb.addBool(4, object.openTimerAfterFinishedSet);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1283,10 +1290,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
         );
         final showOldSetsAsUnfinishedParam = const obx_int.BoolReader()
             .vTableGet(buffer, rootOffset, 6, false);
+        final openTimerAfterFinishedSetParam = const obx_int.BoolReader()
+            .vTableGet(buffer, rootOffset, 12, false);
         final object =
             BehaviorSettings(
                 id: idParam,
                 showOldSetsAsUnfinished: showOldSetsAsUnfinishedParam,
+                openTimerAfterFinishedSet: openTimerAfterFinishedSetParam,
               )
               ..dbDefaultRest = const obx_int.Int64Reader().vTableGet(
                 buffer,
@@ -1647,4 +1657,8 @@ class BehaviorSettings_ {
   /// See [BehaviorSettings.dbTextFieldButtonTickDuration].
   static final dbTextFieldButtonTickDuration =
       obx.QueryIntegerProperty<BehaviorSettings>(_entities[9].properties[3]);
+
+  /// See [BehaviorSettings.openTimerAfterFinishedSet].
+  static final openTimerAfterFinishedSet =
+      obx.QueryBooleanProperty<BehaviorSettings>(_entities[9].properties[4]);
 }

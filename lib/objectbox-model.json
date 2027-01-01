@@ -364,7 +364,7 @@
     },
     {
       "id": "13:6705071799078244348",
-      "lastPropertyId": "4:6706748152698402787",
+      "lastPropertyId": "5:6522953114502956177",
       "name": "BehaviorSettings",
       "properties": [
         {
@@ -387,6 +387,11 @@
           "id": "4:6706748152698402787",
           "name": "dbTextFieldButtonTickDuration",
           "type": 6
+        },
+        {
+          "id": "5:6522953114502956177",
+          "name": "openTimerAfterFinishedSet",
+          "type": 1
         }
       ],
       "relations": []

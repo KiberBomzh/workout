@@ -271,6 +271,20 @@ class BehaviorSettings extends StatelessWidget {
                 settings.textFieldButtonTickDuration = Duration(milliseconds: result);
               },
             ),
+
+            ListTile(
+              title: Text("Open timer"),
+              subtitle: Text("Open timer after finished set"),
+              trailing: Switch(
+                value: settings.openTimerAfterFinishedSet,
+                onChanged: (v) => settings.openTimerAfterFinishedSet = v,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(8),
+              ),
+              tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+              onTap: () {},
+            ),
           ],
         ),
       ],

@@ -64,7 +64,7 @@ class AppearanceSettingsProvider extends ChangeNotifier {
 }
 
 class BehaviorSettingsProvider extends ChangeNotifier {
-  late BehaviorSettings _settings ;
+  late BehaviorSettings _settings;
 
   bool get showOldSetsAsUnfinished => _settings.showOldSetsAsUnfinished;
   set showOldSetsAsUnfinished(bool value) {
@@ -81,6 +81,12 @@ class BehaviorSettingsProvider extends ChangeNotifier {
   Duration get textFieldButtonTickDuration => _settings.textFieldButtonTickDuration;
   set textFieldButtonTickDuration(Duration value) {
     _settings.textFieldButtonTickDuration = value;
+    _onChange();
+  }
+
+  bool get openTimerAfterFinishedSet => _settings.openTimerAfterFinishedSet;
+  set openTimerAfterFinishedSet(bool value) {
+    _settings.openTimerAfterFinishedSet = value;
     _onChange();
   }
 

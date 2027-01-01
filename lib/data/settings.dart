@@ -49,11 +49,14 @@ class BehaviorSettings {
   int get dbTextFieldButtonTickDuration => textFieldButtonTickDuration.inMilliseconds;
   set dbTextFieldButtonTickDuration(int milliseconds) => textFieldButtonTickDuration = Duration(milliseconds: milliseconds);
 
+  bool openTimerAfterFinishedSet;
+
 
   BehaviorSettings({
     this.id = 0,
     this.showOldSetsAsUnfinished = true,
     this.defaultRest = const Duration(minutes: 2),
     this.textFieldButtonTickDuration = const Duration(milliseconds: 150),
+    this.openTimerAfterFinishedSet = true,
   });
 }
