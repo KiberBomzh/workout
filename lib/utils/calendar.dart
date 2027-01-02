@@ -192,7 +192,7 @@ class CalendarDay extends StatelessWidget {
       : colorScheme.surfaceContainerHigh;
 
     return Padding(
-      padding: const .all(2.5),
+      padding: const .all(1),
       child: Ink(
         decoration: BoxDecoration(
           borderRadius: radius,

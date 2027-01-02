@@ -90,6 +90,7 @@ class AppearanceSettings extends StatelessWidget {
         ListTile(
           title: Text("Theme"),
           subtitle: SegmentedButton<ThemeMode>(
+            showSelectedIcon: false,
             selected: { settings.theme },
             onSelectionChanged: (newSelection) {
               settings.theme = newSelection.first;
