@@ -13,13 +13,38 @@ class SetConstructor extends StatefulWidget {
   final SetTemplate? setTemplate;
   final List<Measure> measures;
   final Duration? exerciseRest;
+  final ScrollController? scrollController;
 
   const SetConstructor({
     super.key,
     this.setTemplate,
     required this.measures,
     this.exerciseRest,
+    this.scrollController,
   });
+
+  static Future<SetTemplate?> show({
+    required BuildContext context,
+    SetTemplate? setTemplate,
+    required List<Measure> measures,
+    Duration? exerciseRest,
+  }) => showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => DraggableScrollableSheet(
+      expand: false,
+      snap: true,
+      snapSizes: [0.5, 0.9],
+      initialChildSize: 0.5,
+      maxChildSize: 0.9,
+      builder: (context, scrollController) => SetConstructor(
+        scrollController: scrollController,
+        setTemplate: setTemplate,
+        measures: measures,
+        exerciseRest: exerciseRest,
+      ),
+    ),
+  );
 
   @override
   State<SetConstructor> createState() => _SetConstructorState();
@@ -91,101 +116,110 @@ class _SetConstructorState extends State<SetConstructor> {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.height * 0.7,
       margin: .only(
         bottom: MediaQuery.of(context).padding.bottom + MediaQuery.of(context).viewInsets.bottom,
       ),
-      padding: .only(
-        bottom: 5,
-        top: 20,
-        left: 10,
-        right: 10,
-      ),
+      padding: .symmetric(horizontal: 10, vertical: 5),
       child: Column(
-        spacing: 10,
+        mainAxisAlignment: .spaceBetween,
         children: [
-          SizedBox(height: MediaQuery.of(context).padding.top),
+          Flexible(
+            child: SingleChildScrollView(
+              controller: widget.scrollController,
+              child: Column(
+                spacing: 10,
+                children: [
+                  Container(
+                    height: 8,
+                    margin: .symmetric(vertical: 10, horizontal: MediaQuery.of(context).size.width * 0.4),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.outline,
+                      borderRadius: .circular(10),
+                    ),
+                  ),
 
-          if (_repsController != null)
-            TextFieldWithButtons(
-              controller: _repsController,
-              label: "Reps",
-              validator: (v) => validateInt(v, min: 1),
-              parser: int.tryParse,
-              step: settings.repsStep,
-            ),
+                  if (_repsController != null)
+                    TextFieldWithButtons(
+                      controller: _repsController,
+                      label: "Reps",
+                      validator: (v) => validateInt(v, min: 1),
+                      parser: int.tryParse,
+                      step: settings.repsStep,
+                    ),
 
-          if (_weightController != null)
-            TextFieldWithButtons(
-              controller: _weightController,
-              label: "Weight",
-              validator: (v) => validateDouble(v, min: 0.001),
-              parser: double.tryParse,
-              step: settings.weightStep,
-            ),
+                  if (_weightController != null)
+                    TextFieldWithButtons(
+                      controller: _weightController,
+                      label: "Weight",
+                      validator: (v) => validateDouble(v, min: 0.001),
+                      parser: double.tryParse,
+                      step: settings.weightStep,
+                    ),
 
-          if (_distanceController != null)
-            TextFieldWithButtons(
-              controller: _distanceController,
-              label: "Distance",
-              validator: (v) => validateDouble(v, min: 0.001),
-              parser: double.tryParse,
-              step: settings.distanceStep,
-            ),
+                  if (_distanceController != null)
+                    TextFieldWithButtons(
+                      controller: _distanceController,
+                      label: "Distance",
+                      validator: (v) => validateDouble(v, min: 0.001),
+                      parser: double.tryParse,
+                      step: settings.distanceStep,
+                    ),
 
-          if (_durationController != null)
-            TextFieldWithButtons(
-              controller: _durationController,
-              label: "Duration",
-              validator: (v) => validateInt(v, min: 1),
-              parser: int.tryParse,
-              step: settings.durationStep,
-            ),
+                  if (_durationController != null)
+                    TextFieldWithButtons(
+                      controller: _durationController,
+                      label: "Duration",
+                      validator: (v) => validateInt(v, min: 1),
+                      parser: int.tryParse,
+                      step: settings.durationStep,
+                    ),
 
-          TextFieldWithButtons(
-            controller: _restController!,
-            label: "Rest",
-            validator: (v) => validateInt(v, min: 1),
-            parser: int.tryParse,
-            step: settings.restStep,
-          ),
+                  TextFieldWithButtons(
+                    controller: _restController!,
+                    label: "Rest",
+                    validator: (v) => validateInt(v, min: 1),
+                    parser: int.tryParse,
+                    step: settings.restStep,
+                  ),
 
-          SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<Effort>(
-              showSelectedIcon: false,
-              emptySelectionAllowed: true,
-              segments: Effort.values.map<ButtonSegment<Effort>>((value) {
-                return ButtonSegment(
-                  value: value,
-                  label: Text(value.to_string()),
-                );
-              }).toList(),
-              selected: (_effort != null)
-                ? {_effort!}
-                : {},
-              onSelectionChanged: (Set<Effort> newSelection) {
-                setState(() {
-                  _effort = newSelection.first;
-                });
-              },
-              style: SegmentedButton.styleFrom(
-                foregroundColor: _effort?.getColor(),
-                selectedBackgroundColor: _effort?.getColor(),
-                selectedForegroundColor: _getFgForBg(_effort?.getColor()),
-                shape: RoundedRectangleBorder(
-                  borderRadius: .circular(12),
-                ),
-                side: BorderSide(
-                  color: (_effort != null)
-                    ? _effort!.getColor()
-                    : Theme.of(context).colorScheme.onSurface,
-                ),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<Effort>(
+                      showSelectedIcon: false,
+                      emptySelectionAllowed: true,
+                      segments: Effort.values.map<ButtonSegment<Effort>>((value) {
+                        return ButtonSegment(
+                          value: value,
+                          label: Text(value.to_string()),
+                        );
+                      }).toList(),
+                      selected: (_effort != null)
+                        ? {_effort!}
+                        : {},
+                      onSelectionChanged: (Set<Effort> newSelection) {
+                        setState(() {
+                          _effort = newSelection.first;
+                        });
+                      },
+                      style: SegmentedButton.styleFrom(
+                        foregroundColor: _effort?.getColor(),
+                        selectedBackgroundColor: _effort?.getColor(),
+                        selectedForegroundColor: _getFgForBg(_effort?.getColor()),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: .circular(12),
+                        ),
+                        side: BorderSide(
+                          color: (_effort != null)
+                            ? _effort!.getColor()
+                            : Theme.of(context).colorScheme.onSurface,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-
-          const Spacer(),
 
           Padding(
             padding: const .all(10),

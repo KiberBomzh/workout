@@ -165,14 +165,11 @@ class _WorkoutTemplateConstructorState extends State<WorkoutTemplateConstructor>
   Future<SetTemplate?> _setConstructorDialog({
     required ExerciseTemplate exercise,
     SetTemplate? set,
-  }) => showModalBottomSheet<SetTemplate?>(
+  }) => SetConstructor.show(
     context: context,
-    isScrollControlled: true,
-    builder: (context) => SetConstructor(
-      measures: exercise.measures.map((i) => Measure.values[i]).toList(),
-      exerciseRest: exercise.rest,
-      setTemplate: set,
-    ),
+    measures: exercise.measures.map((i) => Measure.values[i]).toList(),
+    exerciseRest: exercise.rest,
+    setTemplate: set,
   );
 
   @override
