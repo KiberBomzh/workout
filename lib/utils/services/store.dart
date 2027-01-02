@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:path_provider/path_provider.dart';
 import 'package:workout/objectbox.g.dart';
 
@@ -12,15 +10,7 @@ import 'package:workout/data/settings.dart';
 late final Store _store;
 
 Future<void> initStore() async {
-  late final Directory dir;
-  if (Platform.isLinux) { // Target platform is Android
-    dir = Directory('/tmp/workout'); // So it's need only for developing
-    if (!await dir.exists()) {
-      await dir.create();
-    }
-  } else if (Platform.isAndroid) {
-    dir = await getApplicationDocumentsDirectory();
-  }
+  final dir = await getApplicationSupportDirectory();
 
   _store = await openStore(
     directory: '${dir.path}/objectbox',
