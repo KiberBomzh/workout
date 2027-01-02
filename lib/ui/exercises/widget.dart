@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:workout/objectbox.g.dart';
@@ -10,13 +11,71 @@ import 'package:workout/utils/services/settings.dart';
 import 'package:workout/utils/ask_before.dart';
 
 
-class ExercisesWidget extends StatelessWidget {
+class ExercisesWidget extends StatefulWidget {
   final Function(Exercise)? onPressed;
 
   const ExercisesWidget({
     super.key,
     this.onPressed,
   });
+
+  @override
+  State<ExercisesWidget> createState() => _ExercisesWidgetState();
+}
+class _ExercisesWidgetState extends State<ExercisesWidget> {
+  final _listKey = GlobalKey();
+  final _scrollController = ScrollController();
+  Timer? _autoScrollTimer;
+  double _scrollVelocity = 0;
+
+  static const double _maxSpeed = 15;
+  static const double _speedRamp = 200;
+
+  @override
+  void dispose() {
+    _stopAutoScroll();
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _handleDragUpdate(Offset globalPosition) {
+    final box = _listKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null) return;
+
+    final local = box.globalToLocal(globalPosition);
+    final height = box.size.height;
+
+    if (local.dy < 0) {
+      final overshoot = -local.dy;
+      _scrollVelocity = -_maxSpeed * (overshoot / _speedRamp).clamp(0.0, 1.0);
+      _startAutoScroll();
+    } else if (local.dy > height) {
+      final overshoot = local.dy - height;
+      _scrollVelocity = _maxSpeed * (overshoot / _speedRamp).clamp(0.0, 1.0);
+      _startAutoScroll();
+    } else {
+      _stopAutoScroll();
+    }
+  }
+
+  void _startAutoScroll() {
+    if (_autoScrollTimer != null) return;
+    _autoScrollTimer = Timer.periodic(const Duration(milliseconds: 16), (_) {
+      if (!_scrollController.hasClients) return;
+      final pos = _scrollController.position;
+      final newOffset = (pos.pixels + _scrollVelocity)
+          .clamp(pos.minScrollExtent, pos.maxScrollExtent);
+      if ((newOffset - pos.pixels).abs() > 0.5) {
+        _scrollController.jumpTo(newOffset);
+      }
+    });
+  }
+
+  void _stopAutoScroll() {
+    _autoScrollTimer?.cancel();
+    _autoScrollTimer = null;
+    _scrollVelocity = 0;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,30 +95,23 @@ class ExercisesWidget extends StatelessWidget {
           );
         }
 
-        return DragTarget<Exercise>(
-          onWillAcceptWithDetails: (details) {
-            final exercise = details.data;
-            return (exercise.parent.target != null);
-          },
-          onAcceptWithDetails: (details) {
-            final exercise = details.data;
-            exercise.parent.target = null;
-            Boxes.exercises.put(exercise);
-          },
-          builder: (context, candidateDate, rejectedData) {
-            return ListView.builder(
-              itemCount: exercises.length,
-              itemBuilder: (context, index) {
-                final exercise = exercises[index];
-                return Padding(
-                  padding: const .symmetric(vertical: 2.5),
-                  child: ExerciseItem(exercise,
-                    onPressed: onPressed,
-                  ),
-                );
-              },
-            );
-          },
+        return KeyedSubtree(
+          key: _listKey,
+          child: ListView.builder(
+            controller: _scrollController,
+            itemCount: exercises.length,
+            itemBuilder: (context, index) {
+              final exercise = exercises[index];
+              return Padding(
+                padding: const .symmetric(vertical: 2.5),
+                child: ExerciseItem(exercise,
+                  onPressed: widget.onPressed,
+                  onDragUpdate: _handleDragUpdate,
+                  onDragEnd: _stopAutoScroll,
+                ),
+              );
+            },
+          ),
         );
       },
     );
@@ -70,11 +122,15 @@ class ExerciseItem extends StatefulWidget {
   final Exercise exercise;
   final bool isChild;
   final Function(Exercise)? onPressed;
+  final void Function(Offset)? onDragUpdate;
+  final VoidCallback? onDragEnd;
   final bool expanded;
 
   const ExerciseItem(this.exercise, {
     super.key,
     this.onPressed,
+    this.onDragUpdate,
+    this.onDragEnd,
     this.isChild = false,
     this.expanded = true,
   });
@@ -113,6 +169,20 @@ class _ExerciseItemState extends State<ExerciseItem> {
           onDragStarted: () {
             setState(() => _expanded = false);
           },
+          onDragUpdate: (details) {
+            widget.onDragUpdate?.call(details.globalPosition);
+          },
+          onDragEnd: (_) => widget.onDragEnd?.call(),
+          onDraggableCanceled: (_, _) {
+            widget.onDragEnd?.call();
+
+            final exercise = widget.exercise;
+            if (exercise.parent.target != null) {
+              exercise.parent.target = null;
+              Boxes.exercises.put(exercise);
+            }
+          },
+          onDragCompleted: () => widget.onDragEnd?.call(),
           feedback: Material(
             color: colorScheme.surfaceContainerHighest,
             shape: RoundedRectangleBorder(
@@ -267,6 +337,8 @@ class _ExerciseItemState extends State<ExerciseItem> {
               padding: const .only(left: 10),
               child: ExerciseItem(children[i],
                 onPressed: widget.onPressed,
+                onDragUpdate: widget.onDragUpdate,
+                onDragEnd: widget.onDragEnd,
                 isChild: true,
               ),
             ),
