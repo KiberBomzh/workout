@@ -31,6 +31,12 @@ class AppearanceSettingsProvider extends ChangeNotifier {
     _onChange();
   }
 
+  bool get amoled => _settings.amoled;
+  set amoled(bool value) {
+    _settings.amoled = value;
+    _onChange();
+  }
+
 
   AppearanceSettingsProvider._create();
   static Future<AppearanceSettingsProvider> create() async {

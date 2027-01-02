@@ -335,7 +335,7 @@
     },
     {
       "id": "12:5954874547455485193",
-      "lastPropertyId": "5:6405074378655449787",
+      "lastPropertyId": "6:2170206220452775466",
       "name": "AppearanceSettings",
       "properties": [
         {
@@ -363,6 +363,11 @@
           "id": "5:6405074378655449787",
           "name": "exerciseTreeLineWidth",
           "type": 8
+        },
+        {
+          "id": "6:2170206220452775466",
+          "name": "amoled",
+          "type": 1
         }
       ],
       "relations": []

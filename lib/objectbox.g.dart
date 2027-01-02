@@ -451,7 +451,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(12, 5954874547455485193),
     name: 'AppearanceSettings',
-    lastPropertyId: const obx_int.IdUid(5, 6405074378655449787),
+    lastPropertyId: const obx_int.IdUid(6, 2170206220452775466),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -482,6 +482,12 @@ final _entities = <obx_int.ModelEntity>[
         id: const obx_int.IdUid(5, 6405074378655449787),
         name: 'exerciseTreeLineWidth',
         type: 8,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(6, 2170206220452775466),
+        name: 'amoled',
+        type: 1,
         flags: 0,
       ),
     ],
@@ -1256,12 +1262,13 @@ obx_int.ModelDefinition getObjectBoxModel() {
         object.id = id;
       },
       objectToFB: (AppearanceSettings object, obx_int.Builder fbb) {
-        fbb.startTable(6);
+        fbb.startTable(7);
         fbb.addInt64(0, object.id);
         fbb.addInt64(1, object.dbTheme);
         fbb.addInt64(2, object.dbAccent);
         fbb.addFloat64(3, object.calendarDayRadius);
         fbb.addFloat64(4, object.exerciseTreeLineWidth);
+        fbb.addBool(5, object.amoled);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -1282,11 +1289,18 @@ obx_int.ModelDefinition getObjectBoxModel() {
         );
         final exerciseTreeLineWidthParam = const obx_int.Float64Reader()
             .vTableGet(buffer, rootOffset, 12, 0);
+        final amoledParam = const obx_int.BoolReader().vTableGet(
+          buffer,
+          rootOffset,
+          14,
+          false,
+        );
         final object =
             AppearanceSettings(
                 id: idParam,
                 calendarDayRadius: calendarDayRadiusParam,
                 exerciseTreeLineWidth: exerciseTreeLineWidthParam,
+                amoled: amoledParam,
               )
               ..dbTheme = const obx_int.Int64Reader().vTableGet(
                 buffer,
@@ -1724,6 +1738,11 @@ class AppearanceSettings_ {
   /// See [AppearanceSettings.exerciseTreeLineWidth].
   static final exerciseTreeLineWidth =
       obx.QueryDoubleProperty<AppearanceSettings>(_entities[8].properties[4]);
+
+  /// See [AppearanceSettings.amoled].
+  static final amoled = obx.QueryBooleanProperty<AppearanceSettings>(
+    _entities[8].properties[5],
+  );
 }
 
 /// [BehaviorSettings] entity fields to define ObjectBox queries.

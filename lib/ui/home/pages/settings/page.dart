@@ -116,6 +116,21 @@ class AppearanceSettings extends StatelessWidget {
           tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
         ),
 
+        if (Theme.of(context).brightness == Brightness.dark)
+          ListTile(
+            title: Text("Amoled"),
+            subtitle: Text("Pure black background"),
+            trailing: Switch(
+              value: settings.amoled,
+              onChanged: (v) => settings.amoled = v,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: .circular(8),
+            ),
+            tileColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+            onTap: () {},
+          ),
+
         ListTile(
           title: Text("Accent"),
           subtitle: Text("Accent color for the app"),

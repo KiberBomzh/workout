@@ -22,6 +22,8 @@ class AppearanceSettings {
 
   double exerciseTreeLineWidth;
 
+  bool amoled;
+
 
   AppearanceSettings({
     this.id = 0,
@@ -29,6 +31,7 @@ class AppearanceSettings {
     this.accent = Colors.blue,
     this.calendarDayRadius = 15,
     this.exerciseTreeLineWidth = 1,
+    this.amoled = false,
   });
 }
 

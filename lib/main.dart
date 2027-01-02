@@ -33,6 +33,17 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appearance = context.watch<AppearanceSettingsProvider>();
+    final dark = ColorScheme.fromSeed(
+      brightness: .dark,
+      seedColor: appearance.accent,
+    );
+    final amoled = dark.copyWith(
+      surface: Color(0xFF000000),
+      surfaceContainerLow: Color(0xFF0f0f0f),
+      surfaceContainer: Color(0xFF151515),
+      surfaceContainerHigh: Color(0xFF222222),
+      surfaceContainerHighest: Color(0xFF333333),
+    );
 
     return MaterialApp(
       title: 'Workout',
@@ -46,10 +57,7 @@ class MainApp extends StatelessWidget {
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          brightness: .dark,
-          seedColor: appearance.accent,
-        ),
+        colorScheme: appearance.amoled ? amoled : dark,
       ),
       home: Home(),
     );
